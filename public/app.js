@@ -1,4 +1,13 @@
 (() => {
+  // If opened with ?stack=... on root, route directly to /kit/?stack=...
+  try {
+    const sp = new URLSearchParams(location.search);
+    if (sp.has("stack")) {
+      location.replace("/kit/" + location.search);
+      return;
+    }
+  } catch {}
+
   const enSnapshot = {};
   const nodes = document.querySelectorAll("[data-i18n]");
   nodes.forEach((el) => {
@@ -215,6 +224,8 @@
         void boostPop.offsetWidth;
         boostPop.classList.add("show");
         startCooldown(Number(data.retryAfter || 60));
+        const pb = document.getElementById("post-boost-kit");
+        if (pb) pb.hidden = false;
         showToast(t("join_toast_ok"));
       } else if (res.status === 429) {
         triggerAnim("is-shake");

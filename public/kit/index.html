@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-k="meta_title">1-Click DeClaude Kit — Local Chat Rescue, Repo Detox &amp; Stack Card</title>
+  <meta name="description" content="100% browser-local DeClaude Exit Kit: convert Claude export ZIP/JSON into clean Markdown + Prompts archive (0 bytes uploaded), download a model-agnostic AGENTS.md repo kit, and generate your Post-Claude Stack share card." />
+  <link rel="canonical" href="https://declaude.win/kit/" />
+  <meta name="theme-color" content="#F7F3EB" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="declaude.win" />
+  <meta property="og:title" content="1-Click DeClaude Exit Kit — Rescue Your Chats &amp; Fork Your AI Stack" />
+  <meta property="og:description" content="Convert your Claude data export to clean Markdown locally (0 bytes uploaded), build an AGENTS.md repo detox ZIP, and share your Post-Claude AI stack card." />
+  <meta property="og:url" content="https://declaude.win/kit/" />
+  <meta property="og:image" content="https://declaude.win/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="1-Click DeClaude Exit Kit — declaude.win/kit" />
+  <meta name="twitter:description" content="Your chats. Your prompts. Your freedom. 100% local Claude export converter + Post-Claude AI stack card." />
+  <meta name="twitter:image" content="https://declaude.win/assets/og-image.jpg" />
+
+  <link rel="stylesheet" href="/styles.css?v=20261222d" />
+  <link rel="stylesheet" href="/kit/kit.css?v=20261222d" />
+  <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
+</head>
+<body class="bg-visible">
+  <div class="art-backdrop" aria-hidden="true">
+    <img id="bg-art-img" src="/assets/bg-cartoon.webp" alt="" width="958" height="712" decoding="async" />
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-stamp">DC</span>
+        <span class="brand-text">declaude.win</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Kit navigation">
+        <a href="/" data-k="nav_back">← Manifesto</a>
+        <a href="#rescue" data-k="nav_rescue">1. Chat Rescue</a>
+        <a href="#stack" data-k="nav_stack">2. Dev &amp; Stack</a>
+        <a href="#card" data-k="nav_card">3. Share Card</a>
+      </nav>
+      <div class="topbar-controls">
+        <button type="button" id="peek-btn" class="ctrl-btn" aria-pressed="false" data-k="btn_peek">Peek Art</button>
+        <button type="button" id="kit-lang-btn" class="ctrl-btn ctrl-lang" aria-label="Switch language">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap kit-wrap">
+    <!-- Shared Stack Fork Banner (visible when ?stack=... is present) -->
+    <div id="fork-banner" class="fork-banner" hidden>
+      <span id="fork-banner-text"></span>
+      <a href="#stack" class="ctrl-btn fork-jump" data-k="fork_cta">Fork &amp; Customize ↓</a>
+    </div>
+
+    <!-- Kit Hero -->
+    <section class="kit-hero">
+      <div class="stamp-pill" data-k="hero_badge">100% PURE FRONTEND · 0 BYTES UPLOADED · WORKS OFFLINE</div>
+      <h1 class="kit-title" data-k="hero_h1">1-Click DeClaude Exit Kit</h1>
+      <p class="kit-sub" data-k="hero_sub">
+        Take your conversations, prompts, and repositories with you — then mint your Post-Claude Stack card. Everything runs strictly in your own browser memory.
+      </p>
+      <div class="kit-quick-tabs">
+        <a href="#rescue" class="btn btn-primary" data-k="tab_1">① Rescue Chats &amp; Prompts (.zip)</a>
+        <a href="#stack" class="btn btn-secondary" data-k="tab_2">② Build AI Stack &amp; Repo Detox</a>
+      </div>
+    </section>
+
+    <!-- WORKBENCH 1: Chat & Prompt Local Rescue -->
+    <section id="rescue" class="section">
+      <div class="section-head">
+        <span class="kicker" data-k="w1_kicker">PLAY 01 · FOR ALL CLAUDE USERS</span>
+        <h2 data-k="w1_h2">Rescue Your Chats &amp; Prompts Locally</h2>
+      </div>
+
+      <div class="panel">
+        <div class="trust-bar">
+          <span class="trust-dot" aria-hidden="true"></span>
+          <span data-k="w1_trust"><strong>Privacy guarantee:</strong> Your export ZIP/JSON is parsed in browser RAM via local JS. Zero network upload, zero server storage — you can even turn off Wi-Fi before dropping your file.</span>
+        </div>
+
+        <div class="three-steps">
+          <div class="mini-step">
+            <div class="mini-num" data-k="s1_num">STEP 1 · EXPORT</div>
+            <p data-k="s1_desc">Open Claude Settings → Privacy → click <strong>Export Data</strong> and download the ZIP from your email.</p>
+            <a href="https://claude.ai/settings/data-privacy-controls" target="_blank" rel="noopener noreferrer" class="ctrl-btn mini-link" data-k="s1_btn">Open Claude Export Page ↗</a>
+          </div>
+          <div class="mini-step">
+            <div class="mini-num" data-k="s2_num">STEP 2 · CONVERT LOCALLY</div>
+            <p data-k="s2_desc">Drop the <code>.zip</code> (or <code>conversations.json</code> + <code>projects.json</code>) below to get clean Markdown folders + <code>PROMPTS.md</code>.</p>
+            <button type="button" id="demo-export-btn" class="ctrl-btn mini-link" data-k="s2_demo">⚡ Try with Sample Export</button>
+          </div>
+          <div class="mini-step">
+            <div class="mini-num" data-k="s3_num">STEP 3 · CANCEL LOCK-IN</div>
+            <p data-k="s3_desc">Subscribed on web? Cancel in Billing. Subscribed on mobile? Cancel in iOS App Store or Google Play Subscriptions.</p>
+            <a href="https://claude.ai/settings/billing" target="_blank" rel="noopener noreferrer" class="ctrl-btn mini-link" data-k="s3_btn">Open Claude Billing ↗</a>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <label id="drop-zone" class="drop-zone" for="export-file-input">
+          <input id="export-file-input" type="file" accept=".zip,.json,application/zip,application/json" multiple hidden />
+          <span class="drop-icon" aria-hidden="true">📦</span>
+          <span class="drop-title" data-k="drop_title">Drop Claude Export <code>.zip</code> or <code>conversations.json</code> Here</span>
+          <span class="drop-hint" data-k="drop_hint">Or click to choose file · Supports official ZIP, conversations.json &amp; projects.json · Processed 100% locally</span>
+        </label>
+
+        <!-- Rescue Output Dashboard -->
+        <div id="rescue-result" class="rescue-result" hidden>
+          <div class="rescue-head">
+            <div>
+              <span id="rescue-badge" class="rescue-badge">RESCUED LOCALLY</span>
+              <h3 id="rescue-headline" class="rescue-h3">Your Knowledge Base Is Ready</h3>
+            </div>
+            <button type="button" id="download-rescue-btn" class="btn btn-primary" data-k="btn_dl_rescue">⬇️ Download Markdown ZIP</button>
+          </div>
+
+          <div class="rescue-stats">
+            <div class="r-stat">
+              <div id="rs-convs" class="r-num">0</div>
+              <div class="r-lbl" data-k="rs_lbl_convs">Conversations</div>
+            </div>
+            <div class="r-stat">
+              <div id="rs-prompts" class="r-num">0</div>
+              <div class="r-lbl" data-k="rs_lbl_prompts">Prompts &amp; Projects</div>
+            </div>
+            <div class="r-stat">
+              <div id="rs-msgs" class="r-num">0</div>
+              <div class="r-lbl" data-k="rs_lbl_msgs">Messages</div>
+            </div>
+            <div class="r-stat">
+              <div id="rs-words" class="r-num">0</div>
+              <div class="r-lbl" data-k="rs_lbl_words">Words / Chars</div>
+            </div>
+          </div>
+
+          <p id="rescue-att-note" class="rescue-note" hidden></p>
+
+          <div class="rescue-next-row">
+            <span data-k="rescue_card_tip">Want to flex your exit? We populated your Rescue Receipt card below (zero chat text exposed):</span>
+            <a href="#card" id="jump-rescue-card" class="ctrl-btn ctrl-accent" data-k="btn_see_receipt">🧾 View My Rescue Card ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKBENCH 2: Post-Claude Stack & Repo Detox -->
+    <section id="stack" class="section">
+      <div class="section-head">
+        <span class="kicker" data-k="w2_kicker">PLAY 02 · FOR BUILDERS &amp; INSTANT RELAY</span>
+        <h2 data-k="w2_h2">Pick Your Post-Claude Stack &amp; 1-Click Repo Detox</h2>
+      </div>
+
+      <div class="kit-two-col">
+        <!-- Left: Stack Picker -->
+        <div class="panel">
+          <h3 class="sub-h3" data-k="stack_h3">🍴 Fork My Post-Claude Stack</h3>
+          <p class="sub-p" data-k="stack_p">Pick what replaces Claude in your daily workflow. Updates your share card and forkable URL live.</p>
+
+          <div class="field-row">
+            <label for="handle-input" class="field-lbl" data-k="lbl_handle">Your Handle or Repo (optional)</label>
+            <input id="handle-input" type="text" class="text-in" maxlength="36" placeholder="@yourhandle or org/repo" />
+          </div>
+
+          <div class="stack-slots">
+            <div class="slot-group" data-slot="coding">
+              <div class="slot-lbl" data-k="slot_coding">💻 Coding &amp; Agents</div>
+              <div class="slot-pills">
+                <button type="button" class="s-pill active" data-val="Codex">OpenAI Codex</button>
+                <button type="button" class="s-pill" data-val="DeepSeek">DeepSeek</button>
+                <button type="button" class="s-pill" data-val="Gemini">Gemini</button>
+                <button type="button" class="s-pill" data-val="Qwen Coder">Qwen Coder</button>
+                <button type="button" class="s-pill" data-val="Cursor">Cursor</button>
+              </div>
+            </div>
+
+            <div class="slot-group" data-slot="reasoning">
+              <div class="slot-lbl" data-k="slot_reasoning">🧠 Deep Reasoning</div>
+              <div class="slot-pills">
+                <button type="button" class="s-pill active" data-val="DeepSeek">DeepSeek</button>
+                <button type="button" class="s-pill" data-val="OpenAI o-series">OpenAI o-series</button>
+                <button type="button" class="s-pill" data-val="Gemini">Gemini</button>
+                <button type="button" class="s-pill" data-val="Qwen">Qwen</button>
+              </div>
+            </div>
+
+            <div class="slot-group" data-slot="docs">
+              <div class="slot-lbl" data-k="slot_docs">📚 Research &amp; Long Context</div>
+              <div class="slot-pills">
+                <button type="button" class="s-pill active" data-val="Kimi">Kimi</button>
+                <button type="button" class="s-pill" data-val="Gemini">Gemini</button>
+                <button type="button" class="s-pill" data-val="OpenAI">OpenAI</button>
+                <button type="button" class="s-pill" data-val="Mistral">Mistral</button>
+              </div>
+            </div>
+
+            <div class="slot-group" data-slot="local">
+              <div class="slot-lbl" data-k="slot_local">🏠 Local / Open-Weight</div>
+              <div class="slot-pills">
+                <button type="button" class="s-pill active" data-val="Llama">Llama</button>
+                <button type="button" class="s-pill" data-val="Qwen">Qwen</button>
+                <button type="button" class="s-pill" data-val="DeepSeek Local">DeepSeek Local</button>
+                <button type="button" class="s-pill" data-val="Mistral">Mistral</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 1-Click Repo Detox Bundle -->
+        <div class="panel">
+          <h3 class="sub-h3" data-k="detox_h3">🧹 1-Click Repo Detox Pack</h3>
+          <p class="sub-p" data-k="detox_p">Generate clean, non-destructive files to decouple your repository from single-vendor Claude lock-in.</p>
+
+          <label class="claudemd-drop" for="claudemd-input">
+            <input id="claudemd-input" type="file" accept=".md,.txt,text/markdown,text/plain" hidden />
+            <span id="claudemd-status" data-k="claudemd_prompt">📄 Optional: Drop your existing <code>CLAUDE.md</code> to migrate its rules into <code>AGENTS.md</code></span>
+          </label>
+
+          <div class="check-list">
+            <label class="chk-item">
+              <input type="checkbox" id="chk-agents" checked />
+              <span data-k="chk_agents"><code>AGENTS.md</code> + 1-line <code>CLAUDE.md</code> (<code>@AGENTS.md</code>) compatibility pointer</span>
+            </label>
+            <label class="chk-item">
+              <input type="checkbox" id="chk-robots" checked />
+              <span data-k="chk_robots"><code>robots.txt</code> blocking all 5 Anthropic crawlers</span>
+            </label>
+            <label class="chk-item">
+              <input type="checkbox" id="chk-tdm" checked />
+              <span data-k="chk_tdm"><code>.well-known/tdmrep.json</code> EU DSM Art. 4(3) TDM opt-out</span>
+            </label>
+            <label class="chk-item">
+              <input type="checkbox" id="chk-badge" checked />
+              <span data-k="chk_badge"><code>DECLAUDE-BADGE.md</code> snippet for your README</span>
+            </label>
+            <label class="chk-item">
+              <input type="checkbox" id="chk-mitnc" />
+              <span data-k="chk_mitnc"><code>LICENSE</code> (<code>MITNC-1.0</code> — <em>only for new repos where you own 100% copyright; source-available, non-OSI</em>)</span>
+            </label>
+          </div>
+
+          <div id="author-wrap" class="field-row" hidden>
+            <label for="copyright-input" class="field-lbl" data-k="lbl_copyright">Copyright Holder for MITNC-1.0</label>
+            <input id="copyright-input" type="text" class="text-in" maxlength="60" placeholder="Your Name or Company" />
+          </div>
+
+          <div class="detox-actions">
+            <button type="button" id="dl-detox-zip" class="btn btn-primary" data-k="btn_dl_detox">📦 Download Repo Detox (.zip)</button>
+            <button type="button" id="copy-detox-sh" class="btn btn-ghost" data-k="btn_copy_sh">📋 Copy Safe Shell Script</button>
+          </div>
+          <p class="tiny-hint" data-k="detox_safe_note">Safe script backs up existing <code>CLAUDE.md</code> to <code>CLAUDE.md.bak</code> and never overwrites an existing <code>LICENSE</code> without confirmation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKBENCH 3: Viral Canvas Share Card Studio -->
+    <section id="card" class="section">
+      <div class="section-head">
+        <span class="kicker" data-k="w3_kicker">PLAY 03 · VIRAL SHARE CARD</span>
+        <h2 data-k="w3_h2">Mint Your DeClaude Share Card</h2>
+      </div>
+
+      <div class="panel">
+        <div class="card-mode-bar">
+          <div class="mode-tabs" role="tablist">
+            <button type="button" id="mode-git" class="ctrl-btn mode-tab active" data-mode="git" data-k="mode_git">&gt;_ Git Commit &amp; Stack Card</button>
+            <button type="button" id="mode-receipt" class="ctrl-btn mode-tab" data-mode="receipt" data-k="mode_receipt">🧾 Chat Rescue Receipt Card</button>
+          </div>
+          <span class="card-paste-tip" data-k="paste_tip">Tip: Click “Copy Image”, then press <code>⌘V</code> / <code>Ctrl+V</code> directly in your X post!</span>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="share-canvas" width="1200" height="675" aria-label="DeClaude Share Card Preview"></canvas>
+        </div>
+
+        <div class="share-actions">
+          <button type="button" id="copy-card-btn" class="btn btn-primary" data-k="btn_copy_img">📋 Copy Card Image</button>
+          <button type="button" id="dl-card-btn" class="btn btn-secondary" data-k="btn_dl_img">⬇️ Download PNG</button>
+          <button type="button" id="copy-link-btn" class="btn btn-ghost" data-k="btn_copy_link">🔗 Copy My Fork Link</button>
+          <a id="post-x-link" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-k="btn_post_x">🐦 Post on X ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Disclaimer -->
+    <section class="disclaimer-box" aria-label="Disclaimer">
+      <div class="disclaimer-title" data-k="disc_title">⚠️ Final Disclaimer — Possible Takedown Notice</div>
+      <p data-k="disc_body">
+        This website (<strong>declaude.win</strong>) is an independent satirical parody and community utility page, unaffiliated with Anthropic, DeepSeek, OpenAI, Moonshot AI (Kimi), Google, Meta, Alibaba, Mistral, or Hugging Face. All file parsing runs locally in your browser. <strong>Because of its criticism of Claude's policy and parody imagery, this website may be reported by Claude / Anthropic and taken offline at any time.</strong>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><a href="/">← declaude.win</a> · License: <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">MITNC-1.0</a> · Contact: <a href="mailto:support@declaude.win">support@declaude.win</a></span>
+    <span class="footer-right">
+      <span data-k="footer_bot">0-Upload Local Processing · PVUV + opt-in GA4</span>
+      <button type="button" class="link-btn" data-consent-open data-k="footer_cookie">Cookie settings</button>
+    </span>
+    <p class="privacy-note" data-k="privacy_note">Privacy: Dropped export files and repo files are read strictly in local browser memory and never uploaded anywhere. PVUV lightweight analytics and Cloudflare Web Analytics count page visits; Google Analytics 4 loads only if you click Allow (180-day consent, DNT/GPC respected).</p>
+    <p class="privacy-note consent-dnt" data-consent-note hidden aria-live="polite"></p>
+  </footer>
+
+  <aside class="consent-banner" data-consent-banner hidden aria-label="Analytics consent">
+    <p data-k="consent_text">Allow optional Google Analytics cookies (180 days, no ad signals) to help measure traffic? Local file tools never upload your files either way.</p>
+    <div class="consent-actions">
+      <button type="button" class="ctrl-btn" data-consent="denied" data-k="consent_deny">Decline</button>
+      <button type="button" class="ctrl-btn consent-allow" data-consent="granted" data-k="consent_allow">Allow</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/kit/zip-rescue.js?v=20261222d"></script>
+  <script src="/consent.js?v=20261222d"></script>
+  <script src="/kit/kit.js?v=20261222d"></script>
+</body>
+</html>

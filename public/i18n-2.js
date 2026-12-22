@@ -2,6 +2,8 @@ window.DC_I18N = window.DC_I18N || {};
 
 Object.assign(window.DC_I18N, {
   ru: {
+    nav_kit: "🧰 Набор выхода",
+    hero_cta_kit: "🧰 Экспорт чатов и карточка стека →",
     page_title: "DeClaude — Пора уйти от Claude | Манифест MITNC-1.0",
     nav_why: "Причина",
     nav_voices: "В X",
@@ -85,6 +87,8 @@ Object.assign(window.DC_I18N, {
   },
 
   ar: {
+    nav_kit: "🧰 أدوات المغادرة",
+    hero_cta_kit: "🧰 إنقاذ المحادثات وبطاقة البدائل →",
     page_title: "DeClaude — حان وقت التخلي عن Claude | بيان MITNC-1.0",
     nav_why: "السبب",
     nav_voices: "آراء X",
@@ -168,6 +172,8 @@ Object.assign(window.DC_I18N, {
   },
 
   hi: {
+    nav_kit: "🧰 एग्ज़िट किट",
+    hero_cta_kit: "🧰 चैट बैकअप और AI स्टैक कार्ड →",
     page_title: "DeClaude — अब Claude छोड़ने का समय है | MITNC-1.0",
     nav_why: "कारण",
     nav_voices: "X पर आवाज़ें",
@@ -251,6 +257,8 @@ Object.assign(window.DC_I18N, {
   },
 
   it: {
+    nav_kit: "🧰 Kit Uscita",
+    hero_cta_kit: "🧰 Salva Chat & Card Stack →",
     page_title: "DeClaude — È ora di lasciare Claude | Manifesto MITNC-1.0",
     nav_why: "Perché",
     nav_voices: "Su X",
@@ -334,6 +342,8 @@ Object.assign(window.DC_I18N, {
   },
 
   tr: {
+    nav_kit: "🧰 Çıkış Kiti",
+    hero_cta_kit: "🧰 Sohbet Kurtarma & Stack Kartı →",
     page_title: "DeClaude — Claude'u Bırakma Zamanı | MITNC-1.0",
     nav_why: "Neden",
     nav_voices: "X Tepkileri",
@@ -417,6 +427,8 @@ Object.assign(window.DC_I18N, {
   },
 
   vi: {
+    nav_kit: "🧰 Bộ Thoát",
+    hero_cta_kit: "🧰 Giải cứu Chat & Thẻ Stack AI →",
     page_title: "DeClaude — Đã đến lúc rời Claude | Tuyên ngôn MITNC-1.0",
     nav_why: "Lý do",
     nav_voices: "Trên X",
@@ -500,6 +512,8 @@ Object.assign(window.DC_I18N, {
   },
 
   id: {
+    nav_kit: "🧰 Kit Keluar",
+    hero_cta_kit: "🧰 Penyelamat Chat & Kartu Stack →",
     page_title: "DeClaude — Waktunya Meninggalkan Claude | MITNC-1.0",
     nav_why: "Alasan",
     nav_voices: "Suara X",

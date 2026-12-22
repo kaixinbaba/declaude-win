@@ -21,6 +21,8 @@ window.DC_LANG_LIST = [
 
 Object.assign(window.DC_I18N, {
   zh: {
+    nav_kit: "🧰 一键搬家",
+    hero_cta_kit: "🧰 聊天一键搬家 & 阵容晒图台 →",
     page_title: "DeClaude — 是时候去 Claude 化了 | MITNC-1.0 与开源 AI 宣言",
     nav_why: "事件起因",
     nav_voices: "X 声音",
@@ -104,6 +106,8 @@ Object.assign(window.DC_I18N, {
   },
 
   "zh-Hant": {
+    nav_kit: "🧰 一鍵搬家",
+    hero_cta_kit: "🧰 聊天一鍵搬家 & 陣容曬圖台 →",
     page_title: "DeClaude — 是時候去 Claude 化了 | MITNC-1.0 與開源 AI 宣言",
     nav_why: "事件起因",
     nav_voices: "X 聲音",
@@ -187,6 +191,8 @@ Object.assign(window.DC_I18N, {
   },
 
   es: {
+    nav_kit: "🧰 Kit Salida",
+    hero_cta_kit: "🧰 Rescate de Chats y Tarjeta Stack →",
     page_title: "DeClaude — Es hora de dejar Claude | Manifiesto MITNC-1.0",
     nav_why: "Por qué",
     nav_voices: "En X",
@@ -270,6 +276,8 @@ Object.assign(window.DC_I18N, {
   },
 
   fr: {
+    nav_kit: "🧰 Kit Sortie",
+    hero_cta_kit: "🧰 Export Chats & Carte Stack →",
     page_title: "DeClaude — Il est temps de quitter Claude | MITNC-1.0",
     nav_why: "Pourquoi",
     nav_voices: "Sur X",
@@ -353,6 +361,8 @@ Object.assign(window.DC_I18N, {
   },
 
   de: {
+    nav_kit: "🧰 Exit-Kit",
+    hero_cta_kit: "🧰 Chat-Rettung & Stack-Karte →",
     page_title: "DeClaude — Zeit für DeClaude | MITNC-1.0 Manifest",
     nav_why: "Auslöser",
     nav_voices: "Auf X",
@@ -436,6 +446,8 @@ Object.assign(window.DC_I18N, {
   },
 
   ja: {
+    nav_kit: "🧰 脱出キット",
+    hero_cta_kit: "🧰 会話救出 & AI構成カード →",
     page_title: "DeClaude — 今こそ Claude から卒業する時 | MITNC-1.0 宣言",
     nav_why: "経緯",
     nav_voices: "Xの声",
@@ -519,6 +531,8 @@ Object.assign(window.DC_I18N, {
   },
 
   ko: {
+    nav_kit: "🧰 탈출 키트",
+    hero_cta_kit: "🧰 대화 백업 & AI 스택 카드 →",
     page_title: "DeClaude — 이제 Claude를 떠날 시간 | MITNC-1.0 선언",
     nav_why: "배경",
     nav_voices: "X 반응",
@@ -602,6 +616,8 @@ Object.assign(window.DC_I18N, {
   },
 
   pt: {
+    nav_kit: "🧰 Kit Saída",
+    hero_cta_kit: "🧰 Resgate de Chats & Card Stack →",
     page_title: "DeClaude — Hora de deixar o Claude | MITNC-1.0",
     nav_why: "Motivo",
     nav_voices: "No X",
