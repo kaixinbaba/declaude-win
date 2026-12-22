@@ -83,10 +83,10 @@
       "本网站（<strong>declaude.win</strong>）为独立讽刺评论与社区聚合页面，与 Anthropic、DeepSeek、OpenAI、月之暗面（Kimi）、Google、Meta、Mistral 或 Hugging Face 均无任何隶属或背书关系。背景卡通画为轻松向的讽刺漫画创作。<strong>因内容直接批评 Claude 新政并含讽刺插画，本网站可能随时会被 Claude / Anthropic 投诉下线。</strong>",
     disc_links:
       '核心参考：<a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">the-shop/mitnc</a> · <a href="https://github.com/no-claude/guard" target="_blank" rel="noopener noreferrer">no-claude/guard</a> · <a href="https://github.com/delip/declauded" target="_blank" rel="noopener noreferrer">delip/declauded</a> · <a href="https://de-claude.net/" target="_blank" rel="noopener noreferrer">de-claude.net</a> · <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer">Anthropic 12月18日原文</a>',
-    footer_bot: "已在 robots.txt 封锁 ClaudeBot · PVUV 无 Cookie 统计 · GA4 仅同意后加载",
+    footer_bot: "已在 robots.txt 封锁 ClaudeBot · PVUV + 可选 GA4",
     footer_cookie: "Cookie 设置",
-    privacy_note: "隐私说明：PVUV 提供无 Cookie 浏览计数。Google Analytics 4 仅在你点击“允许”后加载（使用 _ga / _ga_3S7K4KQ8Y6 Cookie，同意有效期 180 天，尊重 DNT/GPC 信号，关闭广告与信号个性化）。可随时点“Cookie 设置”撤回。",
-    consent_text: "是否允许使用可选的 Google Analytics Cookie（180 天有效期，关闭广告信号）来统计访问量？无论是否允许，无 Cookie 的 PVUV 计数仍正常运行。",
+    privacy_note: "隐私说明：PVUV 轻量统计（第一方 Cookie：_pv_id / _pv_ft / _pv_sid）与 Cloudflare Web Analytics 用于基础访问统计。Google Analytics 4 仅在你点击“允许”后加载（使用 _ga / _ga_3S7K4KQ8Y6 Cookie，同意有效期 180 天，尊重 DNT/GPC 信号，关闭广告与信号个性化）。可随时点“Cookie 设置”撤回。",
+    consent_text: "是否允许使用可选的 Google Analytics Cookie（180 天有效期，关闭广告信号）来统计访问量？无论是否允许，基础 PVUV 统计仍正常运行。",
     consent_deny: "拒绝",
     consent_allow: "允许",
   };
