@@ -493,7 +493,7 @@ body.peek-mode #peek-btn {
   border: 2px solid var(--ink);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
-  padding: 10px 14px 12px;
+  padding: 12px 14px;
   backdrop-filter: blur(2px);
 }
 
