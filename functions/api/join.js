@@ -1,6 +1,8 @@
+import { advanceClock, tickDuration } from "../../public/boost-clock.js";
+
 const COOLDOWN_SEC = 60;
 const INITIAL_SCORE = 8382;
-const TICK_MS = 3500;
+const LEGACY_TICK_MS = 3500;
 const IP_LIMIT_PER_MIN = 30;
 const VOTER_RE = /^[a-zA-Z0-9_-]{12,80}$/;
 
@@ -24,6 +26,7 @@ async function sha256Hex(input) {
 }
 
 async function ensureSchema(db) {
+  const now = Date.now();
   await db.batch([
     db.prepare(
       "CREATE TABLE IF NOT EXISTS counters (id TEXT PRIMARY KEY, count INTEGER NOT NULL DEFAULT 0)"
@@ -35,7 +38,15 @@ async function ensureSchema(db) {
     db.prepare(`INSERT OR IGNORE INTO counters (id, count) VALUES
       ('boost_start_ms', ?),
       ('boost_start_joins', (SELECT count FROM counters WHERE id = 'join'))
-    `).bind(Date.now()),
+    `).bind(now),
+    // Preserve all fixed-rate points at cutover. Only the first request sets the clock.
+    db.prepare(`CREATE TABLE IF NOT EXISTS boost_clock (
+      id INTEGER PRIMARY KEY, start_ms INTEGER NOT NULL, points INTEGER NOT NULL, seed INTEGER NOT NULL
+    )`),
+    db.prepare(`INSERT OR IGNORE INTO boost_clock (id, start_ms, points, seed)
+      SELECT 1, ?, CAST(MAX(0, ? - count) / ? AS INTEGER), abs(random() % 4294967295) + 1
+      FROM counters WHERE id = 'boost_start_ms'
+    `).bind(now, now, LEGACY_TICK_MS),
     db.prepare(
       "CREATE TABLE IF NOT EXISTS voters (voter_hash TEXT PRIMARY KEY, last_at INTEGER NOT NULL)"
     ),
@@ -46,17 +57,26 @@ async function ensureSchema(db) {
 }
 
 async function getCounter(db) {
-  const row = await db.prepare(`SELECT count,
-    (SELECT count FROM counters WHERE id = 'boost_start_ms') AS start_ms,
+  const row = await db.prepare(`SELECT c.count, b.start_ms, b.points, b.seed,
     (SELECT count FROM counters WHERE id = 'boost_start_joins') AS initial_joins
-    FROM counters WHERE id = 'join'`).first();
-  const elapsed = Math.max(0, Date.now() - row.start_ms);
+    FROM counters c JOIN boost_clock b ON b.id = 1 WHERE c.id = 'join'`).first();
+  const clock = { auto: row.points, seed: row.seed, nextAt: row.start_ms + tickDuration(row.seed) };
+  const now = Date.now();
+  advanceClock(clock, now);
+  const tickMs = tickDuration(clock.seed);
+  // Bound replay work without a write per tick or a scheduled job.
+  if (clock.auto - row.points >= 256) {
+    await db.prepare(`UPDATE boost_clock SET start_ms = ?, points = ?, seed = ?
+      WHERE id = 1 AND points < ?`)
+      .bind(clock.nextAt - tickMs, clock.auto, clock.seed, clock.auto).run();
+  }
   // Keep count compatible with existing clients. Automatic points never write votes.
   return {
     count: row.count,
-    score: INITIAL_SCORE + (row.count - row.initial_joins) + Math.floor(elapsed / TICK_MS),
-    tickMs: TICK_MS,
-    nextTickMs: TICK_MS - (elapsed % TICK_MS),
+    score: INITIAL_SCORE + (row.count - row.initial_joins) + clock.auto,
+    tickSeed: clock.seed,
+    tickMs,
+    nextTickMs: Math.min(tickMs, clock.nextAt - now),
   };
 }
 

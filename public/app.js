@@ -1,3 +1,5 @@
+import { advanceClock, tickDuration } from "./boost-clock.js";
+
 (() => {
   // If opened with ?stack=... on root, route directly to /kit/?stack=...
   try {
@@ -154,11 +156,7 @@
     clearTimeout(scoreTimer);
     if (!scoreClock || document.hidden) return;
     const now = performance.now();
-    if (now >= scoreClock.nextAt) {
-      const ticks = 1 + Math.floor((now - scoreClock.nextAt) / scoreClock.tickMs);
-      scoreClock.auto += ticks;
-      scoreClock.nextAt += ticks * scoreClock.tickMs;
-    }
+    advanceClock(scoreClock, now);
     scoreTimer = setTimeout(renderScore, Math.ceil(scoreClock.nextAt - now));
     const score = scoreClock.auto + scoreClock.count;
     if (score === displayedScore) return;
@@ -171,14 +169,15 @@
     }
   }
 
-  function syncScore({ count, score, tickMs, nextTickMs }) {
-    if (![count, score, tickMs, nextTickMs].every(Number.isSafeInteger) ||
-        nextTickMs <= 0 || nextTickMs > tickMs) return 0;
+  function syncScore({ count, score, tickSeed, nextTickMs }) {
+    if (![count, score, tickSeed, nextTickMs].every(Number.isSafeInteger) ||
+        tickSeed <= 0 || tickSeed > 0xffffffff ||
+        nextTickMs <= 0 || nextTickMs > tickDuration(tickSeed)) return 0;
     const delta = scoreClock ? count - scoreClock.count : 0;
     if (delta < 0) return 0; // A late GET must not undo a successful tap.
     const auto = score - count;
     if (!scoreClock || auto > scoreClock.auto) {
-      scoreClock = { auto, count, tickMs, nextAt: performance.now() + nextTickMs };
+      scoreClock = { auto, count, seed: tickSeed, nextAt: performance.now() + nextTickMs };
     } else {
       scoreClock.count = count;
     }

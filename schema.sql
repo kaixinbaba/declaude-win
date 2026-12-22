@@ -5,6 +5,13 @@ CREATE TABLE IF NOT EXISTS counters (
 
 INSERT OR IGNORE INTO counters (id, count) VALUES ('join', 0);
 
+CREATE TABLE IF NOT EXISTS boost_clock (
+  id INTEGER PRIMARY KEY,
+  start_ms INTEGER NOT NULL,
+  points INTEGER NOT NULL,
+  seed INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS voters (
   voter_hash TEXT PRIMARY KEY,
   last_at INTEGER NOT NULL
