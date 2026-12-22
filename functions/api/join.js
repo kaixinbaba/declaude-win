@@ -1,4 +1,6 @@
 const COOLDOWN_SEC = 60;
+const INITIAL_SCORE = 8382;
+const TICK_MS = 3500;
 const IP_LIMIT_PER_MIN = 30;
 const VOTER_RE = /^[a-zA-Z0-9_-]{12,80}$/;
 
@@ -29,6 +31,11 @@ async function ensureSchema(db) {
     db.prepare(
       "INSERT OR IGNORE INTO counters (id, count) VALUES ('join', 0)"
     ),
+    // Capture the launch time and existing joins together, once, even on concurrent first visits.
+    db.prepare(`INSERT OR IGNORE INTO counters (id, count) VALUES
+      ('boost_start_ms', ?),
+      ('boost_start_joins', (SELECT count FROM counters WHERE id = 'join'))
+    `).bind(Date.now()),
     db.prepare(
       "CREATE TABLE IF NOT EXISTS voters (voter_hash TEXT PRIMARY KEY, last_at INTEGER NOT NULL)"
     ),
@@ -38,11 +45,19 @@ async function ensureSchema(db) {
   ]);
 }
 
-async function getCount(db) {
-  const row = await db
-    .prepare("SELECT count FROM counters WHERE id = 'join'")
-    .first();
-  return Number(row?.count ?? 0);
+async function getCounter(db) {
+  const row = await db.prepare(`SELECT count,
+    (SELECT count FROM counters WHERE id = 'boost_start_ms') AS start_ms,
+    (SELECT count FROM counters WHERE id = 'boost_start_joins') AS initial_joins
+    FROM counters WHERE id = 'join'`).first();
+  const elapsed = Math.max(0, Date.now() - row.start_ms);
+  // Keep count compatible with existing clients. Automatic points never write votes.
+  return {
+    count: row.count,
+    score: INITIAL_SCORE + (row.count - row.initial_joins) + Math.floor(elapsed / TICK_MS),
+    tickMs: TICK_MS,
+    nextTickMs: TICK_MS - (elapsed % TICK_MS),
+  };
 }
 
 async function resolveVoterHash(request, rawVoterId) {
@@ -65,7 +80,6 @@ export async function onRequestGet({ request, env }) {
   await ensureSchema(env.DB);
   const nowSec = Math.floor(Date.now() / 1000);
   const headerVoter = request.headers.get("X-Voter-Id") || "";
-  const count = await getCount(env.DB);
   let retryAfter = 0;
 
   if (VOTER_RE.test(headerVoter.trim())) {
@@ -79,7 +93,7 @@ export async function onRequestGet({ request, env }) {
       retryAfter = COOLDOWN_SEC - (nowSec - Number(vRow.last_at));
     }
   }
-  return jsonResponse({ count, retryAfter });
+  return jsonResponse({ ...await getCounter(env.DB), retryAfter });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -114,9 +128,8 @@ export async function onRequestPost({ request, env }) {
     .bind(minuteBucket)
     .first();
   if (Number(ipRow?.hits ?? 0) >= IP_LIMIT_PER_MIN) {
-    const count = await getCount(env.DB);
     return jsonResponse(
-      { count, accepted: false, reason: "ip_rate_limit", retryAfter: 60 },
+      { ...await getCounter(env.DB), accepted: false, reason: "ip_rate_limit", retryAfter: 60 },
       429
     );
   }
@@ -141,9 +154,8 @@ export async function onRequestPost({ request, env }) {
       .first();
     const elapsed = Math.max(0, nowSec - Number(vRow?.last_at ?? nowSec));
     const retryAfter = Math.max(1, COOLDOWN_SEC - elapsed);
-    const count = await getCount(env.DB);
     return jsonResponse(
-      { count, accepted: false, reason: "cooldown", retryAfter },
+      { ...await getCounter(env.DB), accepted: false, reason: "cooldown", retryAfter },
       429
     );
   }
@@ -155,7 +167,6 @@ export async function onRequestPost({ request, env }) {
       "UPDATE ip_minute_hits SET hits = hits + 1 WHERE ip_bucket = ?"
     ).bind(minuteBucket),
   ]);
-  const count = await getCount(env.DB);
 
   // Probabilistic cleanup of expired cooldown rows (~2%)
   if (Math.random() < 0.02) {
@@ -167,5 +178,5 @@ export async function onRequestPost({ request, env }) {
     ]);
   }
 
-  return jsonResponse({ count, accepted: true, retryAfter: COOLDOWN_SEC }, 200);
+  return jsonResponse({ ...await getCounter(env.DB), accepted: true, retryAfter: COOLDOWN_SEC });
 }

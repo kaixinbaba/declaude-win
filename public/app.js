@@ -69,7 +69,9 @@
   }
 
   let lang = resolveInitialLang();
-  let currentCount = null;
+  let scoreClock = null;
+  let scoreTimer = null;
+  let displayedScore = null;
   let cooldownUntilMs = 0;
   let cdTimer = null;
   let bagCombo = 0;
@@ -147,15 +149,41 @@
     }
   }
 
-  function updateCountUI(val) {
-    if (typeof val !== "number" || !Number.isFinite(val)) return;
-    currentCount = val;
-    const formatted = formatCount(val);
+  // Advance from the server's tick boundary, not from page load or the visitor's wall clock.
+  function renderScore(playSound = false) {
+    clearTimeout(scoreTimer);
+    if (!scoreClock || document.hidden) return;
+    const now = performance.now();
+    if (now >= scoreClock.nextAt) {
+      const ticks = 1 + Math.floor((now - scoreClock.nextAt) / scoreClock.tickMs);
+      scoreClock.auto += ticks;
+      scoreClock.nextAt += ticks * scoreClock.tickMs;
+    }
+    scoreTimer = setTimeout(renderScore, Math.ceil(scoreClock.nextAt - now));
+    const score = scoreClock.auto + scoreClock.count;
+    if (score === displayedScore) return;
+    displayedScore = score;
+    const formatted = formatCount(score);
     if (FX && FX.setOdometer) {
-      FX.setOdometer(boostNum, val, formatted);
+      FX.setOdometer(boostNum, score, formatted, playSound);
     } else {
       boostNum.textContent = formatted;
     }
+  }
+
+  function syncScore({ count, score, tickMs, nextTickMs }) {
+    if (![count, score, tickMs, nextTickMs].every(Number.isSafeInteger) ||
+        nextTickMs <= 0 || nextTickMs > tickMs) return 0;
+    const delta = scoreClock ? count - scoreClock.count : 0;
+    if (delta < 0) return 0; // A late GET must not undo a successful tap.
+    const auto = score - count;
+    if (!scoreClock || auto > scoreClock.auto) {
+      scoreClock = { auto, count, tickMs, nextAt: performance.now() + nextTickMs };
+    } else {
+      scoreClock.count = count;
+    }
+    renderScore(delta > 0);
+    return delta;
   }
 
   function applyLang(next) {
@@ -232,10 +260,9 @@
       });
       if (!res.ok) return;
       const data = await res.json();
-      const nextVal = Number(data.count);
-      if (isBackgroundPoll && currentCount !== null && nextVal > currentCount) {
-        const delta = nextVal - currentCount;
-        updateCountUI(nextVal);
+      // Only actual manual boosts trigger the worldwide activity notification.
+      const delta = syncScore(data);
+      if (isBackgroundPoll && delta > 0) {
         if (FX) FX.fireRemotePulse(boostBtn.getBoundingClientRect(), delta);
         if (livePulsePill) {
           livePulsePill.textContent = t("live_world_tpl").replace("{n}", String(delta));
@@ -245,8 +272,6 @@
             livePulsePill.hidden = true;
           }, 4200);
         }
-      } else {
-        updateCountUI(nextVal);
       }
       if (!isBackgroundPoll && data.retryAfter > 0) {
         startCooldown(Number(data.retryAfter));
@@ -254,7 +279,12 @@
     } catch {}
   }
 
-  // 12-second Live Global Heartbeat (runs only when tab is visible)
+  document.addEventListener("visibilitychange", () => {
+    renderScore();
+    if (!document.hidden && !inFlightPost) fetchCurrentCount(true);
+  });
+
+  // Poll for manual boosts only. Automatic ticks need no requests.
   setInterval(() => {
     if (document.visibilityState === "visible" && !isCharging && !inFlightPost) {
       fetchCurrentCount(true);
@@ -313,7 +343,7 @@
         cache: "no-store",
       });
       const data = await res.json().catch(() => ({}));
-      if (typeof data.count === "number") updateCountUI(data.count);
+      syncScore(data);
 
       if (res.ok && data.accepted) {
         startCooldown(Number(data.retryAfter || 60));

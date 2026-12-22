@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-i18n-title="page_title">DeClaude — Time to Declaude | MITNC-1.0 &amp; Open AI Manifesto</title>
-  <meta name="description" content="Independent community page in 16 languages covering the #DeClaude movement, MIT + NO CLAUDE (MITNC-1.0) license, Anthropic's Dec 2026 research restrictions, live support counter, and X reactions." />
+  <meta name="description" content="Independent community page in 16 languages covering the #DeClaude movement, MIT + NO CLAUDE (MITNC-1.0) license, Anthropic's Dec 2026 research restrictions, a shared boost score, and X reactions." />
   <link rel="canonical" href="https://declaude.win/" />
   <meta name="theme-color" content="#F7F3EB" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="declaude.win" />
   <meta property="og:title" content="TIME TO DECLAUDE — Open AI Manifesto &amp; MITNC-1.0 Guide" />
-  <meta property="og:description" content="Join #DeClaude in 16 languages. Tap the live support counter, explore MITNC-1.0, and see why builders are moving to open &amp; rival AI models." />
+  <meta property="og:description" content="Join #DeClaude in 16 languages. Add to the shared boost score, explore MITNC-1.0, and see why builders are moving to open &amp; rival AI models." />
   <meta property="og:url" content="https://declaude.win/" />
   <meta property="og:image" content="https://declaude.win/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -21,7 +21,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TIME TO DECLAUDE — declaude.win" />
-  <meta name="twitter:description" content="Rules for thee, uncapped models for me? Explore #DeClaude in 16 languages, tap the live counter, and adopt MITNC-1.0." />
+  <meta name="twitter:description" content="Rules for thee, uncapped models for me? Explore #DeClaude in 16 languages, boost the global score, and adopt MITNC-1.0." />
   <meta name="twitter:image" content="https://declaude.win/assets/og-image.jpg" />
 
   <link rel="stylesheet" href="/styles.css?v=20261222e" />
@@ -33,7 +33,7 @@
     "@type": "WebPage",
     "name": "DeClaude — Time to Declaude",
     "url": "https://declaude.win/",
-    "description": "Independent 16-language community manifesto covering the #DeClaude movement, MITNC-1.0 license, live support counter, and open AI alternatives.",
+    "description": "Independent 16-language community manifesto covering the #DeClaude movement, MITNC-1.0 license, shared boost score, and open AI alternatives.",
     "inLanguage": "en",
     "datePublished": "2026-12-22",
     "dateModified": "2026-12-22"
@@ -85,13 +85,13 @@
       <!-- Centerpiece global live boost/join button right in the middle of the first screen -->
       <div class="center-counter-stage">
         <div class="boost-wrap">
-          <button type="button" id="join-counter-btn" class="boost-btn" aria-live="polite">
+          <button type="button" id="join-counter-btn" class="boost-btn" aria-describedby="boost-caption">
             <span class="boost-top">
               <span class="boost-pulse" aria-hidden="true"></span>
               <span class="boost-label" data-i18n="join_btn_label">✊ JOIN #DECLAUDE</span>
             </span>
             <span class="boost-count-row">
-              <span id="join-count-num" class="boost-num">—</span>
+              <span id="join-count-num" class="boost-num" dir="ltr">—</span>
             </span>
             <span id="join-btn-sub" class="boost-sub" data-i18n="join_btn_sub">Tap +1 · Hold for Heavy Smash</span>
             <span id="join-cd-bar" class="boost-cd-bar" aria-hidden="true"></span>
@@ -99,7 +99,7 @@
           <span id="boost-pop" class="boost-pop" aria-hidden="true">+1</span>
         </div>
         <div class="boost-meta-row">
-          <p class="boost-caption" data-i18n="join_counter_caption">Global shared counter (60s cooldown per browser)</p>
+          <p id="boost-caption" class="boost-caption" data-i18n="join_counter_caption">Global score · Auto +1 every 3.5s · Tap +1 every 60s</p>
           <button type="button" id="sfx-btn" class="sfx-btn" aria-pressed="true">🔊 SFX</button>
           <span id="live-pulse-pill" class="live-pulse-pill" hidden></span>
         </div>
@@ -382,10 +382,10 @@ Disallow: /</code></pre>
   </aside>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="/i18n-1.js?v=20261222e"></script>
-  <script src="/i18n-2.js?v=20261222e"></script>
-  <script src="/fx.js?v=20261222e"></script>
+  <script src="/i18n-1.js?v=20261222f"></script>
+  <script src="/i18n-2.js?v=20261222f"></script>
+  <script src="/fx.js?v=20261222f"></script>
   <script src="/consent.js?v=20261222e"></script>
-  <script src="/app.js?v=20261222e"></script>
+  <script src="/app.js?v=20261222f"></script>
 </body>
 </html>

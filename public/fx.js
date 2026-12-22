@@ -179,7 +179,7 @@
   // =========================================================================
   let lastOdoValue = null;
 
-  function setOdometer(container, numValue, formattedStr) {
+  function setOdometer(container, numValue, formattedStr, playSound = true) {
     if (!container) return;
     const str = formattedStr || String(numValue);
     container.setAttribute("aria-label", str);
@@ -221,7 +221,9 @@
           frag.appendChild(col);
           if (lastOdoValue === null) {
             requestAnimationFrame(() => {
-              requestAnimationFrame(() => ribbon.setAttribute("data-d", ch));
+              requestAnimationFrame(() => {
+                if (lastOdoValue === numValue) ribbon.setAttribute("data-d", ch);
+              });
             });
           }
         } else {
@@ -244,7 +246,7 @@
       });
     }
 
-    if (lastOdoValue !== null && numValue > lastOdoValue) {
+    if (playSound && lastOdoValue !== null && numValue > lastOdoValue) {
       playTickSfx();
     }
     lastOdoValue = numValue;
