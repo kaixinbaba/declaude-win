@@ -82,10 +82,11 @@
   function notePrivacySignal() {
     var n = document.querySelector('[data-consent-note]');
     if (!n) return;
-    var isZh = document.documentElement.lang === 'zh-CN';
+    var curLang = document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang;
+    var dict = window.DC_I18N && window.DC_I18N[curLang];
     n.hidden = false;
-    n.textContent = isZh
-      ? '你的浏览器发送了隐私信号（DNT / GPC），GA4 保持关闭。'
+    n.textContent = (dict && dict.dnt_note)
+      ? dict.dnt_note
       : 'Your browser sends a privacy signal (Do Not Track or Global Privacy Control), so GA4 stays off.';
   }
 

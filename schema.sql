@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS counters (
+  id TEXT PRIMARY KEY,
+  count INTEGER NOT NULL DEFAULT 0
+);
+
+INSERT OR IGNORE INTO counters (id, count) VALUES ('join', 0);
+
+CREATE TABLE IF NOT EXISTS voters (
+  voter_hash TEXT PRIMARY KEY,
+  last_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ip_minute_hits (
+  ip_bucket TEXT PRIMARY KEY,
+  hits INTEGER NOT NULL DEFAULT 0,
+  expires_at INTEGER NOT NULL
+);

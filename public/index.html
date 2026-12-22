@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DeClaude — Time to Declaude | MITNC-1.0 &amp; Open AI Manifesto</title>
-  <meta name="description" content="Independent community page covering the #DeClaude movement, MIT + NO CLAUDE (MITNC-1.0) license, Anthropic's Dec 2026 research restrictions, X reactions, and practical steps to leave Claude." />
+  <title data-i18n-title="page_title">DeClaude — Time to Declaude | MITNC-1.0 &amp; Open AI Manifesto</title>
+  <meta name="description" content="Independent community page in 16 languages covering the #DeClaude movement, MIT + NO CLAUDE (MITNC-1.0) license, Anthropic's Dec 2026 research restrictions, live support counter, and X reactions." />
   <link rel="canonical" href="https://declaude.win/" />
   <meta name="theme-color" content="#F7F3EB" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="declaude.win" />
   <meta property="og:title" content="TIME TO DECLAUDE — Open AI Manifesto &amp; MITNC-1.0 Guide" />
-  <meta property="og:description" content="Why developers and AI researchers are joining #DeClaude, adopting MITNC-1.0, and moving to open &amp; competing AI models after Anthropic's Dec 18, 2026 research restrictions." />
+  <meta property="og:description" content="Join #DeClaude in 16 languages. Tap the live support counter, explore MITNC-1.0, and see why builders are moving to open &amp; rival AI models." />
   <meta property="og:url" content="https://declaude.win/" />
   <meta property="og:image" content="https://declaude.win/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -21,7 +21,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TIME TO DECLAUDE — declaude.win" />
-  <meta name="twitter:description" content="Rules for thee, uncapped models for me? Explore #DeClaude, MITNC-1.0, verified X reactions, and how to move off Claude." />
+  <meta name="twitter:description" content="Rules for thee, uncapped models for me? Explore #DeClaude in 16 languages, tap the live counter, and adopt MITNC-1.0." />
   <meta name="twitter:image" content="https://declaude.win/assets/og-image.jpg" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -33,7 +33,7 @@
     "@type": "WebPage",
     "name": "DeClaude — Time to Declaude",
     "url": "https://declaude.win/",
-    "description": "Independent community manifesto covering the #DeClaude movement, the MIT + NO CLAUDE (MITNC-1.0) license, Anthropic's December 18, 2026 research restrictions, and open AI alternatives.",
+    "description": "Independent 16-language community manifesto covering the #DeClaude movement, MITNC-1.0 license, live support counter, and open AI alternatives.",
     "inLanguage": "en",
     "datePublished": "2026-12-22",
     "dateModified": "2026-12-22"
@@ -61,19 +61,42 @@
       </nav>
       <div class="topbar-controls">
         <button type="button" id="peek-btn" class="ctrl-btn" aria-pressed="false" data-i18n="btn_peek">Peek Art</button>
-        <button type="button" id="lang-btn" class="ctrl-btn ctrl-lang" aria-label="Switch language">中文</button>
+        <label class="lang-wrap" aria-label="Select language">
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <select id="lang-select" class="ctrl-btn ctrl-lang" aria-label="Language"></select>
+        </label>
       </div>
     </div>
   </header>
 
   <main id="top" class="page-wrap">
-    <!-- Hero -->
+    <!-- Hero (First Screen) -->
     <section class="hero">
       <div class="stamp-pill" data-i18n="hero_pill">UNOFFICIAL COMMUNITY PROTEST · #DECLAUDE · DEC 2026</div>
       <h1 class="hero-title">
         <span class="line-ink" data-i18n="hero_h1_1">TIME TO</span>
         <span class="line-red" data-i18n="hero_h1_2">DECLAUDE.</span>
       </h1>
+
+      <!-- Centerpiece global live boost/join button right in the middle of the first screen -->
+      <div class="center-counter-stage">
+        <div class="boost-wrap">
+          <button type="button" id="join-counter-btn" class="boost-btn" aria-live="polite">
+            <span class="boost-top">
+              <span class="boost-pulse" aria-hidden="true"></span>
+              <span class="boost-label" data-i18n="join_btn_label">✊ JOIN #DECLAUDE</span>
+            </span>
+            <span class="boost-count-row">
+              <span id="join-count-num" class="boost-num">—</span>
+            </span>
+            <span id="join-btn-sub" class="boost-sub" data-i18n="join_btn_sub">Tap to boost the count · 1 min cooldown</span>
+            <span id="join-cd-bar" class="boost-cd-bar" aria-hidden="true"></span>
+          </button>
+          <span id="boost-pop" class="boost-pop" aria-hidden="true">+1</span>
+        </div>
+        <p class="boost-caption" data-i18n="join_counter_caption">Global shared counter (60s cooldown per browser)</p>
+      </div>
+
       <p class="hero-sub" data-i18n="hero_sub">
         Public builders should not donate code, research, and benchmarks to a lab that locks down external AI research while keeping its own internal models uncapped. Open AI belongs to everyone.
       </p>
@@ -84,7 +107,7 @@
         <a href="https://x.com/ylecun/status/2134295429923676256" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="hero_cta_3">Yann LeCun on X ↗</a>
       </div>
 
-      <!-- Mobile-friendly inline glimpse of the satirical cartoon -->
+      <!-- Inline glimpse of the satirical cartoon -->
       <figure class="hero-art-card">
         <img src="/assets/bg-cartoon.webp" alt="Satirical cartoon showing AI mascots inspired by DeepSeek, OpenAI, Kimi, Gemini, Llama, and open-source tools playfully bonking a dazed CEO caricature" width="958" height="712" loading="eager" />
         <figcaption data-i18n="hero_art_cap">Satirical editorial caricature: the open &amp; rival AI ecosystem pushing back against gatekeeping.</figcaption>
@@ -308,10 +331,9 @@ Disallow: /</code></pre>
         </ol>
 
         <div class="rally-cta-row">
-          <button type="button" id="pledge-btn" class="btn btn-primary" aria-pressed="false" data-i18n="btn_pledge">I'm Declauding — Take the Pledge</button>
+          <a href="#top" class="btn btn-primary" data-i18n="join_btn_label">✊ JOIN #DECLAUDE</a>
           <a id="share-x-btn" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/tweet?text=Time%20to%20%23DeClaude.%20Open%20AI%20research%20belongs%20to%20everyone.%20See%20the%20MITNC-1.0%20protocol%20and%20starter%20kit%3A%20https%3A%2F%2Fdeclaude.win%2F" data-i18n="btn_share_x">Post #DeClaude on X ↗</a>
         </div>
-        <p id="pledge-status" class="pledge-note" data-i18n="pledge_hint">Local browser pledge only — we don't track visitors or fake inflated global counters.</p>
       </div>
     </section>
 
@@ -351,6 +373,8 @@ Disallow: /</code></pre>
   </aside>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/i18n-1.js"></script>
+  <script src="/i18n-2.js"></script>
   <script src="/consent.js"></script>
   <script src="/app.js"></script>
 </body>
