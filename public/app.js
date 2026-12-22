@@ -14,27 +14,35 @@
     enSnapshot[el.getAttribute("data-i18n")] = el.innerHTML;
   });
 
-  // Extra EN runtime strings
   const EN_STRINGS = {
     page_title: document.title,
     btn_peek_active: "Back to Text",
     btn_copied: "Copied!",
     toast_copied: "Copied to clipboard",
     toast_copy_fail: "Select & copy manually",
-    join_btn_sub: "Tap to boost the count · 1 min cooldown",
-    join_cooldown_tpl: "Cooldown · wait {s}s to boost again",
+    join_btn_sub: "Tap +1 · Hold for Heavy Smash",
+    join_cooldown_tpl: "Stress-Bag Mode · next +1 in {s}s (tap/hold to smash!)",
     join_toast_ok: "Counted! +1 for #DeClaude.",
-    join_toast_cd: "Already counted — wait {s}s to boost again.",
+    join_toast_smash: "CRITICAL SMASH! +1 for #DeClaude!",
+    join_toast_cd: "🥊 Stress-Bag Combo ×{c}! (Next real +1 in {s}s)",
     join_toast_err: "Counter temporarily unavailable. Try again soon.",
+    charge_hold_tpl: "⚡ Charging Smash... {p}%",
+    charge_max: "🔥 MAX SMASH READY — RELEASE!",
+    sfx_on: "🔊 SFX",
+    sfx_off: "🔇 Mute",
+    live_world_tpl: "⚡ +{n} live worldwide!",
     dnt_note:
       "Your browser sends a privacy signal (Do Not Track or Global Privacy Control), so GA4 stays off.",
   };
 
   const langList = window.DC_LANG_LIST || [{ code: "en", label: "English", dir: "ltr" }];
   const dictMap = window.DC_I18N || {};
+  const FX = window.DCFX || null;
 
   const langSelect = document.getElementById("lang-select");
   const peekBtn = document.getElementById("peek-btn");
+  const sfxBtn = document.getElementById("sfx-btn");
+  const livePulsePill = document.getElementById("live-pulse-pill");
   const toast = document.getElementById("toast");
 
   const boostBtn = document.getElementById("join-counter-btn");
@@ -43,7 +51,6 @@
   const boostBar = document.getElementById("join-cd-bar");
   const boostPop = document.getElementById("boost-pop");
 
-  // Populate 16-language selector
   langList.forEach((item) => {
     const opt = document.createElement("option");
     opt.value = item.code;
@@ -62,8 +69,11 @@
   }
 
   let lang = resolveInitialLang();
+  let currentCount = null;
   let cooldownUntilMs = 0;
   let cdTimer = null;
+  let bagCombo = 0;
+  let isCharging = false;
 
   function t(key) {
     if (lang !== "en" && dictMap[lang] && dictMap[lang][key] !== undefined) {
@@ -79,7 +89,22 @@
     showToast._t = setTimeout(() => toast.classList.remove("show"), 2300);
   }
 
+  function syncSfxButton() {
+    if (!sfxBtn || !FX) return;
+    const on = FX.isSfxEnabled();
+    sfxBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    sfxBtn.textContent = on ? t("sfx_on") : t("sfx_off");
+  }
+
+  if (sfxBtn && FX) {
+    sfxBtn.addEventListener("click", () => {
+      FX.setSfxEnabled(!FX.isSfxEnabled());
+      syncSfxButton();
+    });
+  }
+
   function renderCooldown() {
+    if (isCharging) return true;
     const remSec = Math.max(0, Math.ceil((cooldownUntilMs - Date.now()) / 1000));
     if (remSec > 0) {
       boostBtn.classList.add("is-cooldown");
@@ -87,6 +112,7 @@
       boostBar.style.width = `${Math.min(100, (remSec / 60) * 100)}%`;
       return true;
     }
+    bagCombo = 0;
     boostBtn.classList.remove("is-cooldown");
     boostSub.textContent = t("join_btn_sub");
     boostBar.style.width = "0%";
@@ -113,6 +139,25 @@
     }
   }
 
+  function formatCount(n) {
+    try {
+      return Number(n).toLocaleString("en-US");
+    } catch {
+      return String(n);
+    }
+  }
+
+  function updateCountUI(val) {
+    if (typeof val !== "number" || !Number.isFinite(val)) return;
+    currentCount = val;
+    const formatted = formatCount(val);
+    if (FX && FX.setOdometer) {
+      FX.setOdometer(boostNum, val, formatted);
+    } else {
+      boostNum.textContent = formatted;
+    }
+  }
+
   function applyLang(next) {
     const valid = next === "en" || dictMap[next] ? next : "en";
     lang = valid;
@@ -136,10 +181,10 @@
 
     const isPeek = document.body.classList.contains("peek-mode");
     peekBtn.textContent = isPeek ? t("btn_peek_active") : t("btn_peek");
+    syncSfxButton();
     renderCooldown();
   }
 
-  // Stable browser voter ID (used strictly for the 60s cooldown, stored only in localStorage)
   function getVoterId() {
     try {
       let id = localStorage.getItem("dc_voter_id");
@@ -156,33 +201,28 @@
     }
   }
 
-  function formatCount(n) {
-    try {
-      return Number(n).toLocaleString(lang === "zh" ? "zh-CN" : lang);
-    } catch {
-      return String(n);
-    }
-  }
-
-  function updateCountUI(val) {
-    if (typeof val === "number" && Number.isFinite(val)) {
-      boostNum.textContent = formatCount(val);
-    }
-  }
-
   function triggerAnim(cls) {
     boostBtn.classList.remove(cls);
     void boostBtn.offsetWidth;
     boostBtn.classList.add(cls);
   }
 
-  async function fetchCurrentCount() {
-    try {
-      const savedCd = Number(localStorage.getItem("dc_cd_until") || "0");
-      if (savedCd > Date.now()) {
-        startCooldown(Math.ceil((savedCd - Date.now()) / 1000));
-      }
-    } catch {}
+  function popPlusText(label) {
+    boostPop.textContent = label;
+    boostPop.classList.remove("show");
+    void boostPop.offsetWidth;
+    boostPop.classList.add("show");
+  }
+
+  async function fetchCurrentCount(isBackgroundPoll = false) {
+    if (!isBackgroundPoll) {
+      try {
+        const savedCd = Number(localStorage.getItem("dc_cd_until") || "0");
+        if (savedCd > Date.now()) {
+          startCooldown(Math.ceil((savedCd - Date.now()) / 1000));
+        }
+      } catch {}
+    }
     try {
       const voterId = getVoterId();
       const res = await fetch("/api/join", {
@@ -192,22 +232,79 @@
       });
       if (!res.ok) return;
       const data = await res.json();
-      updateCountUI(Number(data.count));
-      if (data.retryAfter > 0) startCooldown(Number(data.retryAfter));
-    } catch {
-      // Leave placeholder gracefully if API offline in local file preview
-    }
+      const nextVal = Number(data.count);
+      if (isBackgroundPoll && currentCount !== null && nextVal > currentCount) {
+        const delta = nextVal - currentCount;
+        updateCountUI(nextVal);
+        if (FX) FX.fireRemotePulse(boostBtn.getBoundingClientRect(), delta);
+        if (livePulsePill) {
+          livePulsePill.textContent = t("live_world_tpl").replace("{n}", String(delta));
+          livePulsePill.hidden = false;
+          clearTimeout(fetchCurrentCount._pt);
+          fetchCurrentCount._pt = setTimeout(() => {
+            livePulsePill.hidden = true;
+          }, 4200);
+        }
+      } else {
+        updateCountUI(nextVal);
+      }
+      if (!isBackgroundPoll && data.retryAfter > 0) {
+        startCooldown(Number(data.retryAfter));
+      }
+    } catch {}
   }
 
-  boostBtn.addEventListener("click", async () => {
+  // 12-second Live Global Heartbeat (runs only when tab is visible)
+  setInterval(() => {
+    if (document.visibilityState === "visible" && !isCharging && !inFlightPost) {
+      fetchCurrentCount(true);
+    }
+  }, 12000);
+
+  // =========================================================================
+  // Press-and-Hold Power Charge + Stress-Bag Sandbox + Real +1 Submission
+  // =========================================================================
+  const CHARGE_FULL_MS = 900;
+  let pointerDownAt = 0;
+  let chargeRaf = null;
+  let humStarted = false;
+  let lastPointerReleaseAt = 0;
+  let inFlightPost = false;
+
+  async function executePunchAction(power) {
     const remSec = Math.max(0, Math.ceil((cooldownUntilMs - Date.now()) / 1000));
+    const rect = boostBtn.getBoundingClientRect();
+    const heavy = power >= 0.35;
+    const maxHit = power >= 0.9;
+
+    // Stress-Bag Sandbox Mode during 60s cooldown: full arcade fun, zero server spam!
     if (remSec > 0) {
-      triggerAnim("is-shake");
-      showToast(t("join_toast_cd").replace("{s}", String(remSec)));
+      bagCombo++;
+      const tag = maxHit ? `MAX KO ×${bagCombo}!` : `COMBO ×${bagCombo}`;
+      if (FX) FX.firePunch({ rect, power: Math.max(power, 0.28), isCooldown: true, customWord: tag });
+      triggerAnim(heavy ? "is-bump" : "is-shake");
+      popPlusText(`×${bagCombo}`);
+      showToast(
+        t("join_toast_cd")
+          .replace("{c}", String(bagCombo))
+          .replace("{s}", String(remSec))
+      );
       return;
     }
 
-    boostBtn.disabled = true;
+    if (inFlightPost) return;
+    inFlightPost = true;
+    if (FX) {
+      FX.firePunch({
+        rect,
+        power,
+        isCooldown: false,
+        customWord: maxHit ? "SUPER KO! +1" : heavy ? "SMASH! +1" : "+1!",
+      });
+    }
+    triggerAnim("is-bump");
+    popPlusText("+1");
+
     try {
       const res = await fetch("/api/join", {
         method: "POST",
@@ -219,35 +316,102 @@
       if (typeof data.count === "number") updateCountUI(data.count);
 
       if (res.ok && data.accepted) {
-        triggerAnim("is-bump");
-        boostPop.classList.remove("show");
-        void boostPop.offsetWidth;
-        boostPop.classList.add("show");
         startCooldown(Number(data.retryAfter || 60));
         const pb = document.getElementById("post-boost-kit");
         if (pb) pb.hidden = false;
-        showToast(t("join_toast_ok"));
+        showToast(heavy ? t("join_toast_smash") : t("join_toast_ok"));
       } else if (res.status === 429) {
-        triggerAnim("is-shake");
         const wait = Math.max(1, Number(data.retryAfter || 60));
         startCooldown(wait);
-        showToast(t("join_toast_cd").replace("{s}", String(wait)));
+        bagCombo = 1;
+        showToast(t("join_toast_cd").replace("{c}", "1").replace("{s}", String(wait)));
       } else {
         showToast(t("join_toast_err"));
       }
     } catch {
       showToast(t("join_toast_err"));
     } finally {
-      boostBtn.disabled = false;
+      inFlightPost = false;
     }
+  }
+
+  function stepCharge() {
+    if (!isCharging) return;
+    const elapsed = performance.now() - pointerDownAt;
+    const prog = Math.min(1, elapsed / CHARGE_FULL_MS);
+
+    if (prog >= 0.14) {
+      boostBtn.classList.add("is-charging");
+      if (!humStarted && FX) {
+        FX.startChargeHum();
+        humStarted = true;
+      }
+      if (FX) FX.updateChargeVisual(boostBtn.getBoundingClientRect(), prog);
+
+      if (prog >= 0.96) {
+        boostBtn.classList.add("is-max-charge");
+        boostSub.textContent = t("charge_max");
+      } else {
+        boostSub.textContent = t("charge_hold_tpl").replace(
+          "{p}",
+          String(Math.round(prog * 100))
+        );
+      }
+    }
+    chargeRaf = requestAnimationFrame(stepCharge);
+  }
+
+  function endPointerCharge(shouldFire) {
+    if (!isCharging) return;
+    const elapsed = performance.now() - pointerDownAt;
+    const power = Math.min(1, elapsed / CHARGE_FULL_MS);
+    isCharging = false;
+    humStarted = false;
+    if (chargeRaf) {
+      cancelAnimationFrame(chargeRaf);
+      chargeRaf = null;
+    }
+    boostBtn.classList.remove("is-charging", "is-max-charge");
+    if (FX) {
+      FX.stopChargeHum();
+      FX.updateChargeVisual(null, 0);
+    }
+    renderCooldown();
+
+    if (shouldFire) {
+      lastPointerReleaseAt = Date.now();
+      executePunchAction(power);
+    }
+  }
+
+  boostBtn.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    isCharging = true;
+    humStarted = false;
+    pointerDownAt = performance.now();
+    try {
+      boostBtn.setPointerCapture(e.pointerId);
+    } catch {}
+    chargeRaf = requestAnimationFrame(stepCharge);
+  });
+
+  boostBtn.addEventListener("pointerup", (e) => {
+    try {
+      boostBtn.releasePointerCapture(e.pointerId);
+    } catch {}
+    endPointerCharge(true);
+  });
+
+  boostBtn.addEventListener("pointercancel", () => endPointerCharge(false));
+
+  // Keyboard (Enter / Space) & synthetic accessibility click fallback
+  boostBtn.addEventListener("click", () => {
+    if (Date.now() - lastPointerReleaseAt < 450) return;
+    executePunchAction(0.22);
   });
 
   langSelect.addEventListener("change", (e) => {
     applyLang(e.target.value);
-    const cur = Number(boostNum.textContent.replace(/[^\d]/g, ""));
-    if (!Number.isNaN(cur) && boostNum.textContent !== "—") {
-      updateCountUI(cur);
-    }
   });
 
   peekBtn.addEventListener("click", () => {
@@ -281,5 +445,5 @@
   document.head.appendChild(fontLink);
 
   applyLang(lang);
-  fetchCurrentCount();
+  fetchCurrentCount(false);
 })();

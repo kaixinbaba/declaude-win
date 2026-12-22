@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Rules for thee, uncapped models for me? Explore #DeClaude in 16 languages, tap the live counter, and adopt MITNC-1.0." />
   <meta name="twitter:image" content="https://declaude.win/assets/og-image.jpg" />
 
-  <link rel="stylesheet" href="/styles.css?v=20261222d" />
+  <link rel="stylesheet" href="/styles.css?v=20261222e" />
   <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
 
   <script type="application/ld+json">
@@ -41,6 +41,9 @@
   </script>
 </head>
 <body class="bg-visible">
+  <!-- Full-viewport 60fps comic shockwave & particle canvas -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
   <!-- Transparent satirical cartoon backdrop layer -->
   <div class="art-backdrop" aria-hidden="true">
     <img src="/assets/bg-cartoon.webp" alt="" width="958" height="712" decoding="async" />
@@ -90,12 +93,16 @@
             <span class="boost-count-row">
               <span id="join-count-num" class="boost-num">—</span>
             </span>
-            <span id="join-btn-sub" class="boost-sub" data-i18n="join_btn_sub">Tap to boost the count · 1 min cooldown</span>
+            <span id="join-btn-sub" class="boost-sub" data-i18n="join_btn_sub">Tap +1 · Hold for Heavy Smash</span>
             <span id="join-cd-bar" class="boost-cd-bar" aria-hidden="true"></span>
           </button>
           <span id="boost-pop" class="boost-pop" aria-hidden="true">+1</span>
         </div>
-        <p class="boost-caption" data-i18n="join_counter_caption">Global shared counter (60s cooldown per browser)</p>
+        <div class="boost-meta-row">
+          <p class="boost-caption" data-i18n="join_counter_caption">Global shared counter (60s cooldown per browser)</p>
+          <button type="button" id="sfx-btn" class="sfx-btn" aria-pressed="true">🔊 SFX</button>
+          <span id="live-pulse-pill" class="live-pulse-pill" hidden></span>
+        </div>
         <a href="/kit/" id="post-boost-kit" class="post-boost-kit" hidden data-i18n="hero_cta_kit">🧰 1-Click Chat Rescue &amp; Stack Card →</a>
       </div>
 
@@ -375,9 +382,10 @@ Disallow: /</code></pre>
   </aside>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="/i18n-1.js?v=20261222d"></script>
-  <script src="/i18n-2.js?v=20261222d"></script>
-  <script src="/consent.js?v=20261222d"></script>
-  <script src="/app.js?v=20261222d"></script>
+  <script src="/i18n-1.js?v=20261222e"></script>
+  <script src="/i18n-2.js?v=20261222e"></script>
+  <script src="/fx.js?v=20261222e"></script>
+  <script src="/consent.js?v=20261222e"></script>
+  <script src="/app.js?v=20261222e"></script>
 </body>
 </html>
