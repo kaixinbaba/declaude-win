@@ -292,7 +292,7 @@ body.peek-mode .footer {
   color: var(--ink);
 }
 
-.boost-btn.is-charging.is-max-charge .boost-num {
+.boost-btn.is-charging.is-max-charge .boost-count-row {
   color: var(--ink);
   text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.7);
 }
@@ -382,6 +382,14 @@ body.peek-mode .footer {
   display: flex;
   align-items: baseline;
   justify-content: center;
+  gap: 5px;
+  color: var(--marker);
+  text-shadow: 2px 2px 0 rgba(20, 18, 16, 0.65);
+}
+
+.boost-unit {
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .boost-num {
@@ -394,8 +402,6 @@ body.peek-mode .footer {
   font-size: clamp(2.4rem, 6vw, 3.6rem);
   line-height: 1.05;
   height: 1.05em;
-  color: var(--marker);
-  text-shadow: 2px 2px 0 rgba(20, 18, 16, 0.65);
   user-select: none;
 }
 
@@ -480,17 +486,6 @@ body.peek-mode .footer {
   align-items: center;
   justify-content: center;
   gap: 8px;
-}
-
-.boost-caption {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--muted);
-  background: rgba(247, 243, 235, 0.86);
-  border: 1.5px solid rgba(20, 18, 16, 0.25);
-  padding: 3px 10px;
-  border-radius: 999px;
 }
 
 .sfx-btn {
