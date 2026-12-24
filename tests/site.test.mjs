@@ -111,6 +111,14 @@ test("all supported manifesto locales include the new movement, badge and kit st
   assert.equal(DC_LANG_LIST.length,16);
   for (const {code} of DC_LANG_LIST) {
     if (code === "en") continue;
+    const copy = DC_I18N[code];
+    assert.match(copy.why_b1, /Opus/);
+    assert.match(copy.why_b2, /Fable 5\.2/);
+    assert.match(copy.why_b3, /Anthropic/);
+    assert.match(copy.why_b4, /60–90/);
+    assert.match(copy.layer3_p, /AGENTS\.md/);
+    assert.match(copy.layer3_p, /github\.com\/delip\/declauded/);
+    assert.doesNotMatch(copy.why_b2, /补认|悄悄|隱藏|ocultos|silencieux|Stille Drosselung|秘密の制限|Тихие ограничения/);
     for (const key of ["movement_answer","why_h2","move_chats","all_guides","kit_license","kit_badge","badge_format"]) {
       assert.ok(DC_I18N[code][key], code + " missing " + key);
     }
