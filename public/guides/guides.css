@@ -72,3 +72,10 @@
   .reading .topbar .ctrl-btn { padding: 5px 7px; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.bot-picker { margin-bottom: 22px; }
+.bot-picker fieldset { border: 2px solid; background: #fffdfa; min-width: 0; }
+.bot-picker legend { font-weight: 700; padding: 0 8px; }
+.bot-picker label { display: block; padding: 6px 0; cursor: pointer; }
+.bot-picker input { width: 18px; height: 18px; vertical-align: -3px; accent-color: var(--red-dark); }
+.bot-picker button { background: var(--marker); padding: 10px 14px; }
+#rules-status { font-size: .92rem; margin-inline-start: 8px; }

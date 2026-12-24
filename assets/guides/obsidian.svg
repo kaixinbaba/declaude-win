@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Claude export to Obsidian">
+  <defs>
+  <pattern id="dots" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse">
+  <circle cx="3" cy="3" r="1.5" fill="#191713" opacity=".17"/>
+  </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="630" rx="0" stroke="none" stroke-width="0" fill="#fcead4"/>
+  <rect x="0" y="117" width="1200" height="513" rx="0" stroke="none" stroke-width="0" fill="url(#dots)"/>
+  <rect x="0" y="0" width="1200" height="118" rx="0" stroke="none" stroke-width="0" fill="#191713"/>
+  <rect x="44" y="23" width="78" height="72" rx="6" stroke="none" stroke-width="0" fill="#fde047"/>
+  <text x="55" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="39" font-weight="700" fill="#191713">DC</text>
+  <text x="153" y="78" font-family="Helvetica Neue, Arial, sans-serif" font-size="53" font-weight="700" fill="#fffdf6">Claude export to Obsidian</text>
+  <text x="1076" y="75" font-family="Menlo, monospace" font-size="42" font-weight="700" fill="#fde047">02</text>
+  <rect x="59" y="217" width="360" height="303" rx="9" stroke="#191713" stroke-width="4" fill="#191713"/>
+  <rect x="51" y="208" width="360" height="303" rx="9" stroke="#191713" stroke-width="4" fill="#fffdf6"/>
+  <text x="87" y="271" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="#b82023">SELECT BOTH</text>
+  <path d="M83 346H375" stroke="#191713" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="86" y="326" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" fill="#191713">Chat ZIP</text>
+  <text x="86" y="396" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" fill="#191713">Project ZIP</text>
+  <rect x="83" y="428" width="290" height="52" rx="5" stroke="none" stroke-width="4" fill="#191713"/>
+  <text x="126" y="465" font-family="Menlo, monospace" font-size="32" font-weight="700" fill="#fde047">Convert</text>
+  <path d="M446 359H516M487 329L518 359L487 389" stroke="#b82023" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M565 190h207l34 38h342v330H565Z" stroke="#191713" stroke-width="5" fill="#191713" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M556 179h207l34 38h342v330H556Z" stroke="#191713" stroke-width="5" fill="#fde047" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="586" y="233" font-family="Menlo, monospace" font-size="32" font-weight="700" fill="#191713">VAULT</text>
+  <rect x="556" y="255" width="583" height="293" rx="5" stroke="#191713" stroke-width="4" fill="#fffdf6"/>
+  <path d="M602 282V489M602 315H636M602 375H636M602 432H636M602 489H636" stroke="#b82023" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="656" y="328" font-family="Menlo, monospace" font-size="39" font-weight="700" fill="#191713">README-INDEX.md</text>
+  <text x="656" y="386" font-family="Menlo, monospace" font-size="39" font-weight="700" fill="#191713">PROMPTS.md</text>
+  <text x="656" y="444" font-family="Menlo, monospace" font-size="39" font-weight="700" fill="#191713">conversations/</text>
+  <text x="656" y="502" font-family="Menlo, monospace" font-size="39" font-weight="700" fill="#191713">projects/</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Which MITNC license?">
+  <defs>
+  <pattern id="dots" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse">
+  <circle cx="3" cy="3" r="1.5" fill="#191713" opacity=".17"/>
+  </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="630" rx="0" stroke="none" stroke-width="0" fill="#fff9e9"/>
+  <rect x="0" y="117" width="1200" height="513" rx="0" stroke="none" stroke-width="0" fill="url(#dots)"/>
+  <rect x="0" y="0" width="1200" height="118" rx="0" stroke="none" stroke-width="0" fill="#191713"/>
+  <rect x="44" y="23" width="78" height="72" rx="6" stroke="none" stroke-width="0" fill="#fde047"/>
+  <text x="55" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="39" font-weight="700" fill="#191713">DC</text>
+  <text x="153" y="78" font-family="Helvetica Neue, Arial, sans-serif" font-size="53" font-weight="700" fill="#fffdf6">Which MITNC license?</text>
+  <text x="1076" y="75" font-family="Menlo, monospace" font-size="42" font-weight="700" fill="#fde047">01</text>
+  <path d="M69 187h470l36 36v351H69Z" stroke="#191713" stroke-width="5" fill="#191713" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M539 187v36h36" stroke="#191713" stroke-width="4" fill="#fde047" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58 176h470l36 36v351H58Z" stroke="#191713" stroke-width="5" fill="#fffdf6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M528 176v36h36" stroke="#191713" stroke-width="4" fill="#fde047" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M645 187h470l36 36v351H645Z" stroke="#191713" stroke-width="5" fill="#191713" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M1115 187v36h36" stroke="#191713" stroke-width="4" fill="#fde047" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M634 176h470l36 36v351H634Z" stroke="#191713" stroke-width="5" fill="#fffdf6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M1104 176v36h36" stroke="#191713" stroke-width="4" fill="#fde047" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="94" y="244" font-family="Menlo, monospace" font-size="49" font-weight="700" fill="#191713">MITNC-1.0</text>
+  <text x="674" y="244" font-family="Menlo, monospace" font-size="49" font-weight="700" fill="#191713">MITNC-1.1</text>
+  <rect x="93" y="275" width="350" height="58" rx="0" stroke="none" stroke-width="4" fill="#fde047"/>
+  <rect x="674" y="275" width="360" height="58" rx="0" stroke="none" stroke-width="4" fill="#fde047"/>
+  <text x="100" y="317" font-family="Helvetica Neue, Arial, sans-serif" font-size="41" font-weight="700" fill="#191713">MIT + No Claude</text>
+  <text x="680" y="317" font-family="Helvetica Neue, Arial, sans-serif" font-size="41" font-weight="700" fill="#191713">MIT + No Capture</text>
+  <text x="95" y="397" font-family="Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" fill="#191713">Names Anthropic</text>
+  <text x="95" y="443" font-family="Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" fill="#191713">and related parties</text>
+  <text x="675" y="397" font-family="Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" fill="#191713">Defines exclusions</text>
+  <text x="675" y="443" font-family="Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" fill="#191713">by conduct</text>
+  <path d="M95 477H524M674 477H1102" stroke="#191713" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="95" y="530" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#b82023">Tool use   §2(c)</text>
+  <text x="675" y="530" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#b82023">Tool use   §2(d)</text>
+</svg>

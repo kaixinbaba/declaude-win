@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claude Code Not Reading AGENTS.md? Check These Files | DeClaude</title>
+  <meta name="description" content="Diagnose a missing AGENTS.md in Claude Code. Check the working directory, competing CLAUDE.md files, version and project settings, then verify the import." />
+  <link rel="canonical" href="https://declaude.win/guides/claude-code-not-reading-agents-md/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="DeClaude" />
+  <meta property="og:title" content="Why is Claude Code ignoring AGENTS.md?" />
+  <meta property="og:description" content="Diagnose a missing AGENTS.md in Claude Code. Check the working directory, competing CLAUDE.md files, version and project settings, then verify the import." />
+  <meta property="og:url" content="https://declaude.win/guides/claude-code-not-reading-agents-md/" />
+  <meta property="og:image" content="https://declaude.win/assets/guides/instructions.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="In the default mode, a project CLAUDE.md takes priority. A single @AGENTS.md line imports shared instructions from the file beside it." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css?v=20261224" />
+  <link rel="stylesheet" href="/guides/guides.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Why is Claude Code ignoring AGENTS.md?",
+    "url": "https://declaude.win/guides/claude-code-not-reading-agents-md/",
+    "inLanguage": "en",
+    "description": "Diagnose a missing AGENTS.md in Claude Code. Check the working directory, competing CLAUDE.md files, version and project settings, then verify the import.",
+    "image": "https://declaude.win/assets/guides/instructions.png",
+    "headline": "Why is Claude Code ignoring AGENTS.md?",
+    "author": {
+      "@type": "Organization",
+      "name": "DeClaude",
+      "url": "https://declaude.win/"
+    },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "mainEntityOfPage": "https://declaude.win/guides/claude-code-not-reading-agents-md/"
+  }
+  </script>
+  <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
+</head>
+<body class="reading">
+  <a href="#main" class="jump">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand"><span class="brand-stamp">DC</span> declaude.win</a>
+      <nav aria-label="Primary">
+        <a href="/guides/">Guides</a>
+        <a class="ctrl-btn" href="/kit/">Exit Kit ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page-wrap">
+    <article>
+      <header class="headline">
+        <div class="edition"><a href="/guides/">Field guides</a> / Troubleshooting</div>
+        <h1>Why is Claude Code ignoring AGENTS.md?</h1>
+        <p class="standfirst">Claude Code can read <code>AGENTS.md</code> directly. In its default mode, a local <code>CLAUDE.md</code> or <code>CLAUDE.local.md</code> in the working directory or above it can change which instructions load. Check the paths before rewriting a rule.</p>
+        <p class="byline">DeClaude · <time datetime="2026-12-24">24 Dec 2026</time></p>
+      </header>
+      <div class="spread">
+        <nav class="toc" aria-label="In this guide">
+          <strong>In this guide</strong>
+          <a href="#diagnose">Check what actually loaded</a>
+          <a href="#paths">Look one folder up</a>
+          <a href="#choice">Choose one loading method</a>
+          <a href="#verify">Verify one specific rule</a>
+          <a class="action" href="/claude-md-to-agents-md/">Convert project rules →</a>
+        </nav>
+        <div class="story">
+          <figure>
+            <img src="/assets/guides/instructions.png" width="1200" height="630" alt="In the default mode, a project CLAUDE.md takes priority. A single @AGENTS.md line imports shared instructions from the file beside it." />
+            <figcaption>Left, two competing files. Right, one source of shared instructions and an explicit import.</figcaption>
+          </figure>
+          <h2 id="diagnose">Check what actually loaded</h2>
+          <p>Start a fresh session in the directory where you saw the problem. In your shell, run the following two read-only commands.</p>
+          <pre><code>pwd
+claude --version</code></pre>
+          <p>In Claude Code, open <code>/memory</code> and look for the path to your shared file. Run <code>/context all</code> for the session’s memory files. If the path is present, skip to the final check below. If it’s missing, follow the path upward from the folder printed by <code>pwd</code>.</p>
+          <p>Direct support starts with <strong>v2.1.277</strong>. Before v2.1.280 a directly loaded file could be absent from the list. Some sessions also lacked direct support before v2.1.281. Check the <a href="https://code.claude.com/docs/en/memory#agents-md">current Claude Code documentation</a> for your version.</p>
+          <h2 id="paths">Look one folder up</h2>
+          <p>Two teammates clone the same repository. One keeps a personal <code>CLAUDE.local.md</code> in the root. Only that person sees the problem, even though both have identical copies of the tracked files.</p>
+          <pre><code>repo/
+  AGENTS.md
+  CLAUDE.local.md
+  packages/
+    web/       ← session starts here</code></pre>
+          <p>In default mode the local file counts, as do <code>CLAUDE.md</code> and <code>.claude/CLAUDE.md</code> in this directory or an ancestor. Your personal <code>~/.claude/CLAUDE.md</code> is an exception. Check hidden directories before deciding to rename a file.</p>
+          <h2 id="choice">Choose one loading method</h2>
+          <ul>
+            <li><strong>Use the shared file directly.</strong> In a project with no competing Claude files, keep the common instructions in <code>AGENTS.md</code>. In <code>/config</code>, confirm that Project instructions allows it.</li>
+            <li><strong>Keep both files.</strong> Select <code>claude-md-and-agents-md</code> under Project instructions when available. Check the files for duplicate or conflicting directions.</li>
+            <li><strong>Use an explicit import.</strong> If your session only loads Claude files, put this line in the neighboring <code>CLAUDE.md</code> and keep any Claude-only notes below it.</li>
+          </ul>
+          <pre><code>@AGENTS.md</code></pre>
+          <p>A sentence asking the agent to read another file relies on it deciding to do so. The import loads the contents directly. Avoid importing back from <code>AGENTS.md</code>. If you already have valuable instructions in both files, compare them before merging. The <a href="/claude-md-to-agents-md/">local converter</a> can prepare drafts without touching your checkout.</p>
+          <h2 id="verify">Verify one specific rule</h2>
+          <p>Start again in the same directory. Confirm the path in <code>/memory</code>, then ask which test command the project recommends and which file contains it. Compare the answer with the file. If the file loaded but the command is wrong, search the other loaded files for conflicting test commands.</p>
+          <p class="note">Instruction files give the model context. Enforce required checks in your build or CI. The <a href="https://code.claude.com/docs/en/memory#when-agents-md-support-is-unavailable">session limitations</a> also cover disabled support and the first session after an upgrade.</p>
+          <nav class="next" aria-label="Continue">
+            <a href="/claude-md-to-agents-md/">Convert project rules →</a>
+            <a href="/guides/mitnc-license/">Check the repository license →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="footer">
+    <span><a href="/">DeClaude</a> · Independent community project · <a href="mailto:support@declaude.win">Contact</a></span>
+    <button class="link-btn" type="button" data-consent-open>Cookie settings</button>
+    <p class="privacy-note">PVUV measures page visits. Google Analytics runs only with consent and respects browser privacy signals.</p>
+    <p class="privacy-note consent-dnt" data-consent-note hidden aria-live="polite"></p>
+  </footer>
+  <aside class="consent-banner" data-consent-banner hidden aria-label="Analytics consent">
+    <p>Allow Google Analytics for 180 days? PVUV measures page visits either way.</p>
+    <div class="consent-actions">
+      <button type="button" class="ctrl-btn" data-consent="denied">Decline</button>
+      <button type="button" class="ctrl-btn consent-allow" data-consent="granted">Allow</button>
+    </div>
+  </aside>
+  <script src="/consent.js?v=20261222e"></script>
+</body>
+</html>

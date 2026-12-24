@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Which rules load?">
+  <defs>
+  <pattern id="dots" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse">
+  <circle cx="3" cy="3" r="1.5" fill="#191713" opacity=".17"/>
+  </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="630" rx="0" stroke="none" stroke-width="0" fill="#e6eff4"/>
+  <rect x="0" y="117" width="1200" height="513" rx="0" stroke="none" stroke-width="0" fill="url(#dots)"/>
+  <rect x="0" y="0" width="1200" height="118" rx="0" stroke="none" stroke-width="0" fill="#191713"/>
+  <rect x="44" y="23" width="78" height="72" rx="6" stroke="none" stroke-width="0" fill="#fde047"/>
+  <text x="55" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="39" font-weight="700" fill="#191713">DC</text>
+  <text x="153" y="78" font-family="Helvetica Neue, Arial, sans-serif" font-size="53" font-weight="700" fill="#fffdf6">Which rules load?</text>
+  <text x="1076" y="75" font-family="Menlo, monospace" font-size="42" font-weight="700" fill="#fde047">03</text>
+  <text x="60" y="207" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" fill="#191713">Default with both files</text>
+  <text x="662" y="207" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" fill="#191713">Explicit import</text>
+  <rect x="63" y="252" width="482" height="112" rx="9" stroke="#191713" stroke-width="4" fill="#191713"/>
+  <rect x="55" y="243" width="482" height="112" rx="9" stroke="#191713" stroke-width="4" fill="#fffdf6"/>
+  <text x="112" y="316" font-family="Menlo, monospace" font-size="46" font-weight="700" fill="#191713">CLAUDE.md</text>
+  <rect x="55" y="440" width="482" height="106" rx="9" stroke="#575a5c" stroke-width="4" fill="#f3f3ed"/>
+  <text x="109" y="508" font-family="Menlo, monospace" font-size="46" font-weight="700" fill="#585958">AGENTS.md</text>
+  <path d="M479 474l35 35m0 -35l-35 35" stroke="#b82023" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M599 202V552" stroke="#898885" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="667" y="251" width="477" height="146" rx="9" stroke="#191713" stroke-width="4" fill="#191713"/>
+  <rect x="659" y="242" width="477" height="146" rx="9" stroke="#191713" stroke-width="4" fill="#fffdf6"/>
+  <text x="704" y="300" font-family="Menlo, monospace" font-size="42" font-weight="700" fill="#191713">CLAUDE.md</text>
+  <rect x="700" y="318" width="300" height="47" rx="0" stroke="none" stroke-width="4" fill="#fde047"/>
+  <text x="706" y="355" font-family="Menlo, monospace" font-size="36" font-weight="700" fill="#191713">@AGENTS.md</text>
+  <path d="M910 399V452M891 431L910 452L929 431" stroke="#b82023" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="667" y="475" width="477" height="91" rx="9" stroke="#191713" stroke-width="4" fill="#191713"/>
+  <rect x="659" y="466" width="477" height="91" rx="9" stroke="#191713" stroke-width="4" fill="#fde047"/>
+  <text x="703" y="525" font-family="Menlo, monospace" font-size="42" font-weight="700" fill="#191713">AGENTS.md</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Three Claude crawlers">
+  <defs>
+  <pattern id="dots" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse">
+  <circle cx="3" cy="3" r="1.5" fill="#191713" opacity=".17"/>
+  </pattern>
+  </defs>
+  <rect x="0" y="0" width="1200" height="630" rx="0" stroke="none" stroke-width="0" fill="#e6f0e9"/>
+  <rect x="0" y="117" width="1200" height="513" rx="0" stroke="none" stroke-width="0" fill="url(#dots)"/>
+  <rect x="0" y="0" width="1200" height="118" rx="0" stroke="none" stroke-width="0" fill="#191713"/>
+  <rect x="44" y="23" width="78" height="72" rx="6" stroke="none" stroke-width="0" fill="#fde047"/>
+  <text x="55" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="39" font-weight="700" fill="#191713">DC</text>
+  <text x="153" y="78" font-family="Helvetica Neue, Arial, sans-serif" font-size="53" font-weight="700" fill="#fffdf6">Three Claude crawlers</text>
+  <text x="1076" y="75" font-family="Menlo, monospace" font-size="42" font-weight="700" fill="#fde047">04</text>
+  <rect x="66" y="180" width="1080" height="386" rx="9" stroke="#191713" stroke-width="4" fill="#191713"/>
+  <rect x="58" y="171" width="1080" height="386" rx="9" stroke="#191713" stroke-width="4" fill="#fffdf6"/>
+  <circle cx="120" cy="240" r="32" fill="#fde047"/>
+  <text x="109" y="253" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="#191713">1</text>
+  <text x="180" y="252" font-family="Menlo, monospace" font-size="40" font-weight="700" fill="#191713">ClaudeBot</text>
+  <path d="M619 240h83m-20 -19l20 19l-20 19" stroke="#b82023" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="735" y="254" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" fill="#191713">Training</text>
+  <circle cx="120" cy="364" r="32" fill="#191713"/>
+  <text x="109" y="377" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="#fffdf6">2</text>
+  <text x="180" y="376" font-family="Menlo, monospace" font-size="40" font-weight="700" fill="#191713">Claude-SearchBot</text>
+  <path d="M619 364h83m-20 -19l20 19l-20 19" stroke="#b82023" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="735" y="378" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" fill="#191713">Search indexing</text>
+  <circle cx="120" cy="488" r="32" fill="#191713"/>
+  <text x="109" y="501" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="#fffdf6">3</text>
+  <text x="180" y="500" font-family="Menlo, monospace" font-size="40" font-weight="700" fill="#191713">Claude-User</text>
+  <path d="M619 488h83m-20 -19l20 19l-20 19" stroke="#b82023" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="735" y="502" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" fill="#191713">User requests</text>
+  <path d="M86 304H1111M86 424H1111" stroke="#78736a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

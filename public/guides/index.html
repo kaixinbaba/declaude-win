@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeClaude Guides · Claude Exports, MITNC and AGENTS.md</title>
+  <meta name="description" content="Practical guides to taking your Claude chats to Obsidian, checking MITNC licenses, sharing codebase rules and choosing which crawlers can access your site." />
+  <link rel="canonical" href="https://declaude.win/guides/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DeClaude" />
+  <meta property="og:title" content="DeClaude field guides" />
+  <meta property="og:description" content="Practical guides to taking your Claude chats to Obsidian, checking MITNC licenses, sharing codebase rules and choosing which crawlers can access your site." />
+  <meta property="og:url" content="https://declaude.win/guides/" />
+  <meta property="og:image" content="https://declaude.win/assets/guides/mitnc.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MITNC 1.0 names Anthropic in section 2(a). MITNC 1.1 uses tests for restricted research and access. Check the license at your release tag." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css?v=20261224" />
+  <link rel="stylesheet" href="/guides/guides.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "DeClaude field guides",
+    "url": "https://declaude.win/guides/",
+    "inLanguage": "en",
+    "description": "Practical guides to taking your Claude chats to Obsidian, checking MITNC licenses, sharing codebase rules and choosing which crawlers can access your site.",
+    "image": "https://declaude.win/assets/guides/mitnc.png"
+  }
+  </script>
+  <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
+</head>
+<body class="reading">
+  <a href="#main" class="jump">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand"><span class="brand-stamp">DC</span> declaude.win</a>
+      <nav aria-label="Primary">
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a class="ctrl-btn" href="/kit/">Exit Kit ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page-wrap">
+    <header class="headline">
+      <div class="edition">DeClaude / Field guides</div>
+      <h1>Take your work with you</h1>
+      <p class="standfirst">Back up a conversation, move your project rules or check which license applies to the code you use.</p>
+      <nav class="next" aria-label="Local tools">
+        <a href="/kit/#rescue">Convert chats to Markdown →</a>
+        <a href="/claude-md-to-agents-md/">Convert CLAUDE.md to AGENTS.md →</a>
+      </nav>
+    </header>
+    <div class="catalog">
+      <a href="/guides/mitnc-license/">
+        <img alt="MITNC 1.0 names Anthropic in section 2(a). MITNC 1.1 uses tests for restricted research and access. Check the license at your release tag." width="1200" height="630" src="/assets/guides/mitnc.png" />
+        <span class="topic">Licensing</span>
+        <h2>MITNC 1.0 and 1.1 compared</h2>
+        <p>Identify the license a dependency actually ships before deciding how to handle it.</p>
+      </a>
+      <a href="/guides/claude-to-obsidian/">
+        <img alt="Conversation and project ZIPs turn into one folder with README-INDEX.md, PROMPTS.md, conversations and projects. Open that folder in Obsidian." width="1200" height="630" src="/assets/guides/obsidian.png" />
+        <span class="topic">Chat archives</span>
+        <h2>From Claude export to Obsidian vault</h2>
+        <p>Open your chats as Markdown, check the index and find the project instructions.</p>
+      </a>
+      <a href="/guides/claude-code-not-reading-agents-md/">
+        <img alt="In the default mode, a project CLAUDE.md takes priority. A single @AGENTS.md line imports shared instructions from the file beside it." width="1200" height="630" src="/assets/guides/instructions.png" loading="lazy" />
+        <span class="topic">Troubleshooting</span>
+        <h2>When Claude Code skips AGENTS.md</h2>
+        <p>Check the paths and settings that decide which project rules load.</p>
+      </a>
+      <a href="/guides/block-claudebot/">
+        <img alt="Three separate crawler choices for training with ClaudeBot, search with Claude-SearchBot and user requests with Claude-User." width="1200" height="630" src="/assets/guides/bots.png" loading="lazy" />
+        <span class="topic">Website controls</span>
+        <h2>Block ClaudeBot and keep search</h2>
+        <p>Choose the bots to restrict and copy your own robots.txt snippet.</p>
+      </a>
+    </div>
+  </main>
+  <footer class="footer">
+    <span><a href="/">DeClaude</a> · Independent community project · <a href="mailto:support@declaude.win">Contact</a></span>
+    <button class="link-btn" type="button" data-consent-open>Cookie settings</button>
+    <p class="privacy-note">PVUV measures page visits. Google Analytics runs only with consent and respects browser privacy signals.</p>
+    <p class="privacy-note consent-dnt" data-consent-note hidden aria-live="polite"></p>
+  </footer>
+  <aside class="consent-banner" data-consent-banner hidden aria-label="Analytics consent">
+    <p>Allow Google Analytics for 180 days? PVUV measures page visits either way.</p>
+    <div class="consent-actions">
+      <button type="button" class="ctrl-btn" data-consent="denied">Decline</button>
+      <button type="button" class="ctrl-btn consent-allow" data-consent="granted">Allow</button>
+    </div>
+  </aside>
+  <script src="/consent.js?v=20261222e"></script>
+</body>
+</html>
