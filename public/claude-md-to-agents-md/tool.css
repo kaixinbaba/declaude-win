@@ -1,0 +1,34 @@
+.tool-head h1 { font-size: clamp(2rem, 4.45vw, 3.45rem); margin: 12px 0; }
+.tool-head p { margin: 0; max-width: 74ch; font-size: 1.1rem; }
+.editor { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; align-items: start; }
+.editor section {
+  border: 2px solid var(--ink); box-shadow: var(--shadow); border-radius: var(--radius);
+  background: #fffdf6; padding: 19px; min-width: 0;
+}
+.editor .result-pane { background: #fff5be; }
+.editor-bar, .tool-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.editor-bar { justify-content: space-between; margin-bottom: 14px; }
+.editor-bar h2 { margin: 0; font: 700 1.12rem/1.5 var(--font-mono); }
+.editor textarea, .editor pre {
+  display: block; width: 100%; padding: 14px; margin: 14px 0;
+  font: .93rem/1.6 var(--font-mono); border: 1.5px solid var(--ink);
+  border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.editor textarea { resize: vertical; background: white; color: var(--ink); font-size: 1rem; }
+.editor textarea.drag { background: #fff6ce; }
+.editor pre { background: #1e1b19; color: #fffcf5; min-height: 13rem; max-height: 29rem; overflow: auto; }
+.editor [aria-pressed="true"] { color: var(--marker); background: var(--ink); }
+.tool-row, #tool-status, .editor details { font-size: .91rem; line-height: 1.5; }
+.editor summary, .editor details label { font-weight: 700; cursor: pointer; }
+.editor details { border-top: 1px solid #bbb2a2; margin-top: 20px; padding-top: 16px; }
+.editor button:disabled { opacity: .65; cursor: default; transform: none; box-shadow: none; }
+.plain { margin-left: auto; text-decoration: underline; background: none; padding: 8px; cursor: pointer; border: 0; color: var(--ink); }
+#file-count { font: 700 .8rem var(--font-mono); }
+#tool-status.error { color: var(--red-dark); font-weight: 670; }
+.tool-notes { max-width: 75ch; margin-top: 48px; font-size: 1.05rem; }
+@media (max-width: 800px) {
+  .editor { grid-template-columns: minmax(0,1fr); }
+  .editor section { padding: 14px; }
+  #source { height: 11rem; }
+  .editor pre { min-height: 8rem; }
+}
