@@ -121,7 +121,7 @@
         </tbody>
       </table>
       <h2>Does Codex read CLAUDE.md?</h2>
-      <p>By default Codex looks for <code>AGENTS.override.md</code>, then <code>AGENTS.md</code> in each project directory along the path to your working directory. Extra fallback names depend on your configuration. Check the <a href="https://developers.openai.com/codex/guides/agents-md/" target="_blank" rel="nofollow noopener noreferrer">Codex instructions guide</a> before duplicating rules.</p>
+      <p>By default Codex looks for <code>AGENTS.override.md</code>, then <code>AGENTS.md</code> in each project directory along the path to your working directory. Extra fallback names depend on your configuration. Check the <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="nofollow noopener noreferrer">Codex instructions guide</a> before duplicating rules.</p>
       <h2>How to review the draft</h2>
       <p>Open the referenced file first. Your shared rules may already live there. Copying the import into its own target creates a loop. If both files already exist, merge their content by hand, keep a single import and check <code>/memory</code> in a fresh Claude Code session.</p>
       <p>For full repository drafts including optional license and crawler files, use the <a href="/kit/#stack">repo kit</a>. To review Claude Code’s file selection, see <a href="https://code.claude.com/docs/en/memory#agents-md" target="_blank" rel="nofollow noopener noreferrer">the instructions reference</a>.</p>
@@ -160,7 +160,7 @@
       </details>
       <details data-faq>
         <summary>Will Codex load a very large AGENTS.md file?</summary>
-        <p><a href="https://developers.openai.com/codex/guides/agents-md/" target="_blank" rel="nofollow noopener noreferrer">Codex documents</a> a default combined project instruction limit of 32 KiB. The editor’s 1 MiB input limit is separate. Keep core rules near the top, review project_doc_max_bytes and confirm which files Codex loads when you start from a nested working directory.</p>
+        <p><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="nofollow noopener noreferrer">Codex documents</a> a default combined project instruction limit of 32 KiB. The editor’s 1 MiB input limit is separate. Keep core rules near the top, review project_doc_max_bytes and confirm which files Codex loads when you start from a nested working directory.</p>
       </details>
       <details data-faq>
         <summary>Can this tool migrate Claude Code hooks and skills?</summary>

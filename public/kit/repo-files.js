@@ -4,6 +4,13 @@
   const maxBytes = 1024 * 1024;
   const pointer = "@AGENTS.md\n";
 
+  async function readRules(file) {
+    if (file.size > maxBytes) throw Error("Use a file of 1 MiB or less.");
+    const buffer = await file.arrayBuffer();
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(buffer); }
+    catch { throw Error("Save the file in UTF-8 and try again."); }
+  }
+
   function convert(source) {
     const text = source.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
     if (text.includes("\0") || !text.trim()) throw Error("Choose a non-empty text file.");
@@ -74,5 +81,5 @@
     return lines.join("\n") + "\n";
   }
 
-  root.DCRepo = { convert, rulesFiles, maxBytes, draftScript };
+  root.DCRepo = { readRules, convert, rulesFiles, maxBytes, draftScript };
 })(globalThis);

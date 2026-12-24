@@ -51,7 +51,7 @@
     claudemd_prompt: "📄 可选：拖入你现有的 <code>CLAUDE.md</code>，自动将其规则装入生成的 <code>AGENTS.md</code>",
     chk_agents: "<code>AGENTS.md</code> 通用规则文件 + 单行 <code>CLAUDE.md</code>（<code>@AGENTS.md</code>）兼容指针",
     chk_robots: "<code>robots.txt</code>（限制三种现行爬虫及两个历史名称）",
-    chk_tdm: "<code>.well-known/tdmrep.json</code>（欧盟 DSM 第 4(3) 条机器可读拒抓声明）",
+    chk_tdm: "<code>.well-known/tdmrep.json</code>（机器可读的文本和数据挖掘权利保留声明）",
     chk_badge: "<code>DECLAUDE-BADGE.md</code>（README 立场徽章代码片段）",
     chk_mitnc: "<code>LICENSE</code>（<code>MITNC-1.0</code> —— <em>仅限你拥有 100% 原创版权的新仓库勾选；属源码可见自定义协议，非 OSI 开源协议</em>）",
     lbl_copyright: "MITNC-1.0 版权署名（年份 2026 自动生成）",
@@ -559,8 +559,7 @@
     state.customClaudeMd = state.customClaudeMdName = "";
     try {
       if (files.length !== 1 || !/\.(md|txt)$/i.test(file.name)) throw Error("Select one .md or .txt file.");
-      if (file.size > window.DCRepo.maxBytes) throw Error("Use a file of 1 MiB or less.");
-      const source = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
+      const source = await window.DCRepo.readRules(file);
       if (rulesVersion !== version) return;
       window.DCRepo.convert(source);
       state.customClaudeMd = source;
@@ -701,17 +700,8 @@ is furnished to do so, subject to the following conditions:
     if (wantTdm) {
       out.push({
         path: ".well-known/tdmrep.json",
-        content: JSON.stringify(
-          [
-            {
-              location: "/",
-              "tdm-reservation": 1,
-              "tdm-policy": "https://github.com/the-shop/mitnc/blob/v1.0/LICENSE",
-            },
-          ],
-          null,
-          2
-        ) + "\n",
+        // A reservation stands on its own. A source license is not a TDM policy endpoint.
+        content: JSON.stringify([{ location: "/", "tdm-reservation": 1 }], null, 2) + "\n",
       });
     }
 

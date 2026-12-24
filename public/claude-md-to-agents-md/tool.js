@@ -53,8 +53,7 @@
     if (!file) return;
     try {
       if (files.length !== 1 || !/\.(md|txt)$/i.test(file.name)) throw Error("Select one .md or .txt file.");
-      if (file.size > DCRepo.maxBytes) throw Error("Use a file of 1 MiB or less.");
-      const text = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
+      const text = await DCRepo.readRules(file);
       if (version !== request) return;
       if (!text.trim() || text.includes("\0")) throw Error("Choose a non-empty Markdown file.");
       if ((source.value || extra.value) && !window.confirm("Replace the current draft and Claude-only notes with this file?")) return;

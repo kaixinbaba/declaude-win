@@ -123,13 +123,15 @@ test("empty attachment slots and embedded code fences do not break the rest of a
   const data = { name:"Build", messages: [null, {sender:"human", text:code, files:[null],
     attachments: [null, { file_name:"Test.txt", extracted_content:code }]}] };
   const batch = await readExportFiles([await archive("conversations.json",[data]),
-    await archive("projects.json",[{ name:"Tools", prompt_template:code }])]);
+    await archive("projects.json",[{ name:"Tools", prompt_template:code, docs:[{filename:"Guide.md", content:"Hello"}] }])]);
   const {stats,files} = convertClaudeExport(batch);
   assert.equal(stats.messages,1);
   assert.equal(stats.missingAttachments,0);
   assert.ok(files[0].content.includes("(1 msgs)"));
   assert.ok(files[2].content.includes("messages: 1"));
-  for (const index of [1,2,3]) assert.ok(files[index].content.includes("\n" + code + "\n````"));
+  for (const index of [1,2,4]) assert.ok(files[index].content.includes("\n" + code + "\n````"));
+  assert.ok(files[4].content.includes("\n````\n\n## Project Knowledge Docs"));
+  assert.ok(files[4].content.includes("](./Tools/Guide.md)"));
 });
 
 test("stored ZIP fallback still works when the browser lacks raw compression", async () => {
@@ -140,4 +142,14 @@ test("stored ZIP fallback still works when the browser lacks raw compression", a
     const output = convertClaudeExport(await readExportFiles([part]));
     assert.equal(output.stats.conversations,1);
   } finally { globalThis.CompressionStream = previous; }
+});
+
+test("both draft tools reject invalid file encodings and never imply a license in a TDM reservation", async () => {
+  const { readRules } = globalThis.DCRepo;
+  assert.equal(await readRules(new File(["Run tests"],"a.md")), "Run tests");
+  await assert.rejects(readRules(new File([Uint8Array.of(255,254,128)],"b.md")), /UTF-8/);
+  await assert.rejects(readRules({size: maxBytes+1}), /1 MiB/);
+  const kit = readFileSync(new URL("../public/kit/kit.js",import.meta.url),"utf8");
+  assert.match(kit, /"tdm-reservation": 1/);
+  assert.doesNotMatch(kit, /"tdm-policy"/);
 });
