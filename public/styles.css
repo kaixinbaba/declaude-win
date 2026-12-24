@@ -535,7 +535,7 @@ body.peek-mode .footer {
 @keyframes stamp-slam {
   0% {
     opacity: 0;
-    transform: scale(1.55) rotate(-5deg);
+    transform: scale(var(--stamp-entry-scale, 1.55)) rotate(-5deg);
   }
   65% {
     opacity: 1;
@@ -1304,7 +1304,13 @@ code {
   outline-offset: 4px;
 }
 .file-control { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-.panel, .section-head, .footer { overflow-wrap: anywhere; }
+.panel, .section-head, .footer, .hero, .quote-card, .disclaimer-box { overflow-wrap: anywhere; }
+.panel a.btn-primary { color: white; }
+.panel a.btn-secondary { color: var(--ink); }
+@media (max-width: 840px) {
+  .hero .stamp-pill, .section .kicker { --stamp-entry-scale: .96; }
+  .quote-foot { flex-wrap: wrap; }
+}
 .topbar-inner { flex-wrap: wrap; }
 @media (max-width: 540px) {
   .topbar-inner { padding: 8px 12px; gap: 8px; }
