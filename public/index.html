@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Rules for thee, uncapped models for me? Explore #DeClaude in 16 languages, boost the global score, and adopt MITNC-1.0." />
   <meta name="twitter:image" content="https://declaude.win/assets/og-image.jpg" />
 
-  <link rel="stylesheet" href="/styles.css?v=20261222g" />
+  <link rel="stylesheet" href="/styles.css?v=20261224" />
   <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
 
   <script type="application/ld+json">
@@ -36,7 +36,7 @@
     "description": "Independent 16-language community manifesto covering the #DeClaude movement, MITNC-1.0 license, shared boost score, and open AI alternatives.",
     "inLanguage": "en",
     "datePublished": "2026-12-22",
-    "dateModified": "2026-12-22"
+    "dateModified": "2026-12-24"
   }
   </script>
 </head>
@@ -148,16 +148,22 @@
     <section id="why" class="section">
       <div class="section-head">
         <span class="kicker" data-i18n="why_kicker">01 · THE TRIGGER</span>
-        <h2 data-i18n="why_h2">What Happened on December 18, 2026?</h2>
+        <h2 data-i18n="why_h2">What is the DeClaude movement?</h2>
       </div>
       <div class="panel">
+        <p class="movement-answer" data-i18n="movement_answer">DeClaude is a community protest over limits on AI research. Alex Cheema wrote “time to declaude” and Yann LeCun echoed him. For some people it means leaving Claude. Others just want a copy of their chats or a way to share project rules across tools.</p>
+        <nav class="reading-links" aria-label="DeClaude resources">
+          <a href="#voices">Cheema &amp; LeCun ↓</a>
+          <a href="/kit/#rescue" data-i18n="move_chats">Export chats to Markdown</a>
+          <a href="/guides/" data-i18n="all_guides">Practical guides</a>
+        </nav>
         <p data-i18n="why_lead">
           On December 18, 2026, Anthropic published <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer"><em>Expanding our safeguards on AI research</em></a>, announcing sweeping restrictions on what paying users and outside researchers may do with Claude:
         </p>
         <ul class="bullet-list">
           <li data-i18n="why_b1"><strong>Total block on LLM pretraining research:</strong> Starting with its next Opus model, Claude blocks work on pretraining data, tokenizers, model architectures, optimizers, and scaling — <em>at all model sizes</em>, even tiny student experiments.</li>
-          <li data-i18n="why_b2"><strong>Silent downgrades disclosed retroactively:</strong> Anthropic admitted it had already baked capability limits into public <strong>Fable 5.2</strong> in November to cap how well Claude helps with pretraining, AI architectures, and kernels.</li>
-          <li data-i18n="why_b3"><strong>The double standard that lit the fuse:</strong> Anthropic wrote verbatim that <em>“our research models don’t have the limits described above.”</em> Uncapped intelligence for them; guardrails and fallbacks for everyone else.</li>
+          <li data-i18n="why_b2"><strong>Silent downgrades disclosed retroactively:</strong> Anthropic described targeted training changes since releasing <strong>Fable 5.2</strong> in November to cap how well Claude helps with pretraining, AI architectures, and kernels.</li>
+          <li data-i18n="why_b3"><strong>The double standard that lit the fuse:</strong> Anthropic says those limits do not apply to its internal research models.</li>
           <li data-i18n="why_b4"><strong>Lobbying for gatekeeping:</strong> The post also called for mandatory <strong>60–90 day waiting periods</strong> and government authority to block training runs or model releases across frontier developers.</li>
         </ul>
         <div class="callout-strip" data-i18n="why_callout">
@@ -237,7 +243,7 @@
           <div class="layer-box">
             <div class="layer-tag" data-i18n="layer1_tag">LAYER 1 · LICENSE</div>
             <h3>MIT + NO CLAUDE (<code>MITNC-1.0</code>)</h3>
-            <p data-i18n="layer1_p">Created by <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer"><code>the-shop/mitnc</code></a> (SPDX: <code>LicenseRef-MITNC-1.0</code>). Grants normal MIT freedoms to <strong>everyone else</strong> while explicitly excluding Anthropic, PBC, its affiliates, crawlers, training/RL/distillation/eval pipelines, and internal research models — plus EU DSM Art. 4(3) TDM opt-out.</p>
+            <p data-i18n="layer1_p">Created by <a href="https://github.com/the-shop/mitnc/tree/v1.0" target="_blank" rel="noopener noreferrer"><code>the-shop/mitnc</code></a> (SPDX: <code>LicenseRef-MITNC-1.0</code>). Grants normal MIT freedoms to <strong>everyone else</strong> while explicitly excluding Anthropic, PBC, its affiliates, crawlers, training/RL/distillation/eval pipelines, and internal research models — plus EU DSM Art. 4(3) TDM opt-out.</p>
           </div>
           <div class="layer-box">
             <div class="layer-tag" data-i18n="layer2_tag">LAYER 2 · CRAWLERS &amp; CI</div>
@@ -247,7 +253,7 @@
           <div class="layer-box">
             <div class="layer-tag" data-i18n="layer3_tag">LAYER 3 · WORKFLOW</div>
             <h3><code>AGENTS.md</code> &amp; Badges</h3>
-            <p data-i18n="layer3_p">Drop single-vendor <code>CLAUDE.md</code> lock-in in favor of neutral <code>AGENTS.md</code> so Codex, Gemini, DeepSeek, Kimi, Cursor, and open-weight agents work seamlessly. Signal your stance with the <a href="https://github.com/delip/declauded" target="_blank" rel="noopener noreferrer"><code>delip/declauded</code></a> badge.</p>
+            <p data-i18n="layer3_p">Keep shared build and test instructions in <code>AGENTS.md</code>. Check how each tool loads them. Signal your stance with the <a href="https://github.com/delip/declauded" target="_blank" rel="noopener noreferrer"><code>delip/declauded</code></a> badge.</p>
           </div>
         </div>
 
@@ -255,6 +261,11 @@
           <strong>Honest legal note:</strong> Because OSD §5 forbids discriminating against specific entities, <code>MITNC-1.0</code> is a <strong>source-available</strong> custom license — not OSI-approved open source. Only apply it to work where you own copyright, and never strip upstream MIT/Apache/GPL notices. Enforceability is actively debated.
         </p>
 
+        <nav class="reading-links" aria-label="Repository and website guides">
+          <a href="/guides/mitnc-license/">MITNC 1.0 vs 1.1</a>
+          <a href="/guides/block-claudebot/">ClaudeBot &amp; robots.txt</a>
+          <a href="/claude-md-to-agents-md/">CLAUDE.md → AGENTS.md</a>
+        </nav>
         <h3 class="kit-heading" data-i18n="kit_h3">One-Click DeClaude Starter Kit</h3>
 
         <div class="code-card">
@@ -262,7 +273,7 @@
             <span data-i18n="kit_robots">1. Block Anthropic crawlers (robots.txt) — already active on declaude.win</span>
             <button type="button" class="copy-btn" data-copy="copy-robots" data-i18n="btn_copy">Copy</button>
           </div>
-          <pre><code id="copy-robots">User-agent: ClaudeBot
+          <pre tabindex="0"><code id="copy-robots">User-agent: ClaudeBot
 Disallow: /
 
 User-agent: Claude-Web
@@ -280,10 +291,10 @@ Disallow: /</code></pre>
 
         <div class="code-card">
           <div class="code-head">
-            <span data-i18n="kit_license">2. Apply MITNC-1.0 LICENSE to a repo you own</span>
+            <span data-i18n="kit_license">2. Download a draft of MITNC-1.0 for review</span>
             <button type="button" class="copy-btn" data-copy="copy-license" data-i18n="btn_copy">Copy</button>
           </div>
-          <pre><code id="copy-license">draft=$(mktemp ./MITNC-1.0.XXXXXXXX) &amp;&amp; \
+          <pre tabindex="0"><code id="copy-license">draft=$(mktemp ./MITNC-1.0.XXXXXXXX) &amp;&amp; \
   curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/v1.0/LICENSE -o "$draft" &amp;&amp; \
   printf 'Review %s and edit the copyright line before use.\n' "$draft"</code></pre>
         </div>
@@ -293,7 +304,7 @@ Disallow: /</code></pre>
             <span data-i18n="kit_guard">3. Toggle crawler/CI/hook guards with zero dependencies</span>
             <button type="button" class="copy-btn" data-copy="copy-guard" data-i18n="btn_copy">Copy</button>
           </div>
-          <pre><code id="copy-guard">npx no-anthropic</code></pre>
+          <pre tabindex="0"><code id="copy-guard">npx no-anthropic</code></pre>
         </div>
 
         <div class="code-card">
@@ -301,7 +312,18 @@ Disallow: /</code></pre>
             <span data-i18n="kit_badge">4. Add the declauded badge to your README</span>
             <button type="button" class="copy-btn" data-copy="copy-badge" data-i18n="btn_copy">Copy</button>
           </div>
-          <pre><code id="copy-badge">[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)</code></pre>
+          <div class="badge-tools" id="declauded-badge">
+            <img src="/assets/declauded/declauded.svg" alt="declauded" width="141" height="30" />
+            <a href="https://github.com/delip/declauded">Delip Rao</a>
+            <a href="/assets/declauded/LICENSE.txt">MITNC-1.0</a>
+            <label><span data-i18n="badge_format">Format</span>
+              <select id="badge-format" class="ctrl-btn">
+                <option value="markdown">GitHub Markdown</option>
+                <option value="html">HTML</option>
+              </select>
+            </label>
+          </div>
+          <pre tabindex="0"><code id="copy-badge">[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)</code></pre>
         </div>
       </div>
     </section>
@@ -381,10 +403,10 @@ Disallow: /</code></pre>
   </aside>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="/i18n-1.js?v=20261222g"></script>
-  <script src="/i18n-2.js?v=20261222g"></script>
+  <script src="/i18n-1.js?v=20261224"></script>
+  <script src="/i18n-2.js?v=20261224"></script>
   <script src="/fx.js?v=20261222f"></script>
   <script src="/consent.js?v=20261222e"></script>
-  <script type="module" async src="/app.js?v=20261222h"></script>
+  <script type="module" async src="/app.js?v=20261224"></script>
 </body>
 </html>

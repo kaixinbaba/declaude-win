@@ -1282,3 +1282,36 @@ code {
     width: 100%;
   }
 }
+
+/* Guide links and the README preview use the same ink and paper as the manifesto. */
+.movement-answer { font-size: 1.12rem; font-weight: 600; }
+.reading-links, .badge-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 12px 0;
+  font-size: .92rem;
+}
+.reading-links { border-block: 1px solid var(--ink); margin: 1em 0; }
+.reading-links a { overflow-wrap: anywhere; }
+.badge-tools { background: var(--paper); padding: 14px; color: var(--ink); }
+.badge-tools label { margin-inline-start: auto; }
+.badge-tools select { max-width: 100%; }
+.code-card pre, .badge-tools { direction: ltr; text-align: left; }
+:focus-visible, label:has(.file-control:focus-visible) {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 4px;
+}
+.file-control { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.panel, .section-head, .footer { overflow-wrap: anywhere; }
+.topbar-inner { flex-wrap: wrap; }
+@media (max-width: 540px) {
+  .topbar-inner { padding: 8px 12px; gap: 8px; }
+  .topbar-controls { flex-wrap: wrap; max-width: 100%; }
+  .badge-tools label { margin-inline-start: 0; }
+  .section { scroll-margin-top: 118px; }
+  .topbar .ctrl-lang { max-width: 118px; }
+  .lang-globe { display: none; }
+  .reading-links { display: grid; }
+}
