@@ -39,7 +39,7 @@ test("the script stages drafts without changing existing files or interpreting M
   const cwd = mkdtempSync(join(tmpdir(),"dc-draft-"));
   try {
     writeFileSync(join(cwd,"AGENTS.md"),"original");
-    const files = rulesFiles("DECLAUDE_END\n$HOME\n  run tests  \n");
+    const files = rulesFiles("DECLAUDE_END\nDECLAUDE_END_2\n$HOME\n  run tests  \n");
     files.push({ path: ".well-known/tdmrep.json", content: "[]\n" });
     execFileSync("/bin/sh", [], { input:draftScript(files), cwd });
     assert.equal(readFileSync(join(cwd,"AGENTS.md"),"utf8"),"original");
@@ -105,4 +105,15 @@ test("reject damaged ZIPs, unsupported data, oversized input and manifests witho
   await assert.rejects(readExportFiles([new File(["{"],"projects.json")]),/Invalid JSON/);
   await assert.rejects(readExportFiles([new File(["[{}]"],"conversations.json")]),/Unrecognized/);
   assert.throws(()=>convertClaudeExport({ conversations: [], projects: [] }),/No chats/);
+});
+
+test("reserve numbered names and keep project notes separate from document folders", () => {
+  const result = convertClaudeExport({
+    conversations: ["Note", "Note_2", "note", "Note", "Note_2"].map(chat),
+    projects: ["Plan", "Plan.md.md"].map(name => ({ name, docs: [null, {filename:"todo",content:"OK"}] })),
+  });
+  const names = result.files.map(f => f.path.toLowerCase());
+  assert.equal(new Set(names).size, names.length);
+  for (const file of names) assert.ok(!names.includes(posix.dirname(file)));
+  assert.ok(names.includes("projects/plan_2/todo.md"));
 });

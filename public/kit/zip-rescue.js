@@ -298,9 +298,12 @@
   }
 
   function uniqueStem(used, stem) {
+    const key = stem.toLowerCase();
     let name = stem;
-    for (let suffix = 2; used.has(name.toLowerCase()); suffix++) name = stem + "_" + suffix;
-    used.add(name.toLowerCase());
+    let suffix = used.get(key) ?? 2;
+    while (used.has(name.toLowerCase())) name = stem + "_" + suffix++;
+    used.set(name.toLowerCase(), 2);
+    used.set(key, suffix);
     return name;
   }
 
@@ -421,7 +424,7 @@
     if (!convRaw.length && !projRaw.length) {
       throw Error("No chats or projects found. Select your conversation or project ZIPs or JSON files.");
     }
-    const usedPaths = new Set();
+    const usedPaths = new Map();
     const convRecords = [];
     const promptFreq = new Map();
     let totalMessages = 0;
@@ -492,19 +495,19 @@
 
     // Parse projects.json (custom system prompts & project knowledge docs)
     const projectInstructions = [];
-    const projectNames = new Set();
+    const projectNames = new Map();
     const projectLinks = [];
     for (const pr of projRaw) {
       if (!pr || typeof pr !== "object") continue;
       const pName = String(pr.name || "Untitled Project").trim();
-      const slug = uniqueStem(projectNames, sanitizeSlug(pName, "Project").replace(/\.md$/i, "") || "Project");
-      const docNames = new Set();
+      const slug = uniqueStem(projectNames, sanitizeSlug(pName, "Project").replace(/(?:\.md)+$/i, "") || "Project");
+      const docNames = new Map();
       projectLinks.push(`- [${linkLabel(pName)}](./projects/${slug}.md)`);
       const promptTpl = String(pr.prompt_template || pr.system_prompt || "").trim();
       if (promptTpl) {
         projectInstructions.push({ name: pName, prompt: promptTpl });
       }
-      const docs = Array.isArray(pr.docs) ? pr.docs : [];
+      const docs = Array.isArray(pr.docs) ? pr.docs.filter(doc => doc && typeof doc === "object") : [];
       let pMd = `# Project: ${pName}\n\n`;
       if (pr.description) pMd += `${String(pr.description).trim()}\n\n`;
       if (promptTpl) {

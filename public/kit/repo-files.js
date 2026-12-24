@@ -65,7 +65,9 @@
       }
       if (path.startsWith(".well-known/")) lines.push('mkdir "$out/.well-known"');
       let end = "DECLAUDE_END";
-      while (content.includes(end)) end += "_";
+      // Only a full line can end a quoted here-document.
+      const rows = new Set(content.split("\n"));
+      for (let n = 2; rows.has(end); n++) end = "DECLAUDE_END_" + n;
       lines.push(`cat > "$out/${path}" <<'${end}'\n${content.replace(/\n$/, "")}\n${end}`);
     }
     lines.push(`printf 'Compare files in %s before using them.\\n' "$out"`);
