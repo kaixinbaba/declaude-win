@@ -44,6 +44,7 @@
 .story pre { border-radius: 5px; background: #1b1917; color: #fff7e2; white-space: pre-wrap; overflow-wrap: anywhere; padding: 18px; font: .94rem/1.65 var(--font-mono); }
 .story pre code { padding: 0; background: none; font-size: inherit; }
 .story table { border-collapse: collapse; width: 100%; font-size: 1rem; line-height: 1.55; }
+.story caption { text-align: left; font-weight: 660; padding: .5rem 0; }
 .story th, .story td { text-align: left; border: 1.5px solid var(--ink); vertical-align: top; padding: 13px; }
 .story th[scope="row"] { width: 26%; background: #fffcf5; }
 .story thead { background: var(--ink); color: var(--marker); }

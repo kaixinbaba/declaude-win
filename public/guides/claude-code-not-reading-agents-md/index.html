@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Claude Code Not Reading AGENTS.md? Check These Files | DeClaude</title>
-  <meta name="description" content="Diagnose a missing AGENTS.md in Claude Code. Check the working directory, competing CLAUDE.md files, version and project settings, then verify the import." />
+  <title>Claude Code Not Reading AGENTS.md? Fix It | DeClaude</title>
+  <meta name="description" content="Claude Code not reading AGENTS.md? Check the version, parent folders and Project instructions setting before changing your shared rules." />
   <link rel="canonical" href="https://declaude.win/guides/claude-code-not-reading-agents-md/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#f7f3eb" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DeClaude" />
-  <meta property="og:title" content="Why is Claude Code ignoring AGENTS.md?" />
-  <meta property="og:description" content="Diagnose a missing AGENTS.md in Claude Code. Check the working directory, competing CLAUDE.md files, version and project settings, then verify the import." />
+  <meta property="og:title" content="Claude Code not reading AGENTS.md?" />
+  <meta property="og:description" content="Claude Code not reading AGENTS.md? Check the version, parent folders and Project instructions setting before changing your shared rules." />
   <meta property="og:url" content="https://declaude.win/guides/claude-code-not-reading-agents-md/" />
   <meta property="og:image" content="https://declaude.win/assets/guides/instructions.png" />
   <meta property="og:image:width" content="1200" />
@@ -24,12 +24,12 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "name": "Why is Claude Code ignoring AGENTS.md?",
+    "name": "Claude Code not reading AGENTS.md?",
     "url": "https://declaude.win/guides/claude-code-not-reading-agents-md/",
     "inLanguage": "en",
-    "description": "Diagnose a missing AGENTS.md in Claude Code. Check the working directory, competing CLAUDE.md files, version and project settings, then verify the import.",
+    "description": "Claude Code not reading AGENTS.md? Check the version, parent folders and Project instructions setting before changing your shared rules.",
     "image": "https://declaude.win/assets/guides/instructions.png",
-    "headline": "Why is Claude Code ignoring AGENTS.md?",
+    "headline": "Claude Code not reading AGENTS.md?",
     "author": {
       "@type": "Organization",
       "name": "DeClaude",
@@ -41,6 +41,8 @@
   }
   </script>
   <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
+  <script type="application/ld+json" id="breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DeClaude","item":"https://declaude.win/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://declaude.win/guides/"},{"@type":"ListItem","position":3,"name":"Claude Code not reading AGENTS.md?","item":"https://declaude.win/guides/claude-code-not-reading-agents-md/"}]}</script>
+  <script type="application/ld+json" id="faq-data">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Claude Code read AGENTS.md automatically?","acceptedAnswer":{"@type":"Answer","text":"Claude Code can load AGENTS.md directly starting with v2.1.277. In the default mode, a competing Claude instruction file in your working directory or an ancestor changes that choice. Check the version, the session’s Project instructions setting and the actual files listed in /memory."}},{"@type":"Question","name":"Which file wins when both CLAUDE.md and AGENTS.md exist?","acceptedAnswer":{"@type":"Answer","text":"In the default mode, Claude Code uses the project’s Claude instructions when it finds both. You can select claude-md-and-agents-md to load both or add an explicit import to CLAUDE.md. Check for contradictory rules before enabling a second source of instructions."}},{"@type":"Question","name":"Why does AGENTS.md work for my teammate but fail for me?","acceptedAnswer":{"@type":"Answer","text":"A local CLAUDE.local.md can change discovery for just one developer. Compare your working directories, hidden instruction files, Claude Code versions and Project instructions settings. A clean Git status tells you little about personal files that are ignored by version control."}},{"@type":"Question","name":"Does my home directory CLAUDE.md block the project file?","acceptedAnswer":{"@type":"Answer","text":"Claude Code treats the personal file at ~/.claude/CLAUDE.md as an exception. It can load alongside the project’s AGENTS.md. Check the exact path carefully. A different CLAUDE.md in an ancestor of the project can still affect the default choice of files."}},{"@type":"Question","name":"Why is Project instructions missing from /config?","acceptedAnswer":{"@type":"Answer","text":"Check the installed version and whether the built-in AGENTS.md plugin is disabled. Anthropic also documents a possible delay in the first session after upgrading from v2.1.276 or earlier. Start a fresh terminal session and inspect the setting again before changing project files."}},{"@type":"Question","name":"Why does /memory omit a file that seems to work?","acceptedAnswer":{"@type":"Answer","text":"Claude Code versions before v2.1.280 could read AGENTS.md directly without listing it in /memory or /context. Check the version first. Ask about a distinctive project rule as a secondary check, then verify the loaded file paths again after updating Claude Code."}},{"@type":"Question","name":"Can I load AGENTS.md and keep my private CLAUDE.local.md?","acceptedAnswer":{"@type":"Answer","text":"Choose claude-md-and-agents-md in Project instructions where available. The default mode counts your local file when choosing which instructions to load. After changing the setting, restart in the same folder and check that both the shared and private paths appear in /memory."}},{"@type":"Question","name":"Will Claude Code read nested AGENTS.md files in a monorepo?","acceptedAnswer":{"@type":"Answer","text":"Claude Code can load a nested AGENTS.md when it reads a file in that subdirectory. In default mode, check for competing Claude files there too. Distinguish the files present at startup from those loaded after opening code in a particular package."}},{"@type":"Question","name":"Does Claude Code use AGENTS.override.md like Codex?","acceptedAnswer":{"@type":"Answer","text":"Claude Code’s direct discovery skips AGENTS.override.md and AGENTS.local.md. Codex can select AGENTS.override.md ahead of AGENTS.md in the same directory. If you need both tools to see a shared command, keep it in a file each tool actually loads and test each session."}},{"@type":"Question","name":"Can I use .claude/AGENTS.md instead of a root file?","acceptedAnswer":{"@type":"Answer","text":"Claude Code can read .claude/AGENTS.md along the starting path when direct loading is enabled. Other tools may look only for instructions in the directory itself. For rules shared with Codex, a root AGENTS.md usually gives you a simpler path to check."}},{"@type":"Question","name":"Will importing AGENTS.md twice duplicate all the rules?","acceptedAnswer":{"@type":"Answer","text":"Claude Code documents a check for an AGENTS.md it has already loaded through an import or symlink when both file types are enabled. Two separate copies of the same sentences can still disagree later. Keep one shared file and check references in both directions."}},{"@type":"Question","name":"Why does Claude ignore a rule when the file is already loaded?","acceptedAnswer":{"@type":"Answer","text":"Loaded instructions give Claude Code context. Search for conflicting commands in other loaded files, then test a single specific rule in a fresh session. Put requirements such as passing tests into the build or continuous integration system so failures are visible independently."}}]}</script>
 </head>
 <body class="reading">
   <a href="#main" class="jump">Skip to content</a>
@@ -57,9 +59,15 @@
     <article>
       <header class="headline">
         <div class="edition"><a href="/guides/">Field guides</a> / Troubleshooting</div>
-        <h1>Why is Claude Code ignoring AGENTS.md?</h1>
-        <p class="standfirst">Claude Code can read <code>AGENTS.md</code> directly. In its default mode, a local <code>CLAUDE.md</code> or <code>CLAUDE.local.md</code> in the working directory or above it can change which instructions load. Check the paths before rewriting a rule.</p>
-        <p class="byline">DeClaude · <time datetime="2026-12-24">24 Dec 2026</time></p>
+        <h1>Claude Code not reading AGENTS.md?</h1>
+        <p class="standfirst">Claude Code can read <code>AGENTS.md</code> directly. In its default mode, a local <code>CLAUDE.md</code> or <code>CLAUDE.local.md</code> in the working directory or above it can change which instructions load.</p>
+        <p class="byline">DeClaude · Sources checked and last updated <time datetime="2026-12-24">2026-12-24</time></p>
+        <dl class="quick" aria-label="At a glance">
+          <div><dt>Direct support?</dt><dd>Starts in v2.1.277.</dd></div>
+          <div><dt>What loaded?</dt><dd>Check /memory in a new session.</dd></div>
+          <div><dt>First file to check?</dt><dd>Look for a local CLAUDE.md.</dd></div>
+          <div><dt>Need both files?</dt><dd><a href="/claude-md-to-agents-md/">Preview two free drafts →</a></dd></div>
+        </dl>
       </header>
       <div class="spread">
         <nav class="toc" aria-label="In this guide">
@@ -68,11 +76,12 @@
           <a href="#paths">Look one folder up</a>
           <a href="#choice">Choose one loading method</a>
           <a href="#verify">Verify one specific rule</a>
+          <a href="#faq">Common questions</a>
           <a class="action" href="/claude-md-to-agents-md/">Convert project rules →</a>
         </nav>
         <div class="story">
           <figure>
-            <img src="/assets/guides/instructions.png" width="1200" height="630" alt="In the default mode, a project CLAUDE.md takes priority. A single @AGENTS.md line imports shared instructions from the file beside it." />
+            <img loading="lazy" src="/assets/guides/instructions.png" width="1200" height="630" alt="In the default mode, a project CLAUDE.md takes priority. A single @AGENTS.md line imports shared instructions from the file beside it." />
             <figcaption>Left, two competing files. Right, one source of shared instructions and an explicit import.</figcaption>
           </figure>
           <h2 id="diagnose">Check what actually loaded</h2>
@@ -80,7 +89,7 @@
           <pre><code>pwd
 claude --version</code></pre>
           <p>In Claude Code, open <code>/memory</code> and look for the path to your shared file. Run <code>/context all</code> for the session’s memory files. If the path is present, skip to the final check below. If it’s missing, follow the path upward from the folder printed by <code>pwd</code>.</p>
-          <p>Direct support starts with <strong>v2.1.277</strong>. Before v2.1.280 a directly loaded file could be absent from the list. Some sessions also lacked direct support before v2.1.281. Check the <a href="https://code.claude.com/docs/en/memory#agents-md">current Claude Code documentation</a> for your version.</p>
+          <p>Direct support starts with <strong>v2.1.277</strong>. Before v2.1.280 a directly loaded file could be absent from the list. Some sessions also lacked direct support before v2.1.281. Check the <a href="https://code.claude.com/docs/en/memory#agents-md" target="_blank" rel="nofollow noopener noreferrer">current Claude Code documentation</a> for your version.</p>
           <h2 id="paths">Look one folder up</h2>
           <p>Two teammates clone the same repository. One keeps a personal <code>CLAUDE.local.md</code> in the root. Only that person sees the problem, even though both have identical copies of the tracked files.</p>
           <pre><code>repo/
@@ -99,7 +108,56 @@ claude --version</code></pre>
           <p>A sentence asking the agent to read another file relies on it deciding to do so. The import loads the contents directly. Avoid importing back from <code>AGENTS.md</code>. If you already have valuable instructions in both files, compare them before merging. The <a href="/claude-md-to-agents-md/">local converter</a> can prepare drafts without touching your checkout.</p>
           <h2 id="verify">Verify one specific rule</h2>
           <p>Start again in the same directory. Confirm the path in <code>/memory</code>, then ask which test command the project recommends and which file contains it. Compare the answer with the file. If the file loaded but the command is wrong, search the other loaded files for conflicting test commands.</p>
-          <p class="note">Instruction files give the model context. Enforce required checks in your build or CI. The <a href="https://code.claude.com/docs/en/memory#when-agents-md-support-is-unavailable">session limitations</a> also cover disabled support and the first session after an upgrade.</p>
+          <p class="note">Instruction files give the model context. Enforce required checks in your build or CI. The <a href="https://code.claude.com/docs/en/memory#when-agents-md-support-is-unavailable" target="_blank" rel="nofollow noopener noreferrer">session limitations</a> also cover disabled support and the first session after an upgrade.</p>
+          <h2 id="faq">Questions about instruction loading</h2>
+          <details data-faq>
+            <summary>Does Claude Code read AGENTS.md automatically?</summary>
+            <p>Claude Code can load AGENTS.md directly starting with v2.1.277. In the default mode, a competing Claude instruction file in your working directory or an ancestor changes that choice. Check the version, the session’s <a href="https://code.claude.com/docs/en/memory#choose-which-instruction-files-load" target="_blank" rel="nofollow noopener noreferrer">Project instructions setting</a> and the actual files listed in /memory.</p>
+          </details>
+          <details data-faq>
+            <summary>Which file wins when both CLAUDE.md and AGENTS.md exist?</summary>
+            <p>In the default mode, Claude Code uses the project’s Claude instructions when it finds both. You can select claude-md-and-agents-md to load both or add an <a href="/claude-md-to-agents-md/">explicit import</a> to CLAUDE.md. Check for contradictory rules before enabling a second source of instructions.</p>
+          </details>
+          <details data-faq>
+            <summary>Why does AGENTS.md work for my teammate but fail for me?</summary>
+            <p>A local CLAUDE.local.md can change discovery for just one developer. Compare your working directories, hidden instruction files, Claude Code versions and <a href="https://code.claude.com/docs/en/memory#choose-which-instruction-files-load" target="_blank" rel="nofollow noopener noreferrer">Project instructions setting</a>s. A clean Git status tells you little about personal files that are ignored by version control.</p>
+          </details>
+          <details data-faq>
+            <summary>Does my home directory CLAUDE.md block the project file?</summary>
+            <p>Claude Code treats the personal file at ~/.claude/CLAUDE.md as an exception. It can load alongside the project’s AGENTS.md. Check the exact path carefully. A different CLAUDE.md in an ancestor of the project can still affect the default choice of files.</p>
+          </details>
+          <details data-faq>
+            <summary>Why is Project instructions missing from /config?</summary>
+            <p>Check the installed version and whether the built-in AGENTS.md plugin is disabled. <a href="https://code.claude.com/docs/en/memory#when-agents-md-support-is-unavailable" target="_blank" rel="nofollow noopener noreferrer">Anthropic also documents</a> a possible delay in the first session after upgrading from v2.1.276 or earlier. Start a fresh terminal session and inspect the setting again before changing project files.</p>
+          </details>
+          <details data-faq>
+            <summary>Why does /memory omit a file that seems to work?</summary>
+            <p>Claude Code versions before v2.1.280 could read AGENTS.md directly without listing it in /memory or /context. Check the version first. Ask about a distinctive project rule as a secondary check, then verify the loaded file paths again after updating Claude Code.</p>
+          </details>
+          <details data-faq>
+            <summary>Can I load AGENTS.md and keep my private CLAUDE.local.md?</summary>
+            <p>Choose claude-md-and-agents-md in Project instructions where available. The default mode counts your local file when choosing which instructions to load. After changing the setting, restart in the same folder and check that both the shared and private paths appear in /memory.</p>
+          </details>
+          <details data-faq>
+            <summary>Will Claude Code read nested AGENTS.md files in a monorepo?</summary>
+            <p>Claude Code can load a nested AGENTS.md when it reads a file in that subdirectory. In default mode, check for competing Claude files there too. Distinguish the files present at startup from those loaded after opening code in a particular package.</p>
+          </details>
+          <details data-faq>
+            <summary>Does Claude Code use AGENTS.override.md like Codex?</summary>
+            <p>Claude Code’s direct discovery skips AGENTS.override.md and AGENTS.local.md. <a href="https://developers.openai.com/codex/guides/agents-md/" target="_blank" rel="nofollow noopener noreferrer">Codex can select</a> AGENTS.override.md ahead of AGENTS.md in the same directory. If you need both tools to see a shared command, keep it in a file each tool actually loads and test each session.</p>
+          </details>
+          <details data-faq>
+            <summary>Can I use .claude/AGENTS.md instead of a root file?</summary>
+            <p>Claude Code can read .claude/AGENTS.md along the starting path when direct loading is enabled. Other tools may look only for instructions in the directory itself. For rules shared with Codex, a root AGENTS.md usually gives you a simpler path to check.</p>
+          </details>
+          <details data-faq>
+            <summary>Will importing AGENTS.md twice duplicate all the rules?</summary>
+            <p>Claude Code documents a check for an AGENTS.md it has already loaded through an import or symlink when both file types are enabled. Two separate copies of the same sentences can still disagree later. Keep one shared file and check references in both directions.</p>
+          </details>
+          <details data-faq>
+            <summary>Why does Claude ignore a rule when the file is already loaded?</summary>
+            <p>Loaded instructions give Claude Code context. Search for conflicting commands in other loaded files, then test a single specific rule in a fresh session. Put requirements such as passing tests into the build or continuous integration system so failures are visible independently.</p>
+          </details>
           <nav class="next" aria-label="Continue">
             <a href="/claude-md-to-agents-md/">Convert project rules →</a>
             <a href="/guides/mitnc-license/">Check the repository license →</a>

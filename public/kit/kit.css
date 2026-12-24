@@ -415,6 +415,8 @@
   gap: 8px;
 }
 
+.mode-tab { transition-property: transform, box-shadow; }
+
 .mode-tab.active {
   background: var(--ink);
   color: var(--marker);
@@ -483,6 +485,10 @@
 }
 .kit-two-col > *, .mini-step, .r-stat { min-width: 0; }
 .kit-wrap .panel a.btn { color: var(--ink); }
-.kit-wrap .panel .ctrl-accent { color: var(--marker); }
+.kit-wrap .panel .ctrl-accent { color: var(--ink); }
 .kit-wrap .panel .mini-link { color: var(--ink); }
 .mini-num { color: var(--red-dark); }
+.kit-date { font: .82rem/1.4 var(--font-mono); margin: 8px auto; width: fit-content; background: var(--paper); padding: 2px 6px; }
+.kit-hero .kit-title { text-wrap: balance; overflow-wrap: anywhere; }
+.kit-wrap .quick { margin: 0 0 20px; }
+.archive-help h3#faq { margin: 24px 0 14px; }

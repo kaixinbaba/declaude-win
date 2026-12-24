@@ -10,13 +10,13 @@
     btn_peek: "看背景图",
     btn_peek_active: "返回工具台",
     fork_cta: "Fork 并改成我的阵容 ↓",
-    hero_badge: "100% 纯前端本地内存处理 · 0 字节上传 · 断网可用",
-    hero_h1: "一键 DeClaude 搬家与脱钩工作台",
+    hero_badge: "DeClaude 搬家工具 · 免费 · 本地处理",
+    hero_h1: "Claude JSON 转 Markdown",
     hero_sub: "把 Claude 对话按月整理成 Markdown，顺便把常用提示词和项目指令单独存一份。文件都在浏览器里处理。",
     tab_1: "① 聊天记录与 Prompt 一键搬家 (.zip)",
     tab_2: "② 选 AI 新阵容 & 下载仓库脱钩包",
     w1_kicker: "玩法 01 · 面向全体 Claude 用户",
-    w1_h2: "把 Claude 导出的 JSON 转成 Markdown",
+    w1_h2: "在本机备份 Claude 聊天记录",
     w1_trust:
       "<strong>隐私铁律：</strong>你拖入的导出 ZIP/JSON 仅在当前浏览器内存里由本地 JS 拆解转换，<strong>0 字节上传服务器</strong>——你甚至可以先断开 Wi-Fi 再拖入文件。",
     s1_num: "第 1 步 · 官方导出",
@@ -79,14 +79,34 @@
     archive_heading: "解压后先看哪个文件？",
     archive_desc: "打开 <code>README-INDEX.md</code> 按日期找对话，每段对话单独保存成一篇笔记。<code>PROMPTS.md</code> 收录导出包里的项目指令和部分较长的提示词。",
     obsidian_link: "在 Obsidian 中打开备份（英文） →",
-    manifest_question: "只收到 manifest.json 怎么办？",
-    manifest_answer: "里面有私密下载链接。请在本机打开，保持 Claude 登录，逐个下载对话和项目压缩包，再把这些 ZIP 一起选中。请勿分享清单。详见 <a href=\"https://support.claude.com/en/articles/9450526-export-your-claude-data\">官方导出说明</a>。",
-    project_question: "项目指令和资料怎么带走？",
-    project_answer: "把项目压缩包或 <code>projects.json</code> 和聊天一起选中。<code>projects/</code> 里会保留项目指令及能提取的文档文字。原始附件请另外保存。缺少项目关联信息的对话仍按日期归档。",
+    updated: "最近更新",
+    faq_title: "导出和备份常见问题",
+    guides_link: "全部指南（英文）",
+    quick: "<div><dt>输入文件？</dt><dd>聊天和项目的 ZIP 或 JSON。</dd></div>\n        <div><dt>输出内容？</dt><dd>每段对话一篇 Markdown 笔记。</dd></div>\n        <div><dt>原始附件？</dt><dd>请单独保存。</dd></div>\n        <div><dt>费用？</dt><dd><a href=\"#demo-export-btn\">免费试跑示例 ↓</a></dd></div>",
+    manifest_question: "为什么拿到的是 manifest.json？",
+    manifest_answer: "这是下载清单，里面有私密链接。请在本机打开，保持 Claude 登录，逐个下载聊天和项目压缩包，再把 ZIP 一起选中。清单不要转发给别人。详见<a href=\"https://support.claude.com/en/articles/9450526-export-your-claude-data\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">官方导出说明</a>。",
+    project_question: "怎么把 Claude 的项目资料也导出来？",
+    project_answer: "把项目压缩包或 <code>projects.json</code> 和聊天一起选中。<code>projects/</code> 里会保留项目指令及能提取的文档文字。原始附件请另存，聊天按日期归档，不会自动猜测项目归属。",
     limit_question: "文件太大怎么办？",
-    limit_answer: "请分批处理。单个 JSON 上限 180 MiB，单个 ZIP 和解压后的 JSON 总量上限均为 260 MiB。每批结果请解压到不同目录，以免覆盖索引。",
-    cancel_question: "退订 Claude 会丢失聊天记录吗？",
-    cancel_answer: "关闭续费后，当前付费方案会持续到计费周期结束。注销账号是另一项操作。先核对最早和最新的对话，检查项目笔记，另存原始附件。详见<a href=\"https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription\">各平台退订说明</a>。",
+    limit_answer: "请分批处理。单个 JSON 上限为 180 MiB，单个 ZIP 和解压后待处理的 JSON 总量上限均为 260 MiB。每批结果解压到不同目录，以免覆盖索引和旧笔记。",
+    cancel_question: "取消 Claude 订阅，聊天会一起消失吗？",
+    cancel_answer: "关掉续费后，当前付费方案会持续到计费周期结束。注销账号是另一项操作。建议先检查备份里最早和最新的对话，核对项目笔记，另存原始附件。详见<a href=\"https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">各平台退订说明</a>。",
+    all_question: "怎样批量导出 Claude 聊天记录并转成 Markdown？",
+    all_answer: "在 Claude 网页版或桌面版申请数据导出，把下载到的聊天 ZIP 一起选中，再保存转换结果。近期对话可能单独打包，请对照 Claude 检查最新的一条有没有遗漏。",
+    loose_question: "已经解压了，能直接转 conversations.json 吗？",
+    loose_answer: "可以直接选 <code>conversations.json</code>。工具会从聊天记录列表或 conversations 集合中逐条生成 Markdown 笔记，也能一起处理项目文件。避免同时选中原始压缩包和对应的解压文件，否则记录会重复。",
+    single_question: "能只导出某一个 Claude 项目的聊天吗？",
+    single_answer: "聊天按日期存储，项目资料另存为笔记。目前无法根据项目归属自动筛选对话。如果只想保留一个项目，请核对标题和对话正文，再把相关笔记复制到独立文件夹。",
+    owner_question: "为什么找不到导出数据按钮？",
+    owner_answer: "请用网页版或桌面版，打开 Settings → Privacy。Team 或 Enterprise 账号需要组织所有者开启成员自行导出的权限。确认账号无误后仍看不到按钮，可以请所有者检查设置。",
+    expiry_question: "Claude 导出邮件里的链接多久过期？",
+    expiry_answer: "官方说明为创建后 24 小时，链接可能只能打开一次。请登录原账号尽快下载。链接过期且账号仍可用时，可以重新申请导出。",
+    files_question: "为什么有些消息和附件不完整？",
+    files_answer: "较长的工具输出在原始导出中可能已经缩短，部分作品只有链接，上传文件也可能只剩文件名。请对照原对话检查关键内容，趁还能访问时另外保存原件。",
+    prompts_question: "为什么 PROMPTS.md 里的提示词比对话数量少？",
+    prompts_answer: "工具会收集可用的项目指令，并从长度为 60 到 4,000 个字符的用户消息里筛选，分组后最多保留 40 条。短问题和前后文请直接在各条聊天笔记中查找。",
+    local_question: "不上传聊天数据也能转换吗？",
+    local_answer: "文件在浏览器内存中处理。站点使用访问统计，想单独验证本地转换，可以先打开页面，断网后试跑示例，再在同一个标签页选择自己的导出文件。",
     standalone: "逐行预览 CLAUDE.md 转 AGENTS.md（英文）",
     agent_help: "AGENTS.md 没加载？（英文）",
     consent_deny: "拒绝",
@@ -245,6 +265,12 @@
       else if (enSnap[k] !== undefined) el.innerHTML = enSnap[k];
     });
     document.title = lang === "zh" ? ZH.meta_title : enSnap.meta_title.replace(/&amp;/g, "&");
+    const faq = document.getElementById("faq-data");
+    const entries = Array.from(document.querySelectorAll("[data-faq]"), el => ({
+      "@type": "Question", name: el.querySelector("summary").textContent,
+      acceptedAnswer: { "@type": "Answer", text: el.querySelector("p").textContent },
+    }));
+    faq.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: entries });
     langBtn.textContent = lang === "zh" ? "EN" : "中文";
     const isPeek = document.body.classList.contains("peek-mode");
     peekBtn.textContent = isPeek
