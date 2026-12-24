@@ -37,7 +37,7 @@
       total += value.byteLength;
       if (total > MAX_SINGLE_ENTRY_BYTES) {
         await reader.cancel();
-        throw new Error("Entry exceeds safe local memory limit (180 MB).");
+        throw new Error("Entry exceeds safe local memory limit (180 MiB).");
       }
       chunks.push(value);
     }
@@ -51,11 +51,17 @@
   }
 
   function inflateRaw(bytes) {
-    return streamTransform(bytes, new DecompressionStream("deflate-raw"));
+    let decoder;
+    try { decoder = new DecompressionStream("deflate-raw"); }
+    catch { throw Error("Unzip locally and select the JSON files. This browser cannot open compressed ZIPs."); }
+    return streamTransform(bytes, decoder);
   }
 
   function deflateRaw(bytes) {
-    return streamTransform(bytes, new CompressionStream("deflate-raw"));
+    let encoder;
+    try { encoder = new CompressionStream("deflate-raw"); }
+    catch { return bytes; } // Older implementations can still write a stored ZIP.
+    return streamTransform(bytes, encoder);
   }
 
   function safeRelPath(rawPath) {
@@ -339,6 +345,15 @@
     };
   }
 
+  // Prompts may contain their own fenced examples.
+  function fenced(value, language) {
+    const text = String(value);
+    let width = 3;
+    for (const [run] of text.matchAll(/`{3,}/g)) width = Math.max(width, run.length + 1);
+    const fence = "`".repeat(width);
+    return fence + language + "\n" + text + "\n" + fence;
+  }
+
   function renderMessageMarkdown(msg) {
     const senderRaw = String(msg.sender || msg.role || "unknown").toLowerCase();
     const isHuman = senderRaw === "human" || senderRaw === "user";
@@ -362,7 +377,7 @@
       } else if (blk.type === "tool_use") {
         const inputJson = blk.input ? JSON.stringify(blk.input, null, 2) : "";
         parts.push(
-          `<details>\n<summary>🔧 Tool Use: ${blk.name || "tool"}</summary>\n\n\`\`\`json\n${inputJson}\n\`\`\`\n\n</details>\n`
+          `<details>\n<summary>🔧 Tool Use: ${blk.name || "tool"}</summary>\n\n${fenced(inputJson, "json")}\n\n</details>\n`
         );
         wrotePrimary = true;
       } else if (blk.type === "tool_result") {
@@ -371,7 +386,7 @@
             ? blk.content
             : JSON.stringify(blk.content || "", null, 2);
         parts.push(
-          `<details>\n<summary>📎 Tool Result</summary>\n\n\`\`\`text\n${resTxt}\n\`\`\`\n\n</details>\n`
+          `<details>\n<summary>📎 Tool Result</summary>\n\n${fenced(resTxt, "text")}\n\n</details>\n`
         );
         wrotePrimary = true;
       }
@@ -392,10 +407,11 @@
 
     if (Array.isArray(msg.attachments)) {
       for (const att of msg.attachments) {
+        if (!att || typeof att !== "object") continue;
         const fn = att.file_name || "attachment";
         if (att.extracted_content) {
           parts.push(
-            `<details>\n<summary>📄 Attachment: ${fn}</summary>\n\n\`\`\`text\n${String(att.extracted_content).trim()}\n\`\`\`\n\n</details>\n`
+            `<details>\n<summary>📄 Attachment: ${fn}</summary>\n\n${fenced(String(att.extracted_content).trim(), "text")}\n\n</details>\n`
           );
         } else {
           missingBinaries++;
@@ -406,6 +422,7 @@
 
     if (Array.isArray(msg.files)) {
       for (const f of msg.files) {
+        if (!f || typeof f !== "object") continue;
         const fn = f.file_name || f.name || "file";
         missingBinaries++;
         parts.push(`> 📎 _Referenced file (${fn}) — binary file not included in official export._\n`);
@@ -420,7 +437,7 @@
     };
   }
 
-  function convertClaudeExport({ conversations: convRaw, projects: projRaw, skipped = 0 }) {
+  function convertClaudeExport({ conversations: convRaw = [], projects: projRaw = [], skipped = 0 }) {
     if (!convRaw.length && !projRaw.length) {
       throw Error("No chats or projects found. Select your conversation or project ZIPs or JSON files.");
     }
@@ -476,7 +493,7 @@
         `uuid: ${JSON.stringify(String(c.uuid || ""))}\n` +
         `created_at: ${JSON.stringify(String(c.created_at || ""))}\n` +
         `updated_at: ${JSON.stringify(String(c.updated_at || ""))}\n` +
-        `messages: ${msgs.length}\n` +
+        `messages: ${renderedMsgs.length}\n` +
         `---\n\n` +
         `# ${title}\n\n` +
         (c.summary ? `> **Summary:** ${String(c.summary).trim()}\n\n` : "") +
@@ -489,7 +506,7 @@
         relPath,
         dateIso: dt.iso,
         ts: dt.ts,
-        msgCount: msgs.length,
+        msgCount: renderedMsgs.length,
       });
     }
 
@@ -511,7 +528,7 @@
       let pMd = `# Project: ${pName}\n\n`;
       if (pr.description) pMd += `${String(pr.description).trim()}\n\n`;
       if (promptTpl) {
-        pMd += `## Custom Instructions (System Prompt)\n\n\`\`\`markdown\n${promptTpl}\n\`\`\`\n\n`;
+        pMd += `## Custom Instructions (System Prompt)\n\n${fenced(promptTpl, "markdown")}\n\n`;
       }
       if (docs.length) {
         pMd += `## Project Knowledge Docs (${docs.length})\n\n`;
@@ -547,7 +564,7 @@
       promptLines.push(`## 1. Project System Instructions\n`);
       projectInstructions.forEach((pi, idx) => {
         promptLines.push(
-          `### 1.${idx + 1} ${pi.name}\n\n\`\`\`markdown\n${pi.prompt}\n\`\`\`\n`
+          `### 1.${idx + 1} ${pi.name}\n\n${fenced(pi.prompt, "markdown")}\n`
         );
       });
     }
@@ -557,7 +574,7 @@
       sortedReusable.forEach((item, idx) => {
         const badge = item.count > 1 ? ` _(used ${item.count}×)_` : "";
         promptLines.push(
-          `### 2.${idx + 1} From "${item.sourceTitle}"${badge}\n\n\`\`\`markdown\n${item.text}\n\`\`\`\n`
+          `### 2.${idx + 1} From "${item.sourceTitle}"${badge}\n\n${fenced(item.text, "markdown")}\n`
         );
       });
     }

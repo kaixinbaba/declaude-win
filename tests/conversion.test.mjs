@@ -117,3 +117,27 @@ test("reserve numbered names and keep project notes separate from document folde
   for (const file of names) assert.ok(!names.includes(posix.dirname(file)));
   assert.ok(names.includes("projects/plan_2/todo.md"));
 });
+
+test("empty attachment slots and embedded code fences do not break the rest of an archive", async () => {
+  const code = ["Read the example below before making changes to the build script.", "```js", "run()", "```", "Then check it."].join("\n");
+  const data = { name:"Build", messages: [null, {sender:"human", text:code, files:[null],
+    attachments: [null, { file_name:"Test.txt", extracted_content:code }]}] };
+  const batch = await readExportFiles([await archive("conversations.json",[data]),
+    await archive("projects.json",[{ name:"Tools", prompt_template:code }])]);
+  const {stats,files} = convertClaudeExport(batch);
+  assert.equal(stats.messages,1);
+  assert.equal(stats.missingAttachments,0);
+  assert.ok(files[0].content.includes("(1 msgs)"));
+  assert.ok(files[2].content.includes("messages: 1"));
+  for (const index of [1,2,3]) assert.ok(files[index].content.includes("\n" + code + "\n````"));
+});
+
+test("stored ZIP fallback still works when the browser lacks raw compression", async () => {
+  const previous = globalThis.CompressionStream;
+  try {
+    globalThis.CompressionStream = class { constructor() { throw new TypeError("No raw stream"); } };
+    const part = await archive("conversations.json", [chat("Sample")]);
+    const output = convertClaudeExport(await readExportFiles([part]));
+    assert.equal(output.stats.conversations,1);
+  } finally { globalThis.CompressionStream = previous; }
+});

@@ -2,7 +2,7 @@
   "use strict";
 
   const ZH = {
-    meta_title: "一键 DeClaude 搬家与脱钩台 — 聊天记录本地导出 · 仓库脱钩 · 晒图接龙",
+    meta_title: "Claude JSON 转 Markdown，聊天记录和项目资料本地备份 | DeClaude",
     nav_back: "← 返回宣言首页",
     nav_rescue: "1. 聊天一键搬家",
     nav_stack: "2. 阵容 & 仓库脱钩",
@@ -550,15 +550,17 @@
   }
 
   let rulesVersion = 0;
-  async function ingestClaudeMdFile(file) {
+  async function ingestClaudeMdFile(files) {
+    const file = files?.[0];
     if (!file) return;
     const version = ++rulesVersion;
     const actions = document.querySelectorAll(".detox-actions button");
     actions.forEach(button => { button.disabled = true; });
     state.customClaudeMd = state.customClaudeMdName = "";
     try {
+      if (files.length !== 1 || !/\.(md|txt)$/i.test(file.name)) throw Error("Select one .md or .txt file.");
       if (file.size > window.DCRepo.maxBytes) throw Error("Use a file of 1 MiB or less.");
-      const source = await file.text();
+      const source = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
       if (rulesVersion !== version) return;
       window.DCRepo.convert(source);
       state.customClaudeMd = source;
@@ -575,13 +577,13 @@
   }
 
   claudemdInput.addEventListener("change", () => {
-    ingestClaudeMdFile(claudemdInput.files?.[0]);
+    ingestClaudeMdFile(claudemdInput.files);
     claudemdInput.value = "";
   });
   claudemdLabel.addEventListener("dragover", (e) => e.preventDefault());
   claudemdLabel.addEventListener("drop", (e) => {
     e.preventDefault();
-    ingestClaudeMdFile(e.dataTransfer?.files?.[0]);
+    ingestClaudeMdFile(e.dataTransfer?.files);
   });
 
   // Frozen upstream v1.0 verified against LICENSE in the site tests.
