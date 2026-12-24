@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Block ClaudeBot in robots.txt and Keep Search | DeClaude</title>
+  <meta name="description" content="Block ClaudeBot in robots.txt with a dedicated group. Choose whether to restrict search and user requests, then copy the rules for your site." />
+  <link rel="canonical" href="https://declaude.win/guides/block-claudebot/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="DeClaude" />
+  <meta property="og:title" content="How to block ClaudeBot in robots.txt" />
+  <meta property="og:description" content="Block ClaudeBot in robots.txt with a dedicated group. Choose whether to restrict search and user requests, then copy the rules for your site." />
+  <meta property="og:url" content="https://declaude.win/guides/block-claudebot/" />
+  <meta property="og:image" content="https://declaude.win/assets/guides/bots.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Three separate crawler choices for training with ClaudeBot, search with Claude-SearchBot and user requests with Claude-User." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css?v=20261224" />
+  <link rel="stylesheet" href="/guides/guides.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "How to block ClaudeBot in robots.txt",
+    "url": "https://declaude.win/guides/block-claudebot/",
+    "inLanguage": "en",
+    "description": "Block ClaudeBot in robots.txt with a dedicated group. Choose whether to restrict search and user requests, then copy the rules for your site.",
+    "image": "https://declaude.win/assets/guides/bots.png",
+    "headline": "How to block ClaudeBot in robots.txt",
+    "author": {
+      "@type": "Organization",
+      "name": "DeClaude",
+      "url": "https://declaude.win/"
+    },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "mainEntityOfPage": "https://declaude.win/guides/block-claudebot/"
+  }
+  </script>
+  <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
+  <script type="application/ld+json" id="breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DeClaude","item":"https://declaude.win/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://declaude.win/guides/"},{"@type":"ListItem","position":3,"name":"How to block ClaudeBot in robots.txt","item":"https://declaude.win/guides/block-claudebot/"}]}</script>
+  <script type="application/ld+json" id="faq-data">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does ClaudeBot respect robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Anthropic says its crawlers honor robots.txt directives. Publish a group that explicitly names ClaudeBot and check the file served from the root of each relevant host. A crawler preference has a different purpose from authentication, which you still need for private material."}},{"@type":"Question","name":"Should I block ClaudeBot if I want traffic from Claude search?","acceptedAnswer":{"@type":"Answer","text":"You can restrict the training crawler while leaving the separate search agent alone. Check the Claude-SearchBot and wildcard groups before publishing. Search visibility also depends on other factors, so permitting that bot cannot guarantee a citation or a visit to your page."}},{"@type":"Question","name":"What is the difference between Claude-User and Claude-SearchBot?","acceptedAnswer":{"@type":"Answer","text":"Claude-User retrieves pages in response to a user’s request. Claude-SearchBot helps with search indexing and result quality. If you want people to open a shared URL through Claude while limiting search indexing, review the two groups separately instead of applying one rule to both."}},{"@type":"Question","name":"Can I block ClaudeBot only on a blog or documentation folder?","acceptedAnswer":{"@type":"Answer","text":"Use a path such as /blog/ in the ClaudeBot group’s Disallow rule. Check that it matches the published URL, including the trailing slash and letter case. Review any longer Allow rules for the same agent that could permit part of the directory."}},{"@type":"Question","name":"Will blocking ClaudeBot also block Googlebot?","acceptedAnswer":{"@type":"Answer","text":"A rule naming only ClaudeBot applies to that crawler group. Review existing wildcard and Googlebot groups separately before saving the file. Accidentally replacing an entire robots.txt or adding Disallow under a wildcard can affect crawlers well beyond the one you intended."}},{"@type":"Question","name":"Do I need a robots.txt for every subdomain?","acceptedAnswer":{"@type":"Answer","text":"Publish the intended rules separately on each host you control. For example, a file at example.com does not set the policy for docs.example.com. Check the robots.txt response on both sites after deploying, even if they share the same source repository."}},{"@type":"Question","name":"Does a wildcard Disallow still apply to a named group?","acceptedAnswer":{"@type":"Answer","text":"RFC 9309 uses the wildcard group when a crawler finds no matching named group. If you add a new named group, include the path restrictions that should still apply to it. Review the complete effective policy before replacing a broad restriction with a narrower one."}},{"@type":"Question","name":"What if robots.txt has two ClaudeBot groups?","acceptedAnswer":{"@type":"Answer","text":"Matching groups combine under RFC 9309. Check both blocks for rules matching the same path, especially a longer Allow entry inside a blocked directory. Consolidating a crawler’s rules in one place can make the next review easier without changing the intended behavior."}},{"@type":"Question","name":"Can I slow ClaudeBot down instead of blocking it?","acceptedAnswer":{"@type":"Answer","text":"Anthropic documents support for Crawl-delay, a nonstandard extension. Check its current guidance for the crawler you want to limit, then monitor request rates on your own site. A delay changes the pace of permitted crawling and leaves the underlying path permissions in place."}},{"@type":"Question","name":"Does a general AI training preference override a ClaudeBot rule?","acceptedAnswer":{"@type":"Answer","text":"Anthropic says an explicit ClaudeBot rule for a path takes priority over its general training preference signal. If you publish both, check that they express the same choice. In particular, inspect old Allow entries before assuming a new site-wide preference covers every path."}},{"@type":"Question","name":"Will a new robots.txt rule remove previously collected pages?","acceptedAnswer":{"@type":"Answer","text":"A new rule tells crawlers how to handle future requests. It cannot recall a downloaded copy or verify the contents of an existing dataset. Save the change date and compare subsequent requests in your logs if you want to track the effect on crawling."}},{"@type":"Question","name":"Can I block ClaudeBot on my GitHub repository with a file in the repo?","acceptedAnswer":{"@type":"Answer","text":"A robots.txt inside a repository controls crawling only if a web server publishes it at the root of a host you control. GitHub serves repository views on its own host. Review the license separately if your concern is how people may reuse the code."}}]}</script>
+</head>
+<body class="reading">
+  <a href="#main" class="jump">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand"><span class="brand-stamp">DC</span> declaude.win</a>
+      <nav aria-label="Primary">
+        <a href="/guides/">Guides</a>
+        <a class="ctrl-btn" href="/kit/">Exit Kit ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page-wrap">
+    <article>
+      <header class="headline">
+        <div class="edition"><a href="/guides/">Field guides</a> / Website controls</div>
+        <h1>How to block ClaudeBot in robots.txt</h1>
+        <p class="standfirst">To restrict training crawls alone, give <code>ClaudeBot</code> its own <code>Disallow: /</code> rule. Keep the search and user-request groups separate so you can decide what each may access.</p>
+        <p class="byline">DeClaude · Sources checked and last updated <time datetime="2026-12-24">2026-12-24</time></p>
+        <dl class="quick" aria-label="At a glance">
+          <div><dt>Training crawls?</dt><dd>ClaudeBot.</dd></div>
+          <div><dt>Search indexing?</dt><dd>Claude-SearchBot.</dd></div>
+          <div><dt>User requests?</dt><dd>Claude-User.</dd></div>
+          <div><dt>Need a snippet?</dt><dd><a href="#snippet">Copy free rules ↓</a></dd></div>
+        </dl>
+      </header>
+      <div class="spread">
+        <nav class="toc" aria-label="In this guide">
+          <strong>In this guide</strong>
+          <a href="#snippet">Choose which bots to restrict</a>
+          <a href="#which-bot">Should I block all three?</a>
+          <a href="#existing">Read the existing rules first</a>
+          <a href="#check">Verify the published file</a>
+          <a href="#faq">Common questions</a>
+          <a class="action" href="/kit/#stack">Build repo drafts →</a>
+        </nav>
+        <div class="story">
+          <figure>
+            <img loading="lazy" src="/assets/guides/bots.png" width="1200" height="630" alt="Three separate crawler choices for training with ClaudeBot, search with Claude-SearchBot and user requests with Claude-User." />
+            <figcaption>The user-agent names correspond to three different jobs. Decide which requests your site should receive.</figcaption>
+          </figure>
+          <h2 id="snippet">Choose which bots to restrict</h2>
+          <p>Start with training only. Select additional entries if you want to restrict those requests too. The preview contains just the groups you select.</p>
+          <div class="bot-picker">
+            <fieldset>
+              <legend>Disallow across this host</legend>
+              <label><input type="checkbox" value="ClaudeBot" checked /> ClaudeBot · Training</label>
+              <label><input type="checkbox" value="Claude-SearchBot" /> Claude-SearchBot · Search</label>
+              <label><input type="checkbox" value="Claude-User" /> Claude-User · User requests</label>
+            </fieldset>
+            <pre><code id="rules">User-agent: ClaudeBot
+Disallow: /</code></pre>
+            <button type="button" class="ctrl-btn" id="copy-rules" hidden>Copy rules</button>
+            <span role="status" id="rules-status"></span>
+            <noscript>With JavaScript off, the sample shows training only. Repeat the two lines with each additional bot name you intend to block.</noscript>
+          </div>
+          <p>Merge these groups into your existing file, keeping its sitemap lines and any unrelated bot rules. An unchecked name means the snippet adds no rule for that bot. Its access still depends on the rest of your file and server settings.</p>
+          <h2 id="which-bot">Should I block all three?</h2>
+          <p>Suppose you publish product documentation. You want someone asking about a setup error to find your page, but you want future material left out of training crawls. Review the <strong>ClaudeBot</strong> group first.</p>
+          <table>
+            <thead><tr><th scope="col">Name</th><th scope="col">Effect of disallowing it</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ClaudeBot</th><td>Signals that future material on the restricted paths should be excluded from model training datasets.</td></tr>
+              <tr><th scope="row">Claude-SearchBot</th><td>Limits indexing for Claude search, which can reduce visibility in answers.</td></tr>
+              <tr><th scope="row">Claude-User</th><td>Restricts retrieval when someone asks Claude to access your page.</td></tr>
+            </tbody>
+          </table>
+          <p><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="nofollow noopener noreferrer">Anthropic describes these three agents</a> and says it honors their robots.txt preferences. DeClaude’s <a href="/robots.txt">own file</a> takes the broader approach and also lists two legacy names. The <a href="/kit/#stack">repo kit</a> follows that broader example.</p>
+          <h2 id="existing">Read the existing rules first</h2>
+          <p>Look for another group with the same name. Under the <a href="https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.1" target="_blank" rel="nofollow noopener noreferrer">Robots Exclusion Protocol</a>, matching groups combine. An existing, more specific <code>Allow: /docs/</code> for that bot can still let it crawl that path. A wildcard group applies when no matching named group exists.</p>
+          <p>If your wildcard group disallows everything, a training-only snippet will not open search. Decide which paths to expose before adding any explicit allow rules.</p>
+          <h2 id="check">Verify the published file</h2>
+          <ol>
+            <li>Place <code>robots.txt</code> at the root of the website you control. Check the docs host and the main site separately.</li>
+            <li>Replace the sample host below and inspect the response. Look for a successful status, plain text and the exact groups you intended.</li>
+          </ol>
+          <pre><code>curl -i https://docs.example.com/robots.txt</code></pre>
+          <p>A rule on your own website has no effect on the GitHub repository at another host. The <a href="/guides/mitnc-license/">repository license</a> addresses a different question.</p>
+          <p class="note">Robots rules communicate crawler preferences. Keep private documents behind access controls. A new rule cannot recall past downloads.</p>
+          <h2 id="faq">Crawler policy questions</h2>
+          <details data-faq>
+            <summary>Does ClaudeBot respect robots.txt?</summary>
+            <p><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="nofollow noopener noreferrer">Anthropic says its crawlers</a> honor robots.txt directives. Publish a group that explicitly names ClaudeBot and check the file served from the root of each relevant host. A crawler preference has a different purpose from authentication, which you still need for private material.</p>
+          </details>
+          <details data-faq>
+            <summary>Should I block ClaudeBot if I want traffic from Claude search?</summary>
+            <p>You can restrict <a href="#snippet">the training crawler</a> while leaving the separate search agent alone. Check the Claude-SearchBot and wildcard groups before publishing. Search visibility also depends on other factors, so permitting that bot cannot guarantee a citation or a visit to your page.</p>
+          </details>
+          <details data-faq>
+            <summary>What is the difference between Claude-User and Claude-SearchBot?</summary>
+            <p>Claude-User retrieves pages in response to a user’s request. Claude-SearchBot helps with search indexing and result quality. If you want people to open a shared URL through Claude while limiting search indexing, review the two groups separately instead of applying one rule to both.</p>
+          </details>
+          <details data-faq>
+            <summary>Can I block ClaudeBot only on a blog or documentation folder?</summary>
+            <p>Use a path such as /blog/ in the ClaudeBot group’s Disallow rule. Check that it matches the published URL, including the trailing slash and letter case. Review any longer Allow rules for the same agent that could permit part of the directory.</p>
+          </details>
+          <details data-faq>
+            <summary>Will blocking ClaudeBot also block Googlebot?</summary>
+            <p>A rule naming only ClaudeBot applies to that crawler group. Review existing wildcard and Googlebot groups separately before saving the file. Accidentally replacing an entire robots.txt or adding Disallow under a wildcard can affect crawlers well beyond the one you intended.</p>
+          </details>
+          <details data-faq>
+            <summary>Do I need a robots.txt for every subdomain?</summary>
+            <p>Publish the intended rules separately on each host you control. For example, a file at example.com does not set the policy for docs.example.com. Check the robots.txt response on both sites after deploying, even if they share the same source repository.</p>
+          </details>
+          <details data-faq>
+            <summary>Does a wildcard Disallow still apply to a named group?</summary>
+            <p><a href="https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.1" target="_blank" rel="nofollow noopener noreferrer">RFC 9309</a> uses the wildcard group when a crawler finds no matching named group. If you add a new named group, include the path restrictions that should still apply to it. Review the complete effective policy before replacing a broad restriction with a narrower one.</p>
+          </details>
+          <details data-faq>
+            <summary>What if robots.txt has two ClaudeBot groups?</summary>
+            <p>Matching groups combine under <a href="https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.1" target="_blank" rel="nofollow noopener noreferrer">RFC 9309</a>. Check both blocks for rules matching the same path, especially a longer Allow entry inside a blocked directory. Consolidating a crawler’s rules in one place can make the next review easier without changing the intended behavior.</p>
+          </details>
+          <details data-faq>
+            <summary>Can I slow ClaudeBot down instead of blocking it?</summary>
+            <p>Anthropic documents support for Crawl-delay, a nonstandard extension. Check <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="nofollow noopener noreferrer">its current guidance</a> for the crawler you want to limit, then monitor request rates on your own site. A delay changes the pace of permitted crawling and leaves the underlying path permissions in place.</p>
+          </details>
+          <details data-faq>
+            <summary>Does a general AI training preference override a ClaudeBot rule?</summary>
+            <p>Anthropic says an explicit ClaudeBot rule for a path takes priority over its general training preference signal. If you publish both, check that they express the same choice. In particular, inspect old Allow entries before assuming a new site-wide preference covers every path.</p>
+          </details>
+          <details data-faq>
+            <summary>Will a new robots.txt rule remove previously collected pages?</summary>
+            <p>A new rule tells crawlers how to handle future requests. It cannot recall a downloaded copy or verify the contents of an existing dataset. Save the change date and compare subsequent requests in your logs if you want to track the effect on crawling.</p>
+          </details>
+          <details data-faq>
+            <summary>Can I block ClaudeBot on my GitHub repository with a file in the repo?</summary>
+            <p>A robots.txt inside a repository controls crawling only if a web server publishes it at the root of a host you control. GitHub serves repository views on its own host. Review <a href="/guides/mitnc-license/">the license separately</a> if your concern is how people may reuse the code.</p>
+          </details>
+          <nav class="next" aria-label="Continue">
+            <a href="/kit/#stack">Build repo drafts →</a>
+            <a href="/guides/mitnc-license/">Compare MIT and MITNC →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="footer">
+    <span><a href="/">DeClaude</a> · Independent community project · <a href="mailto:support@declaude.win">Contact</a></span>
+    <button class="link-btn" type="button" data-consent-open>Cookie settings</button>
+    <p class="privacy-note">PVUV measures page visits. Google Analytics runs only with consent and respects browser privacy signals.</p>
+    <p class="privacy-note consent-dnt" data-consent-note hidden aria-live="polite"></p>
+  </footer>
+  <aside class="consent-banner" data-consent-banner hidden aria-label="Analytics consent">
+    <p>Allow Google Analytics for 180 days? PVUV measures page visits either way.</p>
+    <div class="consent-actions">
+      <button type="button" class="ctrl-btn" data-consent="denied">Decline</button>
+      <button type="button" class="ctrl-btn consent-allow" data-consent="granted">Allow</button>
+    </div>
+  </aside>
+  <script src="/consent.js?v=20261222e"></script>
+  <script src="/guides/block-claudebot/rules.js"></script>
+</body>
+</html>

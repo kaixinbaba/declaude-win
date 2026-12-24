@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claude to Obsidian · Export Chats as Markdown | DeClaude</title>
+  <meta name="description" content="Claude to Obsidian takes three steps. Convert your chat and project exports to Markdown, open a local vault and check the links in the index." />
+  <link rel="canonical" href="https://declaude.win/guides/claude-to-obsidian/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="DeClaude" />
+  <meta property="og:title" content="Claude to Obsidian in three steps" />
+  <meta property="og:description" content="Claude to Obsidian takes three steps. Convert your chat and project exports to Markdown, open a local vault and check the links in the index." />
+  <meta property="og:url" content="https://declaude.win/guides/claude-to-obsidian/" />
+  <meta property="og:image" content="https://declaude.win/assets/guides/obsidian.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Conversation and project ZIPs turn into one folder with README-INDEX.md, PROMPTS.md, conversations and projects. Open that folder in Obsidian." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css?v=20261224" />
+  <link rel="stylesheet" href="/guides/guides.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Claude to Obsidian in three steps",
+    "url": "https://declaude.win/guides/claude-to-obsidian/",
+    "inLanguage": "en",
+    "description": "Claude to Obsidian takes three steps. Convert your chat and project exports to Markdown, open a local vault and check the links in the index.",
+    "image": "https://declaude.win/assets/guides/obsidian.png",
+    "headline": "Claude to Obsidian in three steps",
+    "author": {
+      "@type": "Organization",
+      "name": "DeClaude",
+      "url": "https://declaude.win/"
+    },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "mainEntityOfPage": "https://declaude.win/guides/claude-to-obsidian/"
+  }
+  </script>
+  <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
+  <script type="application/ld+json" id="breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DeClaude","item":"https://declaude.win/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://declaude.win/guides/"},{"@type":"ListItem","position":3,"name":"Claude to Obsidian in three steps","item":"https://declaude.win/guides/claude-to-obsidian/"}]}</script>
+  <script type="application/ld+json" id="faq-data">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I import my Claude chat history into an existing Obsidian vault?","acceptedAnswer":{"@type":"Answer","text":"Extract the converted archive outside your main vault first. Open the index and verify a few messages. Then copy the whole extracted directory into a new subfolder of the existing vault, keeping conversations, projects and the index at their original relative paths."}},{"@type":"Question","name":"Do I need a Claude plugin for Obsidian?","acceptedAnswer":{"@type":"Answer","text":"Ordinary Markdown files are enough for this workflow. Obsidian can open a folder as a vault and follow Markdown links. Try the sample notes in a clean folder before installing anything, especially if your usual vault has plugins that process new files."}},{"@type":"Question","name":"Can I open conversations.json directly as a collection of notes?","acceptedAnswer":{"@type":"Answer","text":"A conversations.json file contains structured records. Convert those records to individual Markdown files before opening the folder as a vault. DeClaude writes a note for each conversation it recognizes, so a search can take you straight to the relevant exchange."}},{"@type":"Question","name":"Why are my newest Claude conversations missing?","acceptedAnswer":{"@type":"Answer","text":"Claude’s export instructions mention that recent chats may arrive in another ZIP. Check every download in the manifest before assuming a conversation was deleted. Convert the chat parts together and compare a distinctive line from the newest conversation with the resulting note."}},{"@type":"Question","name":"Why does Obsidian show a blank vault after the import?","acceptedAnswer":{"@type":"Answer","text":"Check that you selected the uncompressed directory containing README-INDEX.md. A folder containing only a ZIP or the original JSON won’t give you individual Markdown notes. Open the folder in your file manager and look for a conversations directory with dated subfolders."}},{"@type":"Question","name":"How can I fix broken links in README-INDEX.md?","acceptedAnswer":{"@type":"Answer","text":"Restore the extracted folder layout from a fresh copy of the output ZIP. The index uses relative paths, including year and month for chats. Moving just the index or renaming a folder outside Obsidian can break those paths even when every note is present."}},{"@type":"Question","name":"Where are Claude Project instructions in the vault?","acceptedAnswer":{"@type":"Answer","text":"Look for a note named after the project under projects and check PROMPTS.md. Both draw on instructions present in the input. If neither contains the instructions, inspect your project export and save a separate copy from Claude while you still have access."}},{"@type":"Question","name":"Will my original PDFs and images appear in Obsidian?","acceptedAnswer":{"@type":"Answer","text":"An attachment name in a conversation may be the only reference in the export. The converter can record that name and extract available text, but cannot recreate absent file contents. Save originals separately and open a few of them before relying on your backup."}},{"@type":"Question","name":"Can two Claude chats with the same title overwrite each other?","acceptedAnswer":{"@type":"Answer","text":"Within one conversion, DeClaude adds a suffix when two note paths collide. Separate conversions can still produce matching filenames. Extract each batch into a different dated folder and inspect the indexes before combining files in a long-lived personal Obsidian vault."}},{"@type":"Question","name":"How do I keep later exports from duplicating old notes?","acceptedAnswer":{"@type":"Answer","text":"Keep each export in a separate dated directory while comparing it with your last archive. The converter preserves duplicate records, so exporting the same conversation twice may give you two notes. Compare their contents before discarding either copy, especially after editing a chat."}},{"@type":"Question","name":"Does this keep Obsidian in sync with Claude?","acceptedAnswer":{"@type":"Answer","text":"The converted vault records the state of your export when you requested it. Later messages need another export. If you also write personal notes in Obsidian, keep those in a separate folder so a later import cannot overwrite your annotations."}},{"@type":"Question","name":"How can I check the vault without using private conversations?","acceptedAnswer":{"@type":"Answer","text":"Run the built-in sample and open README-INDEX.md in a temporary vault. Follow both conversation links and the project link, then open CHECKLIST.md from the project note. That sequence checks the directory structure and both levels of links before you use personal data."}}]}</script>
+</head>
+<body class="reading">
+  <a href="#main" class="jump">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand"><span class="brand-stamp">DC</span> declaude.win</a>
+      <nav aria-label="Primary">
+        <a href="/guides/">Guides</a>
+        <a class="ctrl-btn" href="/kit/">Exit Kit ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page-wrap">
+    <article>
+      <header class="headline">
+        <div class="edition"><a href="/guides/">Field guides</a> / Chat archives</div>
+        <h1>Claude to Obsidian in three steps</h1>
+        <p class="standfirst">Turn the export into Markdown, unzip the result, then open the folder containing <code>README-INDEX.md</code> as a vault. Try the sample first in a separate vault.</p>
+        <p class="byline">DeClaude · Sources checked and last updated <time datetime="2026-12-24">2026-12-24</time></p>
+        <dl class="quick" aria-label="At a glance">
+          <div><dt>What do I select?</dt><dd>All chat and project ZIPs.</dd></div>
+          <div><dt>Which folder opens?</dt><dd>The one with README-INDEX.md.</dd></div>
+          <div><dt>Plugin required?</dt><dd>No. The notes use Markdown.</dd></div>
+          <div><dt>Try a sample?</dt><dd><a href="/kit/#demo-export-btn">Try the free sample →</a></dd></div>
+        </dl>
+      </header>
+      <div class="spread">
+        <nav class="toc" aria-label="In this guide">
+          <strong>In this guide</strong>
+          <a href="#request">Get the actual chat files</a>
+          <a href="#convert">Make a Markdown copy</a>
+          <a href="#open">Open the folder as a vault</a>
+          <a href="#verify">Check the backup before canceling</a>
+          <a href="#faq">Common questions</a>
+          <a class="action" href="/kit/#rescue">Convert a Claude export →</a>
+        </nav>
+        <div class="story">
+          <figure>
+            <img loading="lazy" src="/assets/guides/obsidian.png" width="1200" height="630" alt="Conversation and project ZIPs turn into one folder with README-INDEX.md, PROMPTS.md, conversations and projects. Open that folder in Obsidian." />
+            <figcaption>Open the folder that contains the index. Keeping its subfolders together lets the links work.</figcaption>
+          </figure>
+          <h2 id="request">Get the actual chat files</h2>
+          <p>In the web or desktop version of Claude, choose <strong>Settings → Privacy → Export data</strong>. Open the email while signed in to the same account. <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data" target="_blank" rel="nofollow noopener noreferrer">Claude’s export instructions</a> say the link expires after 24 hours and may work only once. On a work account, an owner may need to enable member exports.</p>
+          <p>If you only get <code>manifest.json</code>, open it privately on your computer. Follow each download link separately and wait for the file to finish. Treat those links like private account material. The converter only needs the downloaded ZIPs.</p>
+          <p>Keep every chat part. A recent conversation can live in another ZIP even when the first one contains a file called <code>conversations.json</code>.</p>
+          <h2 id="convert">Make a Markdown copy</h2>
+          <ol>
+            <li>Open the <a href="/kit/#rescue">Claude JSON to Markdown converter</a>. Choose <strong>Try with Sample Export</strong> if you want to check the layout before using your own files.</li>
+            <li>Select your conversation and project ZIPs together. If you already extracted the data, choose the JSON files together. Avoid selecting both a ZIP and its extracted copy. The converter keeps duplicate records.</li>
+            <li>Inspect the file list and download the Markdown ZIP. Unpack it into a new local folder. Keep the original export for comparison.</li>
+          </ol>
+          <p>The sample contains two chats and one project. Open the index and follow the conversation titled “Migrating Monorepo from CLAUDE.md to AGENTS.md.” The reply mentions a one-line import. That gives you something concrete to search for after opening the vault.</p>
+          <table>
+            <caption>Local conversion checks · 24 Dec 2026 · synthetic inputs</caption>
+            <thead><tr><th scope="col">Input</th><th scope="col">Unzipped result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Built-in sample</th><td>Six files. Two chat notes, a project note, its checklist, the index and the prompt list.</td></tr>
+              <tr><th scope="row">Two chat ZIPs and a project ZIP</th><td>Both chats had the same date and title. The second filename ended in <code>_2.md</code>. The index linked to both.</td></tr>
+            </tbody>
+          </table>
+          <h2 id="open">Open the folder as a vault</h2>
+          <p>In Obsidian’s vault chooser, select <strong>Open</strong> next to <strong>Open folder as vault</strong>. Pick the directory where the index and prompts sit side by side. <a href="https://help.obsidian.md/vault" target="_blank" rel="nofollow noopener noreferrer">Obsidian’s vault guide</a> shows the folder picker.</p>
+          <pre><code>Claude archive/
+  README-INDEX.md
+  PROMPTS.md
+  conversations/
+    2026/12/
+  projects/
+    Full-Stack_Code_Reviewer.md
+    Full-Stack_Code_Reviewer/
+      CHECKLIST.md</code></pre>
+          <p>Start with a separate local vault. If notes contain private material, check sync settings and any embedded remote content before opening them in a shared vault. To move the archive later, copy the entire folder so the <a href="https://help.obsidian.md/links" target="_blank" rel="nofollow noopener noreferrer">relative Markdown links</a> still point to the same files.</p>
+          <h2 id="verify">Check the backup before canceling</h2>
+          <ul>
+            <li>Follow the first and last chat links. Compare a distinctive sentence with the conversation in Claude. If a recent chat is missing, check for another ZIP.</li>
+            <li>Open a project note. The converter saves instructions and readable document text when present. Chat notes stay in date folders. The tool does not infer which project a chat belongs to.</li>
+            <li>Look in <code>PROMPTS.md</code> for project instructions and selected longer prompts. Use the conversation notes for the full exchange available in the export.</li>
+            <li>Save original uploads separately. Claude’s export may list an attachment or link to an artifact without including the original file.</li>
+          </ul>
+          <p class="note">A vault is a snapshot. Later changes in Claude won’t appear here automatically. Give the next export its own dated folder so the two indexes stay separate.</p>
+          <h2 id="faq">Obsidian import questions</h2>
+          <details data-faq>
+            <summary>How do I import my Claude chat history into an existing Obsidian vault?</summary>
+            <p>Extract the converted archive outside your main vault first. Open the index and verify a few messages. Then copy the whole extracted directory into a new subfolder of the existing vault, keeping conversations, projects and the index at their original relative paths.</p>
+          </details>
+          <details data-faq>
+            <summary>Do I need a Claude plugin for Obsidian?</summary>
+            <p>Ordinary Markdown files are enough for this workflow. Obsidian can <a href="https://help.obsidian.md/vault" target="_blank" rel="nofollow noopener noreferrer">open a folder as a vault</a> and follow Markdown links. Try the sample notes in a clean folder before installing anything, especially if your usual vault has plugins that process new files.</p>
+          </details>
+          <details data-faq>
+            <summary>Can I open conversations.json directly as a collection of notes?</summary>
+            <p>A conversations.json file contains structured records. Convert those records to individual Markdown files before opening the folder as a vault. DeClaude writes a note for each conversation it recognizes, so a search can take you straight to the relevant exchange.</p>
+          </details>
+          <details data-faq>
+            <summary>Why are my newest Claude conversations missing?</summary>
+            <p><a href="https://support.claude.com/en/articles/9450526-export-your-claude-data" target="_blank" rel="nofollow noopener noreferrer">Claude’s export instructions</a> mention that recent chats may arrive in another ZIP. Check every download in the manifest before assuming a conversation was deleted. Convert the chat parts together and compare a distinctive line from the newest conversation with the resulting note.</p>
+          </details>
+          <details data-faq>
+            <summary>Why does Obsidian show a blank vault after the import?</summary>
+            <p>Check that you selected the uncompressed directory containing README-INDEX.md. A folder containing only a ZIP or the original JSON won’t give you individual Markdown notes. Open the folder in your file manager and look for a conversations directory with dated subfolders.</p>
+          </details>
+          <details data-faq>
+            <summary>How can I fix broken links in README-INDEX.md?</summary>
+            <p>Restore the extracted folder layout from a fresh copy of the output ZIP. The index <a href="https://help.obsidian.md/links" target="_blank" rel="nofollow noopener noreferrer">uses relative paths</a>, including year and month for chats. Moving just the index or renaming a folder outside Obsidian can break those paths even when every note is present.</p>
+          </details>
+          <details data-faq>
+            <summary>Where are Claude Project instructions in the vault?</summary>
+            <p>Look for a note named after the project under projects and check PROMPTS.md. Both draw on instructions present in the input. If neither contains the instructions, inspect your project export and save a separate copy from Claude while you still have access.</p>
+          </details>
+          <details data-faq>
+            <summary>Will my original PDFs and images appear in Obsidian?</summary>
+            <p>An attachment name in a conversation may be the only reference in the export. The converter can record that name and extract available text, but cannot recreate absent file contents. Save originals separately and open a few of them before relying on your backup.</p>
+          </details>
+          <details data-faq>
+            <summary>Can two Claude chats with the same title overwrite each other?</summary>
+            <p>Within one conversion, DeClaude adds a suffix when two note paths collide. Separate conversions can still produce matching filenames. Extract each batch into a different dated folder and inspect the indexes before combining files in a long-lived personal Obsidian vault.</p>
+          </details>
+          <details data-faq>
+            <summary>How do I keep later exports from duplicating old notes?</summary>
+            <p>Keep each export in a separate dated directory while comparing it with your last archive. The converter preserves duplicate records, so exporting the same conversation twice may give you two notes. Compare their contents before discarding either copy, especially after editing a chat.</p>
+          </details>
+          <details data-faq>
+            <summary>Does this keep Obsidian in sync with Claude?</summary>
+            <p>The converted vault records the state of your export when you requested it. Later messages need another export. If you also write personal notes in Obsidian, keep those in a separate folder so a later import cannot overwrite your annotations.</p>
+          </details>
+          <details data-faq>
+            <summary>How can I check the vault without using private conversations?</summary>
+            <p>Run the <a href="/kit/#rescue">built-in sample</a> and open README-INDEX.md in a temporary vault. Follow both conversation links and the project link, then open CHECKLIST.md from the project note. That sequence checks the directory structure and both levels of links before you use personal data.</p>
+          </details>
+          <nav class="next" aria-label="Continue">
+            <a href="/kit/#rescue">Convert a Claude export →</a>
+            <a href="/claude-md-to-agents-md/">Move project rules →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="footer">
+    <span><a href="/">DeClaude</a> · Independent community project · <a href="mailto:support@declaude.win">Contact</a></span>
+    <button class="link-btn" type="button" data-consent-open>Cookie settings</button>
+    <p class="privacy-note">PVUV measures page visits. Google Analytics runs only with consent and respects browser privacy signals.</p>
+    <p class="privacy-note consent-dnt" data-consent-note hidden aria-live="polite"></p>
+  </footer>
+  <aside class="consent-banner" data-consent-banner hidden aria-label="Analytics consent">
+    <p>Allow Google Analytics for 180 days? PVUV measures page visits either way.</p>
+    <div class="consent-actions">
+      <button type="button" class="ctrl-btn" data-consent="denied">Decline</button>
+      <button type="button" class="ctrl-btn consent-allow" data-consent="granted">Allow</button>
+    </div>
+  </aside>
+  <script src="/consent.js?v=20261222e"></script>
+</body>
+</html>

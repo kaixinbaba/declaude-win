@@ -1,0 +1,14 @@
+# DeClaude
+
+> An independent community project about Claude research restrictions, local exports and repository instructions.
+
+## Pages and tools
+
+- [DeClaude — Time to Declaude](https://declaude.win/) — Independent 16-language community manifesto covering the #DeClaude movement, MITNC-1.0 license, shared boost score, and open AI alternatives.
+- [Claude JSON to Markdown converter](https://declaude.win/kit/) — Claude JSON to Markdown converter for chat and project exports. Combine multiple ZIPs locally and download an index, notes and project prompts.
+- [CLAUDE.md to AGENTS.md converter](https://declaude.win/claude-md-to-agents-md/) — CLAUDE.md to AGENTS.md converter for shared project rules. Paste or drop a file, review Claude-specific lines and download both drafts locally.
+- [Guides for moving on from Claude](https://declaude.win/guides/) — Guides for taking Claude chats to Obsidian, comparing MITNC licenses, sharing AGENTS.md instructions and choosing which crawlers to block.
+- [How to block ClaudeBot in robots.txt](https://declaude.win/guides/block-claudebot/) — Block ClaudeBot in robots.txt with a dedicated group. Choose whether to restrict search and user requests, then copy the rules for your site.
+- [Claude Code not reading AGENTS.md?](https://declaude.win/guides/claude-code-not-reading-agents-md/) — Claude Code not reading AGENTS.md? Check the version, parent folders and Project instructions setting before changing your shared rules.
+- [Claude to Obsidian in three steps](https://declaude.win/guides/claude-to-obsidian/) — Claude to Obsidian takes three steps. Convert your chat and project exports to Markdown, open a local vault and check the links in the index.
+- [MITNC license vs MIT — can I use Claude Code?](https://declaude.win/guides/mitnc-license/) — MITNC license terms depend on the version. Compare MIT, No Claude 1.0 and No Capture 1.1 before sending a dependency to Claude Code.

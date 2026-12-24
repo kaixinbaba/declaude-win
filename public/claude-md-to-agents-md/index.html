@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLAUDE.md to AGENTS.md Converter · Local Drafts | DeClaude</title>
+  <meta name="description" content="CLAUDE.md to AGENTS.md converter for shared project rules. Paste or drop a file, review Claude-specific lines and download both drafts locally." />
+  <link rel="canonical" href="https://declaude.win/claude-md-to-agents-md/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DeClaude" />
+  <meta property="og:title" content="CLAUDE.md to AGENTS.md converter" />
+  <meta property="og:description" content="CLAUDE.md to AGENTS.md converter for shared project rules. Paste or drop a file, review Claude-specific lines and download both drafts locally." />
+  <meta property="og:url" content="https://declaude.win/claude-md-to-agents-md/" />
+  <meta property="og:image" content="https://declaude.win/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DeClaude community manifesto artwork" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css?v=20261224" />
+  <link rel="stylesheet" href="/guides/guides.css" />
+  <link rel="stylesheet" href="/claude-md-to-agents-md/tool.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CLAUDE.md to AGENTS.md converter",
+    "url": "https://declaude.win/claude-md-to-agents-md/",
+    "inLanguage": "en",
+    "description": "CLAUDE.md to AGENTS.md converter for shared project rules. Paste or drop a file, review Claude-specific lines and download both drafts locally.",
+    "image": "https://declaude.win/assets/og-image.jpg",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD"
+    },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24"
+  }
+  </script>
+  <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
+  <script type="application/ld+json" id="breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DeClaude","item":"https://declaude.win/"},{"@type":"ListItem","position":2,"name":"CLAUDE.md to AGENTS.md converter","item":"https://declaude.win/claude-md-to-agents-md/"}]}</script>
+  <script type="application/ld+json" id="faq-data">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I just rename CLAUDE.md to AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"Renaming works best when the original file contains only rules every tool should share. Look for Claude-specific imports, slash commands and references to local settings first. The two-file approach lets you keep those notes separately and preview what each tool will see."}},{"@type":"Question","name":"What does this converter change in my Markdown?","acceptedAnswer":{"@type":"Answer","text":"The converter normalizes line endings, removes a leading byte order mark and renames a standalone first heading of # CLAUDE.md. It leaves other headings in place and adds a final newline if needed. Compare the text in the preview before downloading."}},{"@type":"Question","name":"How do I convert CLAUDE.md for Codex?","acceptedAnswer":{"@type":"Answer","text":"Keep project-wide commands in the main editor and move Claude-specific directions into the optional notes box. Download the pair and inspect AGENTS.md. Place the reviewed file at the intended project level and start Codex there to check the build command it picked up."}},{"@type":"Question","name":"What should I do if AGENTS.md already exists?","acceptedAnswer":{"@type":"Answer","text":"Keep your existing file and extract the draft somewhere else. Compare build steps, project paths and instructions that disagree. Bring over only the missing rules and review the companion import separately. The converter has no access to other files in your checkout."}},{"@type":"Question","name":"Will the converter follow @imports or read my other files?","acceptedAnswer":{"@type":"Answer","text":"The browser reads only the file you select or the text you paste into the editor. Other referenced documents stay on disk. Review each import manually and move any essential shared directions into AGENTS.md if your other tools cannot follow that reference."}},{"@type":"Question","name":"Why does an @AGENTS.md line stop the conversion?","acceptedAnswer":{"@type":"Answer","text":"A pointer to AGENTS.md could turn into a reference to the same file after conversion. Open the target and inspect its content first. If it already holds the common rules, keep it in place and compare the remaining Claude-specific lines with the companion preview."}},{"@type":"Question","name":"How do I keep Claude-only instructions out of AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"Cut the tool-specific lines from the main editor. Expand the section for Claude-only instructions and paste them there. Select the CLAUDE.md preview to confirm those lines appear below the import, then switch back to check they are absent from the shared file."}},{"@type":"Question","name":"Can I convert several instruction files in a monorepo at once?","acceptedAnswer":{"@type":"Answer","text":"The editor handles one input file at a time. Review the root instructions first and repeat the process for each package that needs its own rules. Keep the downloaded pairs in separate folders so their identical filenames cannot replace one another."}},{"@type":"Question","name":"Will Codex load a very large AGENTS.md file?","acceptedAnswer":{"@type":"Answer","text":"Codex documents a default combined project instruction limit of 32 KiB. The editor’s 1 MiB input limit is separate. Keep core rules near the top, review project_doc_max_bytes and confirm which files Codex loads when you start from a nested working directory."}},{"@type":"Question","name":"Can this tool migrate Claude Code hooks and skills?","acceptedAnswer":{"@type":"Answer","text":"The converter works on Markdown instructions. Hooks, tool permissions and skill directories need separate review in the destination environment. If the original file mentions a hook that runs tests, check whether an equivalent check actually runs before relying on the migrated rule."}},{"@type":"Question","name":"Which file formats does the instruction editor accept?","acceptedAnswer":{"@type":"Answer","text":"Choose one UTF-8 .md or .txt file up to 1 MiB, or paste plain text directly into the editor. Empty and binary inputs are rejected. If a file fails to load, open it locally and check the encoding before saving another copy."}},{"@type":"Question","name":"Does DeClaude upload my repository instructions?","acceptedAnswer":{"@type":"Answer","text":"The conversion runs in this tab. The editor uses your text to produce the previews and the ZIP locally. This site measures page visits, so you can also load the page first, disconnect from the network and try the example before opening your own file."}}]}</script>
+</head>
+<body class="reading">
+  <a href="#main" class="jump">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand"><span class="brand-stamp">DC</span> declaude.win</a>
+      <nav aria-label="Primary">
+        <a href="/guides/">Guides</a>
+        <a class="ctrl-btn" href="/kit/">Exit Kit ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page-wrap">
+    <header class="tool-head">
+      <div class="edition">Developer tools / Free local conversion</div>
+      <h1>CLAUDE.md to AGENTS.md converter</h1>
+      <p>Share build and test rules across tools. Keep instructions just for Claude in a small companion file. Your text stays in this tab.</p>
+      <p class="byline">DeClaude · Last updated <time datetime="2026-12-24">2026-12-24</time></p>
+    </header>
+    <div class="editor">
+      <section class="source-pane" aria-labelledby="source-title">
+        <div class="editor-bar">
+          <h2 id="source-title"><label for="source">CLAUDE.md</label></h2>
+          <button type="button" class="ctrl-btn" id="example">Try example</button>
+        </div>
+        <textarea id="source" rows="10" spellcheck="false" autocomplete="off" aria-describedby="import-hint" placeholder="Paste project instructions or drop a Markdown file here."></textarea>
+        <div class="tool-row">
+          <label class="ctrl-btn file-label">Choose file<input id="rules-file" class="file-control" type="file" accept=".txt,.md,text/plain,text/markdown" /></label>
+          <span id="import-hint">UTF-8 · Up to 1 MiB</span>
+          <button type="button" id="clear" class="plain">Clear</button>
+        </div>
+        <details id="extras">
+          <summary>Keep some lines just for Claude</summary>
+          <p>Cut those lines from the shared text above. Paste them here to put them after the import in the companion file.</p>
+          <label for="private-rules">Claude-specific instructions</label>
+          <textarea id="private-rules" rows="4" spellcheck="false" autocomplete="off" placeholder="Optional instructions for Claude Code"></textarea>
+        </details>
+      </section>
+
+      <section class="result-pane" aria-labelledby="result-title">
+        <div class="editor-bar">
+          <h2 id="result-title">File preview</h2>
+          <span id="file-count">0 files</span>
+        </div>
+        <div class="tool-row selectors" role="group" aria-label="Preview file">
+          <button type="button" class="ctrl-btn" id="show-shared" aria-pressed="true">AGENTS.md</button>
+          <button type="button" class="ctrl-btn" id="show-pointer" aria-pressed="false">CLAUDE.md</button>
+        </div>
+        <pre tabindex="0" id="output" aria-label="Generated Markdown">Your converted rules will appear here.</pre>
+        <p id="tool-status" role="status">Try the example to inspect both files.</p>
+        <div class="tool-row">
+          <button class="btn btn-primary" type="button" id="download" disabled>Download both (.zip)</button>
+          <button class="ctrl-btn" type="button" id="copy" disabled>Copy AGENTS.md</button>
+        </div>
+      </section>
+    </div>
+    <noscript>This tool needs JavaScript. You can also follow the manual steps below.</noscript>
+    <div class="tool-notes story">
+      <dl class="quick" aria-label="At a glance">
+        <div><dt>Input?</dt><dd>One Markdown or text file.</dd></div>
+        <div><dt>Output?</dt><dd>Two editable drafts in a ZIP.</dd></div>
+        <div><dt>How big?</dt><dd>Up to 1 MiB per input.</dd></div>
+        <div><dt>Where to begin?</dt><dd><a href="#example">Try the free example ↑</a></dd></div>
+      </dl>
+      <h2>How the two files work together</h2>
+      <p>Put shared rules in <code>AGENTS.md</code>. The companion <code>CLAUDE.md</code> starts with <code>@AGENTS.md</code> so Claude Code can import them. Inspect both files in a separate folder before merging anything into your repository.</p>
+      <p>This converter renames a standalone <code># CLAUDE.md</code> title at the top, normalizes line endings and flags likely imports or tool-specific text for review. It keeps code blocks intact. Move any Claude-only instructions yourself. It won’t follow imports, rewrite hooks or migrate skills.</p>
+      <table>
+        <caption>What changes in the built-in example</caption>
+        <thead><tr><th scope="col">Input line</th><th scope="col">Destination</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code># CLAUDE.md</code></th><td>The first line becomes <code># AGENTS.md</code>.</td></tr>
+          <tr><th scope="row">Run npm test before each pull request.</th><td>Stays in AGENTS.md for every tool that reads the shared rules.</td></tr>
+          <tr><th scope="row">Use /memory to verify the shared rules in Claude Code.</th><td>The example places this in the optional box. It follows <code>@AGENTS.md</code> in the companion file.</td></tr>
+        </tbody>
+      </table>
+      <h2>Does Codex read CLAUDE.md?</h2>
+      <p>By default Codex looks for <code>AGENTS.override.md</code>, then <code>AGENTS.md</code> in each project directory along the path to your working directory. Extra fallback names depend on your configuration. Check the <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="nofollow noopener noreferrer">Codex instructions guide</a> before duplicating rules.</p>
+      <h2>How to review the draft</h2>
+      <p>Open the referenced file first. Your shared rules may already live there. Copying the import into its own target creates a loop. If both files already exist, merge their content by hand, keep a single import and check <code>/memory</code> in a fresh Claude Code session.</p>
+      <p>For full repository drafts including optional license and crawler files, use the <a href="/kit/#stack">repo kit</a>. To review Claude Code’s file selection, see <a href="https://code.claude.com/docs/en/memory#agents-md" target="_blank" rel="nofollow noopener noreferrer">the instructions reference</a>.</p>
+      <h2 id="faq">Moving rules between coding tools</h2>
+      <details data-faq>
+        <summary>Can I just rename CLAUDE.md to AGENTS.md?</summary>
+        <p>Renaming works best when the original file contains only rules every tool should share. Look for Claude-specific imports, slash commands and references to local settings first. <a href="/guides/claude-code-not-reading-agents-md/">The two-file approach</a> lets you keep those notes separately and preview what each tool will see.</p>
+      </details>
+      <details data-faq>
+        <summary>What does this converter change in my Markdown?</summary>
+        <p>The converter normalizes line endings, removes a leading byte order mark and renames a standalone first heading of # CLAUDE.md. It leaves other headings in place and adds a final newline if needed. Compare the text in the preview before downloading.</p>
+      </details>
+      <details data-faq>
+        <summary>How do I convert CLAUDE.md for Codex?</summary>
+        <p>Keep project-wide commands in the main editor and move Claude-specific directions into the optional notes box. Download the pair and inspect AGENTS.md. Place the reviewed file at the intended project level and start Codex there to check the build command it picked up.</p>
+      </details>
+      <details data-faq>
+        <summary>What should I do if AGENTS.md already exists?</summary>
+        <p>Keep your existing file and extract the draft somewhere else. Compare build steps, project paths and instructions that disagree. Bring over only the missing rules and review the companion import separately. The converter has no access to other files in your checkout.</p>
+      </details>
+      <details data-faq>
+        <summary>Will the converter follow @imports or read my other files?</summary>
+        <p>The browser reads only the file you select or the text you paste into the editor. Other referenced documents stay on disk. Review each import manually and move any essential shared directions into AGENTS.md if your other tools cannot follow that reference.</p>
+      </details>
+      <details data-faq>
+        <summary>Why does an @AGENTS.md line stop the conversion?</summary>
+        <p>A pointer to AGENTS.md could turn into <a href="/guides/claude-code-not-reading-agents-md/#choice">a reference to the same file</a> after conversion. Open the target and inspect its content first. If it already holds the common rules, keep it in place and compare the remaining Claude-specific lines with the companion preview.</p>
+      </details>
+      <details data-faq>
+        <summary>How do I keep Claude-only instructions out of AGENTS.md?</summary>
+        <p>Cut the tool-specific lines from the main editor. Expand the section for Claude-only instructions and paste them there. Select the CLAUDE.md preview to confirm those lines appear below the import, then switch back to check they are absent from the shared file.</p>
+      </details>
+      <details data-faq>
+        <summary>Can I convert several instruction files in a monorepo at once?</summary>
+        <p>The editor handles one input file at a time. Review the root instructions first and repeat the process for each package that needs its own rules. Keep the downloaded pairs in separate folders so their identical filenames cannot replace one another.</p>
+      </details>
+      <details data-faq>
+        <summary>Will Codex load a very large AGENTS.md file?</summary>
+        <p><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="nofollow noopener noreferrer">Codex documents</a> a default combined project instruction limit of 32 KiB. The editor’s 1 MiB input limit is separate. Keep core rules near the top, review project_doc_max_bytes and confirm which files Codex loads when you start from a nested working directory.</p>
+      </details>
+      <details data-faq>
+        <summary>Can this tool migrate Claude Code hooks and skills?</summary>
+        <p>The converter works on Markdown instructions. Hooks, tool permissions and skill directories need separate review in the destination environment. If the original file mentions a hook that runs tests, check whether an equivalent check actually runs before relying on the migrated rule.</p>
+      </details>
+      <details data-faq>
+        <summary>Which file formats does the instruction editor accept?</summary>
+        <p>Choose one UTF-8 .md or .txt file up to 1 MiB, or paste plain text directly into the editor. Empty and binary inputs are rejected. If a file fails to load, open it locally and check the encoding before saving another copy.</p>
+      </details>
+      <details data-faq>
+        <summary>Does DeClaude upload my repository instructions?</summary>
+        <p>The conversion runs in this tab. The editor uses your text to produce the previews and the ZIP locally. This site measures page visits, so you can also load the page first, disconnect from the network and try <a href="#example">the example</a> before opening your own file.</p>
+      </details>
+      <nav class="next" aria-label="Related guides">
+        <a href="/guides/claude-code-not-reading-agents-md/">Fix AGENTS.md loading problems →</a>
+        <a href="/kit/#stack">Build a full repo kit →</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="footer">
+    <span><a href="/">DeClaude</a> · Independent community project · <a href="mailto:support@declaude.win">Contact</a></span>
+    <button class="link-btn" type="button" data-consent-open>Cookie settings</button>
+    <p class="privacy-note">PVUV measures page visits. Google Analytics runs only with consent and respects browser privacy signals.</p>
+    <p class="privacy-note consent-dnt" data-consent-note hidden aria-live="polite"></p>
+  </footer>
+  <aside class="consent-banner" data-consent-banner hidden aria-label="Analytics consent">
+    <p>Allow Google Analytics for 180 days? PVUV measures page visits either way.</p>
+    <div class="consent-actions">
+      <button type="button" class="ctrl-btn" data-consent="denied">Decline</button>
+      <button type="button" class="ctrl-btn consent-allow" data-consent="granted">Allow</button>
+    </div>
+  </aside>
+  <script src="/consent.js?v=20261222e"></script>
+  <script src="/kit/zip-rescue.js?v=20261224"></script>
+  <script src="/kit/repo-files.js"></script>
+  <script src="/claude-md-to-agents-md/tool.js"></script>
+</body>
+</html>

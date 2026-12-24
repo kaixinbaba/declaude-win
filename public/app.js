@@ -449,6 +449,17 @@ import { advanceClock, tickDuration } from "./boost-clock.js";
     peekBtn.textContent = active ? t("btn_peek_active") : t("btn_peek");
   });
 
+  const badge = document.getElementById("copy-badge");
+  const markdown = badge.textContent;
+  const format = document.getElementById("badge-format");
+  function renderBadge() {
+    badge.textContent = format.value === "html"
+      ? '<a href="https://github.com/delip/declauded"><img src="https://raw.githubusercontent.com/delip/declauded/main/declauded.svg" alt="declauded" width="94" height="20"></a>'
+      : markdown;
+  }
+  format.addEventListener("change", renderBadge);
+  renderBadge();
+
   document.querySelectorAll(".copy-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const target = document.getElementById(btn.getAttribute("data-copy"));

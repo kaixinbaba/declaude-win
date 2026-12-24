@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MITNC License vs MIT · Can You Use Claude Code? | DeClaude</title>
+  <meta name="description" content="MITNC license terms depend on the version. Compare MIT, No Claude 1.0 and No Capture 1.1 before sending a dependency to Claude Code." />
+  <link rel="canonical" href="https://declaude.win/guides/mitnc-license/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="DeClaude" />
+  <meta property="og:title" content="MITNC license vs MIT — can I use Claude Code?" />
+  <meta property="og:description" content="MITNC license terms depend on the version. Compare MIT, No Claude 1.0 and No Capture 1.1 before sending a dependency to Claude Code." />
+  <meta property="og:url" content="https://declaude.win/guides/mitnc-license/" />
+  <meta property="og:image" content="https://declaude.win/assets/guides/mitnc.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MITNC 1.0 names Anthropic in section 2(a). MITNC 1.1 uses tests for restricted research and access. Check the license at your release tag." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css?v=20261224" />
+  <link rel="stylesheet" href="/guides/guides.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "MITNC license vs MIT — can I use Claude Code?",
+    "url": "https://declaude.win/guides/mitnc-license/",
+    "inLanguage": "en",
+    "description": "MITNC license terms depend on the version. Compare MIT, No Claude 1.0 and No Capture 1.1 before sending a dependency to Claude Code.",
+    "image": "https://declaude.win/assets/guides/mitnc.png",
+    "headline": "MITNC license vs MIT — can I use Claude Code?",
+    "author": {
+      "@type": "Organization",
+      "name": "DeClaude",
+      "url": "https://declaude.win/"
+    },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "mainEntityOfPage": "https://declaude.win/guides/mitnc-license/"
+  }
+  </script>
+  <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
+  <script type="application/ld+json" id="breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DeClaude","item":"https://declaude.win/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://declaude.win/guides/"},{"@type":"ListItem","position":3,"name":"MITNC license vs MIT — can I use Claude Code?","item":"https://declaude.win/guides/mitnc-license/"}]}</script>
+  <script type="application/ld+json" id="faq-data">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is MITNC the same as the MIT license?","acceptedAnswer":{"@type":"Answer","text":"MITNC adds conditions that change who can use a work and what can happen to copies. Compare the opening grant and section 2 in the tagged file with the standard MIT text. A search result that shortens the name to “MIT” can hide those conditions."}},{"@type":"Question","name":"Is MITNC an open source license?","acceptedAnswer":{"@type":"Answer","text":"MITNC 1.1 identifies itself as source-available. Both versions exclude specified parties. The Open Source Definition requires access without discrimination against people, groups or fields of use. If a dependency policy requires open source, flag the exact file for review before adding the package."}},{"@type":"Question","name":"Where can I find the MIT No Claude license on GitHub?","acceptedAnswer":{"@type":"Answer","text":"Open the repository at the tag matching the release you downloaded, then read LICENSE. For the original template, use The Shop’s v1.0 tag. A link to the default branch can lead to No Capture even when an old README still says No Claude."}},{"@type":"Question","name":"How do I tell which MITNC version a package uses?","acceptedAnswer":{"@type":"Answer","text":"Read the first lines of the license bundled in the package. Look for the version in the title and in the LicenseRef identifier. Compare it with the source tag and any notices inside the archive. Keep a copy of the exact text you reviewed."}},{"@type":"Question","name":"Does MITNC 1.0 forbid every developer from using Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Section 2(c) preserves some independent tool use. The purpose of the work, who benefits and whether an excluded party receives the material all matter. Read the transfer restriction alongside the tool provision and check the service’s handling of code before sending a file."}},{"@type":"Question","name":"What changed for AI inference in MITNC 1.1?","acceptedAnswer":{"@type":"Answer","text":"Section 2(d) describes narrow processing for an independent, non-excluded user’s own eligible purpose. Check session inference, the lifetime of prompt caches and any required security logging. A service that keeps submitted files for other uses raises a separate question under the same paragraph."}},{"@type":"Question","name":"Does MITNC allow commercial use?","acceptedAnswer":{"@type":"Answer","text":"Both texts mention selling a work in the permission grant. The exclusions and conditions still apply. To assess a sale, identify the parties, what the customer will receive and which version covers it. Check downstream terms before proposing a distribution agreement."}},{"@type":"Question","name":"Can I put a MITNC project on a public repository?","acceptedAnswer":{"@type":"Answer","text":"Both versions address public hosting separately from knowingly supplying material to excluded parties. Look at section 2(c) in 1.0 or 2(d) in 1.1. Check any separate arrangements involving data delivery or redistribution and keep the required notices with the published material."}},{"@type":"Question","name":"What notices should I check when copying a MITNC file?","acceptedAnswer":{"@type":"Answer","text":"Start with section 1 of the applicable version. Check the copyright line, the complete license and any required identifiers. Version 1.1 specifically addresses attribution and rights-management information. Inspect the files that reach recipients, including bundled code and generated release archives."}},{"@type":"Question","name":"Does a new upstream license automatically change my installed copy?","acceptedAnswer":{"@type":"Answer","text":"An upstream edit tells you what changed in that project. It cannot identify the terms that accompanied the copy on your machine. Compare the installed archive, release tag and any separate agreement. Ask the rights holder about discrepancies before relying on the newer text."}},{"@type":"Question","name":"Will a DeClaude badge change my repository’s license?","acceptedAnswer":{"@type":"Answer","text":"A DeClaude badge displays a stance in a README. The license text sets out the permissions and conditions for your code. If you only want to add the badge, preview the markup on the homepage and leave the license option in the kit unchecked."}},{"@type":"Question","name":"Which MITNC version does the DeClaude kit generate?","acceptedAnswer":{"@type":"Answer","text":"The optional template is MITNC 1.0 with a field for your copyright holder. Extract the draft into its own directory and compare it against the published v1.0 text. If you intended to evaluate No Capture, start from the separate v1.1 release."}}]}</script>
+</head>
+<body class="reading">
+  <a href="#main" class="jump">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand"><span class="brand-stamp">DC</span> declaude.win</a>
+      <nav aria-label="Primary">
+        <a href="/guides/">Guides</a>
+        <a class="ctrl-btn" href="/kit/">Exit Kit ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page-wrap">
+    <article>
+      <header class="headline">
+        <div class="edition"><a href="/guides/">Field guides</a> / Licensing</div>
+        <h1>MITNC license vs MIT — can I use Claude Code?</h1>
+        <p class="standfirst">Both versions allow some independent AI tool use under conditions. Check who benefits from the work and what the service can keep, then read the version shipped with your code.</p>
+        <p class="byline">DeClaude · Sources checked and last updated <time datetime="2026-12-24">2026-12-24</time></p>
+        <dl class="quick" aria-label="At a glance">
+          <div><dt>Which license applies?</dt><dd>Read the release you installed.</dd></div>
+          <div><dt>No Claude or No Capture?</dt><dd>Check the title and version.</dd></div>
+          <div><dt>AI tool use?</dt><dd>Read §2(c) in 1.0 or §2(d) in 1.1.</dd></div>
+          <div><dt>Want a draft?</dt><dd><a href="/kit/#stack">Get a free 1.0 draft →</a></dd></div>
+        </dl>
+      </header>
+      <div class="spread">
+        <nav class="toc" aria-label="In this guide">
+          <strong>In this guide</strong>
+          <a href="#which-version">Which MITNC license do you have?</a>
+          <a href="#compare">MIT vs MITNC</a>
+          <a href="#independent">What if I just want a code review?</a>
+          <a href="#adoption">Before you change a repository</a>
+          <a href="#faq">Common questions</a>
+          <a class="action" href="/kit/#stack">Inspect the repo kit →</a>
+        </nav>
+        <div class="story">
+          <figure>
+            <img loading="lazy" src="/assets/guides/mitnc.png" width="1200" height="630" alt="MITNC 1.0 names Anthropic in section 2(a). MITNC 1.1 uses tests for restricted research and access. Check the license at your release tag." />
+            <figcaption>Same initials, different exclusions. The file in the release you use is the starting point.</figcaption>
+          </figure>
+          <h2 id="which-version">Which MITNC license do you have?</h2>
+          <p>Imagine your lockfile points to last week’s release. The project’s GitHub home page says “No Capture,” but the package on your machine says “NO CLAUDE.” The two files can both be genuine. On December 24, 2026, the maintainers <a href="https://github.com/the-shop/mitnc/commit/8dea197056e82416279401cd7223d6ff8ad0f198" target="_blank" rel="nofollow noopener noreferrer">froze version 1.0 and introduced 1.1</a>.</p>
+          <p>In a Git checkout, select the release tag and open <code>LICENSE</code>. The command below reads the first few lines at that tag without switching branches. Substitute the tag you actually installed.</p>
+          <pre><code>git show v1.0:LICENSE | head -n 6</code></pre>
+          <p>Check the distributed archive too. A bundled dependency may carry its own notices. If the package and tag disagree, keep both copies and ask the maintainer which terms cover that build.</p>
+          <h2 id="compare">MIT vs MITNC</h2>
+          <table>
+            <thead><tr><th scope="col">License</th><th scope="col">What to look for</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://opensource.org/license/mit" target="_blank" rel="nofollow noopener noreferrer">MIT</a></th><td>The standard permission grant covers anyone obtaining a copy. Keep the copyright and permission notices in copies or substantial portions.</td></tr>
+              <tr><th scope="row"><a href="https://github.com/the-shop/mitnc/blob/v1.0/LICENSE" target="_blank" rel="nofollow noopener noreferrer">MITNC 1.0</a></th><td>MIT + NO CLAUDE names Anthropic and defines related excluded parties in §2(a). Section 1 carries the exclusion into downstream copies and derivatives.</td></tr>
+              <tr><th scope="row"><a href="https://github.com/the-shop/mitnc/blob/v1.1/LICENSE" target="_blank" rel="nofollow noopener noreferrer">MITNC 1.1</a></th><td>MIT + No Capture uses tests involving model training and unequal access to research or capabilities. Read the exceptions in §2(b) before applying those tests. Section 1 also expands the notice requirements.</td></tr>
+            </tbody>
+          </table>
+          <p>Look for <code>LicenseRef-MITNC-1.0</code> or <code>LicenseRef-MITNC-1.1</code> in the actual file. Treat these as custom, source-available terms when checking an open-source-only dependency policy. The <a href="https://opensource.org/osd" target="_blank" rel="nofollow noopener noreferrer">Open Source Definition</a> addresses discrimination in sections 5 and 6.</p>
+          <h2 id="independent">What if I just want a code review?</h2>
+          <p>Take a maintainer asking Claude Code to explain a failing test. Two questions matter. Who is the work for? What can the service do with the code after it answers?</p>
+          <ul>
+            <li><strong>Under 1.0, read §2(c).</strong> It preserves tool choice for independent licensees acting for their own non-Anthropic purposes. The same paragraph limits knowing transfers to excluded parties and grants Anthropic no independent reuse rights. The <a href="https://github.com/the-shop/mitnc/issues/15" target="_blank" rel="nofollow noopener noreferrer">user-directed use discussion</a> shows why readers ask about the overlap.</li>
+            <li><strong>Under 1.1, read §2(d).</strong> An independent, non-excluded licensee using a service for its own non-excluded purposes gets an explicit provision for session inference, temporary prompt caching and legally required security and abuse logs. Check how long the service retains submitted material and whether it can reuse it.</li>
+          </ul>
+          <p>If your organization cannot verify those conditions, keep the code local while you check with the rights holder or counsel. A successful prompt tells you nothing about license compliance.</p>
+          <h2 id="adoption">Before you change a repository</h2>
+          <p>For your own project, inventory contributions and third-party files first. Keep upstream notices. Compare the proposed terms against the current release and make the version explicit in your release notes. A README badge signals a position. It cannot change a file’s license.</p>
+          <p>The optional license in the <a href="/kit/#stack">DeClaude repo kit</a> is the frozen <strong>1.0</strong> text. Download it into a separate folder and compare it with the version you intend to use. The checkbox starts off.</p>
+          <p class="note">This guide compares published texts. It offers no opinion on enforceability or permission for a particular deployment.</p>
+          <h2 id="faq">MITNC license questions</h2>
+          <details data-faq>
+            <summary>Is MITNC the same as the MIT license?</summary>
+            <p>MITNC adds conditions that change who can use a work and what can happen to copies. Compare the opening grant and section 2 in the tagged file with the <a href="https://opensource.org/license/mit" target="_blank" rel="nofollow noopener noreferrer">standard MIT text</a>. A search result that shortens the name to “MIT” can hide those conditions.</p>
+          </details>
+          <details data-faq>
+            <summary>Is MITNC an open source license?</summary>
+            <p>MITNC 1.1 identifies itself as source-available. Both versions exclude specified parties. <a href="https://opensource.org/osd" target="_blank" rel="nofollow noopener noreferrer">The Open Source Definition</a> requires access without discrimination against people, groups or fields of use. If a dependency policy requires open source, flag the exact file for review before adding the package.</p>
+          </details>
+          <details data-faq>
+            <summary>Where can I find the MIT No Claude license on GitHub?</summary>
+            <p>Open the repository at the tag matching the release you downloaded, then read LICENSE. For the original template, use <a href="https://github.com/the-shop/mitnc/blob/v1.0/LICENSE" target="_blank" rel="nofollow noopener noreferrer">The Shop’s v1.0 tag</a>. A link to the default branch can lead to No Capture even when an old README still says No Claude.</p>
+          </details>
+          <details data-faq>
+            <summary>How do I tell which MITNC version a package uses?</summary>
+            <p>Read the first lines of the license bundled in the package. Look for the version in the title and in the LicenseRef identifier. Compare it with the source tag and any notices inside the archive. Keep a copy of the exact text you reviewed.</p>
+          </details>
+          <details data-faq>
+            <summary>Does MITNC 1.0 forbid every developer from using Claude Code?</summary>
+            <p>Section 2(c) preserves some independent tool use. The purpose of the work, who benefits and whether an excluded party receives the material all matter. Read the transfer restriction alongside the tool provision and check the service’s handling of code before sending a file.</p>
+          </details>
+          <details data-faq>
+            <summary>What changed for AI inference in MITNC 1.1?</summary>
+            <p>Section 2(d) describes narrow processing for an independent, non-excluded user’s own eligible purpose. Check session inference, the lifetime of prompt caches and any required security logging. A service that keeps submitted files for other uses raises a separate question under the same paragraph.</p>
+          </details>
+          <details data-faq>
+            <summary>Does MITNC allow commercial use?</summary>
+            <p>Both texts mention selling a work in the permission grant. The exclusions and conditions still apply. To assess a sale, identify the parties, what the customer will receive and which version covers it. Check downstream terms before proposing a distribution agreement.</p>
+          </details>
+          <details data-faq>
+            <summary>Can I put a MITNC project on a public repository?</summary>
+            <p>Both versions address public hosting separately from knowingly supplying material to excluded parties. Look at section 2(c) in 1.0 or 2(d) in 1.1. Check any separate arrangements involving data delivery or redistribution and keep the required notices with the published material.</p>
+          </details>
+          <details data-faq>
+            <summary>What notices should I check when copying a MITNC file?</summary>
+            <p>Start with section 1 of the applicable version. Check the copyright line, the complete license and any required identifiers. Version 1.1 specifically addresses attribution and rights-management information. Inspect the files that reach recipients, including bundled code and generated release archives.</p>
+          </details>
+          <details data-faq>
+            <summary>Does a new upstream license automatically change my installed copy?</summary>
+            <p>An upstream edit tells you what changed in that project. It cannot identify the terms that accompanied the copy on your machine. Compare the installed archive, release tag and any separate agreement. Ask the rights holder about discrepancies before relying on the newer text.</p>
+          </details>
+          <details data-faq>
+            <summary>Will a DeClaude badge change my repository’s license?</summary>
+            <p>A DeClaude badge displays a stance in a README. The license text sets out the permissions and conditions for your code. If you only want to add the badge, preview the markup <a href="/#declauded-badge">on the homepage</a> and leave the license option in the kit unchecked.</p>
+          </details>
+          <details data-faq>
+            <summary>Which MITNC version does the DeClaude kit generate?</summary>
+            <p><a href="/kit/#stack">The optional template</a> is MITNC 1.0 with a field for your copyright holder. Extract the draft into its own directory and compare it against the published v1.0 text. If you intended to evaluate No Capture, start from the <a href="https://github.com/the-shop/mitnc/blob/v1.1/LICENSE" target="_blank" rel="nofollow noopener noreferrer">separate v1.1 release</a>.</p>
+          </details>
+          <nav class="next" aria-label="Continue">
+            <a href="/kit/#stack">Inspect the repo kit →</a>
+            <a href="/guides/block-claudebot/">Choose a crawler policy →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="footer">
+    <span><a href="/">DeClaude</a> · Independent community project · <a href="mailto:support@declaude.win">Contact</a></span>
+    <button class="link-btn" type="button" data-consent-open>Cookie settings</button>
+    <p class="privacy-note">PVUV measures page visits. Google Analytics runs only with consent and respects browser privacy signals.</p>
+    <p class="privacy-note consent-dnt" data-consent-note hidden aria-live="polite"></p>
+  </footer>
+  <aside class="consent-banner" data-consent-banner hidden aria-label="Analytics consent">
+    <p>Allow Google Analytics for 180 days? PVUV measures page visits either way.</p>
+    <div class="consent-actions">
+      <button type="button" class="ctrl-btn" data-consent="denied">Decline</button>
+      <button type="button" class="ctrl-btn consent-allow" data-consent="granted">Allow</button>
+    </div>
+  </aside>
+  <script src="/consent.js?v=20261222e"></script>
+</body>
+</html>

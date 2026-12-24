@@ -2,7 +2,7 @@
   "use strict";
 
   const ZH = {
-    meta_title: "一键 DeClaude 搬家与脱钩台 — 聊天记录本地导出 · 仓库脱钩 · 晒图接龙",
+    meta_title: "Claude JSON 转 Markdown，聊天记录和项目资料本地备份 | DeClaude",
     nav_back: "← 返回宣言首页",
     nav_rescue: "1. 聊天一键搬家",
     nav_stack: "2. 阵容 & 仓库脱钩",
@@ -10,30 +10,29 @@
     btn_peek: "看背景图",
     btn_peek_active: "返回工具台",
     fork_cta: "Fork 并改成我的阵容 ↓",
-    hero_badge: "100% 纯前端本地内存处理 · 0 字节上传 · 断网可用",
-    hero_h1: "一键 DeClaude 搬家与脱钩工作台",
-    hero_sub:
-      "把锁在 Claude 里的历史对话、Project 提示词和代码仓规则一键带走，顺手生成你的「后 Claude 时代」主力阵容宣战图。所有文件仅在你的浏览器本地内存中解析。",
+    hero_badge: "DeClaude 搬家工具 · 免费 · 本地处理",
+    hero_h1: "Claude JSON 转 Markdown",
+    hero_sub: "把 Claude 对话按月整理成 Markdown，顺便把常用提示词和项目指令单独存一份。文件都在浏览器里处理。",
     tab_1: "① 聊天记录与 Prompt 一键搬家 (.zip)",
     tab_2: "② 选 AI 新阵容 & 下载仓库脱钩包",
     w1_kicker: "玩法 01 · 面向全体 Claude 用户",
-    w1_h2: "把你的历史聊天记录与 Prompt 一键搬回家",
+    w1_h2: "在本机备份 Claude 聊天记录",
     w1_trust:
       "<strong>隐私铁律：</strong>你拖入的导出 ZIP/JSON 仅在当前浏览器内存里由本地 JS 拆解转换，<strong>0 字节上传服务器</strong>——你甚至可以先断开 Wi-Fi 再拖入文件。",
     s1_num: "第 1 步 · 官方导出",
-    s1_desc: "打开 Claude 设置 → Privacy → 点 <strong>Export Data</strong>，从邮件下载官方导出的 ZIP 包。",
+    s1_desc: "在 Claude 中打开 <strong>Settings → Privacy → Export data</strong>，再点邮件里的下载链接。",
     s1_btn: "直达 Claude 导出设置 ↗",
     s2_num: "第 2 步 · 本地一键转 Markdown",
-    s2_desc: "把 <code>.zip</code>（或 <code>conversations.json</code> + <code>projects.json</code>）拖进下方框，秒出按年月归档的 Markdown 文件夹与 <code>PROMPTS.md</code>。",
+    s2_desc: "如果有多个聊天和项目压缩包，请一起选中。也可以直接拖入 JSON 文件。",
     s2_demo: "⚡ 没导出包？点此用示例体验",
-    s3_num: "第 3 步 · 取消订阅锁死",
-    s3_desc: "网页端订阅点下方直达账单页取消；手机端订阅请前往 iOS App Store 或 Google Play「订阅」管理关闭续费。",
-    s3_btn: "直达 Claude 账单退订页 ↗",
-    drop_title: "把 Claude 导出的 <code>.zip</code> 或 <code>conversations.json</code> 拖到这里",
-    drop_hint: "或点击选择文件 · 支持官方导出 ZIP、conversations.json、projects.json · 全程本地离线处理",
+    s3_num: "第 3 步 · 核对备份",
+    s3_desc: "解压后先打开最近的一条对话，检查内容是否齐全，再决定是否退订。",
+    s3_btn: "查看备份清单 ↓",
+    drop_title: "把 Claude 的 ZIP 或 JSON 文件拖到这里",
+    drop_hint: "点此选择文件，可同时选择多个对话和项目文件",
     btn_dl_rescue: "⬇️ 一键下载 Markdown 知识库 (.zip)",
     rs_lbl_convs: "抢救历史对话",
-    rs_lbl_prompts: "提取项目与常用 Prompt",
+    rs_lbl_prompts: "提取的提示词",
     rs_lbl_msgs: "消息总条数",
     rs_lbl_words: "解放总字数 / 词数",
     rescue_card_tip: "想晒出你的退坑战绩？下方已用你的真实统计数字生成宣战图（绝不含任何对话正文）：",
@@ -51,14 +50,14 @@
     detox_p: "一键打包安全、无损的标准配置文件，解除单一厂商绑定（不乱改你的业务 SDK 代码）。",
     claudemd_prompt: "📄 可选：拖入你现有的 <code>CLAUDE.md</code>，自动将其规则装入生成的 <code>AGENTS.md</code>",
     chk_agents: "<code>AGENTS.md</code> 通用规则文件 + 单行 <code>CLAUDE.md</code>（<code>@AGENTS.md</code>）兼容指针",
-    chk_robots: "<code>robots.txt</code>（封锁全部 5 个 Anthropic 官方爬虫）",
-    chk_tdm: "<code>.well-known/tdmrep.json</code>（欧盟 DSM 第 4(3) 条机器可读拒抓声明）",
+    chk_robots: "<code>robots.txt</code>（限制三种现行爬虫及两个历史名称）",
+    chk_tdm: "<code>.well-known/tdmrep.json</code>（机器可读的文本和数据挖掘权利保留声明）",
     chk_badge: "<code>DECLAUDE-BADGE.md</code>（README 立场徽章代码片段）",
     chk_mitnc: "<code>LICENSE</code>（<code>MITNC-1.0</code> —— <em>仅限你拥有 100% 原创版权的新仓库勾选；属源码可见自定义协议，非 OSI 开源协议</em>）",
     lbl_copyright: "MITNC-1.0 版权署名（年份 2026 自动生成）",
     btn_dl_detox: "📦 一键下载仓库脱钩包 (.zip)",
-    btn_copy_sh: "📋 复制安全 Shell 脚本",
-    detox_safe_note: "安全保障：脚本会自动将已有 <code>CLAUDE.md</code> 备份为 <code>CLAUDE.md.bak</code>，绝不覆盖已有 <code>LICENSE</code>。",
+    btn_copy_sh: "📋 复制生成草稿的脚本",
+    detox_safe_note: "脚本把文件放在新建的 <code>declaude-drafts.*</code> 目录中。请与原文件对比后再手动合并。",
     w3_kicker: "玩法 03 · 病毒晒图与接龙工作台",
     w3_h2: "一键生成你的 DeClaude 宣战图",
     mode_git: ">_ Git Commit 终端宣战图",
@@ -76,6 +75,40 @@
     privacy_note:
       "隐私说明：你拖入的聊天导出包与代码仓文件 100% 在本地浏览器内存中解析，绝不上传至任何服务器。PVUV 与 Cloudflare Web Analytics 仅统计页面访问量；GA4 仅在你点击允许后加载（180 天，尊重 DNT/GPC）。",
     consent_text: "是否允许可选的 Google Analytics Cookie（180 天，无广告信号）？无论是否允许，本地文件转换均零上传。",
+    preview_files: "预览 Markdown 文件清单",
+    archive_heading: "解压后先看哪个文件？",
+    archive_desc: "打开 <code>README-INDEX.md</code> 按日期找对话，每段对话单独保存成一篇笔记。<code>PROMPTS.md</code> 收录导出包里的项目指令和部分较长的提示词。",
+    obsidian_link: "在 Obsidian 中打开备份（英文） →",
+    updated: "最近更新",
+    faq_title: "导出和备份常见问题",
+    guides_link: "全部指南（英文）",
+    quick: "<div><dt>输入文件？</dt><dd>聊天和项目的 ZIP 或 JSON。</dd></div>\n        <div><dt>输出内容？</dt><dd>每段对话一篇 Markdown 笔记。</dd></div>\n        <div><dt>原始附件？</dt><dd>请单独保存。</dd></div>\n        <div><dt>费用？</dt><dd><a href=\"#demo-export-btn\">免费试跑示例 ↓</a></dd></div>",
+    manifest_question: "为什么拿到的是 manifest.json？",
+    manifest_answer: "这是下载清单，里面有私密链接。请在本机打开，保持 Claude 登录，逐个下载聊天和项目压缩包，再把 ZIP 一起选中。清单不要转发给别人。详见<a href=\"https://support.claude.com/en/articles/9450526-export-your-claude-data\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">官方导出说明</a>。",
+    project_question: "怎么把 Claude 的项目资料也导出来？",
+    project_answer: "把项目压缩包或 <code>projects.json</code> 和聊天一起选中。<code>projects/</code> 里会保留项目指令及能提取的文档文字。原始附件请另存，聊天按日期归档，不会自动猜测项目归属。",
+    limit_question: "文件太大怎么办？",
+    limit_answer: "请分批处理。单个 JSON 上限为 180 MiB，单个 ZIP 和解压后待处理的 JSON 总量上限均为 260 MiB。每批结果解压到不同目录，以免覆盖索引和旧笔记。",
+    cancel_question: "取消 Claude 订阅，聊天会一起消失吗？",
+    cancel_answer: "关掉续费后，当前付费方案会持续到计费周期结束。注销账号是另一项操作。建议先检查备份里最早和最新的对话，核对项目笔记，另存原始附件。详见<a href=\"https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">各平台退订说明</a>。",
+    all_question: "怎样批量导出 Claude 聊天记录并转成 Markdown？",
+    all_answer: "在 Claude 网页版或桌面版申请数据导出，把下载到的聊天 ZIP 一起选中，再保存转换结果。近期对话可能单独打包，请对照 Claude 检查最新的一条有没有遗漏。",
+    loose_question: "已经解压了，能直接转 conversations.json 吗？",
+    loose_answer: "可以直接选 <code>conversations.json</code>。工具会从聊天记录列表或 conversations 集合中逐条生成 Markdown 笔记，也能一起处理项目文件。避免同时选中原始压缩包和对应的解压文件，否则记录会重复。",
+    single_question: "能只导出某一个 Claude 项目的聊天吗？",
+    single_answer: "聊天按日期存储，项目资料另存为笔记。目前无法根据项目归属自动筛选对话。如果只想保留一个项目，请核对标题和对话正文，再把相关笔记复制到独立文件夹。",
+    owner_question: "为什么找不到导出数据按钮？",
+    owner_answer: "请用网页版或桌面版，打开 Settings → Privacy。Team 或 Enterprise 账号需要组织所有者开启成员自行导出的权限。确认账号无误后仍看不到按钮，可以请所有者检查设置。",
+    expiry_question: "Claude 导出邮件里的链接多久过期？",
+    expiry_answer: "官方说明为创建后 24 小时，链接可能只能打开一次。请登录原账号尽快下载。链接过期且账号仍可用时，可以重新申请导出。",
+    files_question: "为什么有些消息和附件不完整？",
+    files_answer: "较长的工具输出在原始导出中可能已经缩短，部分作品只有链接，上传文件也可能只剩文件名。请对照原对话检查关键内容，趁还能访问时另外保存原件。",
+    prompts_question: "为什么 PROMPTS.md 里的提示词比对话数量少？",
+    prompts_answer: "工具会收集可用的项目指令，并从长度为 60 到 4,000 个字符的用户消息里筛选，分组后最多保留 40 条。短问题和前后文请直接在各条聊天笔记中查找。",
+    local_question: "不上传聊天数据也能转换吗？",
+    local_answer: "文件在浏览器内存中处理。站点使用访问统计，想单独验证本地转换，可以先打开页面，断网后试跑示例，再在同一个标签页选择自己的导出文件。",
+    standalone: "逐行预览 CLAUDE.md 转 AGENTS.md（英文）",
+    agent_help: "AGENTS.md 没加载？（英文）",
     consent_deny: "拒绝",
     consent_allow: "允许",
   };
@@ -232,6 +265,12 @@
       else if (enSnap[k] !== undefined) el.innerHTML = enSnap[k];
     });
     document.title = lang === "zh" ? ZH.meta_title : enSnap.meta_title.replace(/&amp;/g, "&");
+    const faq = document.getElementById("faq-data");
+    const entries = Array.from(document.querySelectorAll("[data-faq]"), el => ({
+      "@type": "Question", name: el.querySelector("summary").textContent,
+      acceptedAnswer: { "@type": "Answer", text: el.querySelector("p").textContent },
+    }));
+    faq.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: entries });
     langBtn.textContent = lang === "zh" ? "EN" : "中文";
     const isPeek = document.body.classList.contains("peek-mode");
     peekBtn.textContent = isPeek
@@ -242,6 +281,7 @@
         ? ZH.btn_peek
         : "Peek Art";
     refreshRescueLabels();
+    if (state.customClaudeMdName) showLoadedRules();
     drawShareCard();
     updateXIntentLink();
   }
@@ -288,22 +328,52 @@
           ? "你的 Markdown 知识库与 Prompt 清单已打包就绪"
           : "Your Markdown Knowledge Base & Prompts Are Ready";
     }
+    const notice = document.getElementById("rescue-skipped");
+    notice.hidden = !state.rescueStats.skipped;
+    notice.textContent = lang === "zh"
+      ? `有 ${state.rescueStats.skipped} 个 ZIP 不包含支持的聊天或项目文件，已跳过。`
+      : `Skipped ${state.rescueStats.skipped} ZIP(s) with no supported conversation or project records.`;
     if (state.rescueStats.missingAttachments > 0) {
       attNote.hidden = false;
       attNote.textContent =
         lang === "zh"
-          ? `说明：有 ${state.rescueStats.missingAttachments} 个二进制附件仅保留了文件名引用（Anthropic 官方导出包本身不包含原始二进制附件，所有已提取文本均已完整保留）。`
-          : `Note: ${state.rescueStats.missingAttachments} binary attachment reference(s) had filename metadata only (Anthropic's export omits raw binary uploads; all extracted text was preserved).`;
+          ? `说明：有 ${state.rescueStats.missingAttachments} 个二进制附件仅保留了文件名引用（Anthropic 官方导出包本身不包含原始二进制附件）。`
+          : `Note: ${state.rescueStats.missingAttachments} binary attachment reference(s) had filename metadata only (Anthropic's export omits raw binary uploads).`;
     } else {
       attNote.hidden = true;
     }
   }
 
-  async function processRescuePayload(extracted, isDemo) {
-    const converted = window.DCZipRescue.convertClaudeExport(extracted);
-    const zipBlob = await window.DCZipRescue.buildZipBlob(converted.files);
-    const today = new Date().toISOString().slice(0, 10);
+  const status = document.getElementById("archive-status");
+  const archiveList = document.getElementById("archive-files");
+  const result = document.getElementById("rescue-result");
+  let busy = false;
+  async function processArchive(files, demo) {
+    if (busy) return;
+    busy = demoBtn.disabled = fileInput.disabled = true;
+    result.hidden = true;
+    state.rescueBlob = state.rescueStats = null;
+    archiveList.textContent = "";
+    setCardMode("git");
+    status.textContent = lang === "zh" ? "正在本机整理文件…" : "Reading files locally…";
+    try {
+      const data = demo || await window.DCZipRescue.readExportFiles(files);
+      const converted = window.DCZipRescue.convertClaudeExport(data);
+      const zip = await window.DCZipRescue.buildZipBlob(converted.files);
+      displayResult(converted, zip, Boolean(demo));
+      status.textContent = "";
+    } catch (err) {
+      status.textContent = (lang === "zh" ? "未生成备份。 " : "No archive created. ") + err.message;
+    } finally {
+      busy = demoBtn.disabled = fileInput.disabled = false;
+    }
+  }
 
+  function displayResult(converted, zipBlob, isDemo) {
+    const today = new Date().toISOString().slice(0, 10);
+    archiveList.textContent = converted.files.slice(0, 50).map(f => f.path).join("\n") +
+      (converted.files.length > 50 ? `\n… (+${converted.files.length - 50})` : "");
+    archiveList.closest("details").open = false;
     state.rescueBlob = zipBlob;
     state.rescueStats = converted.stats;
     state.isDemoRescue = !!isDemo;
@@ -326,44 +396,9 @@
     );
   }
 
-  async function handleExportFiles(fileList) {
-    const files = [...(fileList || [])];
-    if (!files.length) return;
-    try {
-      const zipFile = files.find((f) => f.name.toLowerCase().endsWith(".zip"));
-      if (zipFile) {
-        const ab = await zipFile.arrayBuffer();
-        const extracted = await window.DCZipRescue.extractClaudeJsonFromZip(ab);
-        await processRescuePayload(extracted, false);
-        return;
-      }
-
-      let conversationsText = null;
-      let projectsText = null;
-      for (const f of files) {
-        const lower = f.name.toLowerCase();
-        const txt = await f.text();
-        if (lower.includes("project")) {
-          projectsText = txt;
-        } else if (lower.endsWith(".json")) {
-          // Auto-detect whether this JSON is conversations or projects
-          const trimmed = txt.trim();
-          if (trimmed.includes('"chat_messages"') || trimmed.includes('"sender"')) {
-            conversationsText = txt;
-          } else if (trimmed.includes('"prompt_template"')) {
-            projectsText = txt;
-          } else {
-            conversationsText = txt;
-          }
-        }
-      }
-      await processRescuePayload({ conversationsText, projectsText }, false);
-    } catch (err) {
-      showToast(
-        (lang === "zh" ? "解析失败：" : "Parse error: ") +
-          (err && err.message ? err.message : "Invalid file")
-      );
-    }
+  function handleExportFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (files.length) processArchive(files);
   }
 
   dropZone.addEventListener("dragover", (e) => {
@@ -461,13 +496,7 @@
         ],
       },
     ];
-    await processRescuePayload(
-      {
-        conversationsText: JSON.stringify(sampleConvs),
-        projectsText: JSON.stringify(sampleProjects),
-      },
-      true
-    );
+    await processArchive([], { conversations: sampleConvs, projects: sampleProjects });
   });
 
   dlRescueBtn.addEventListener("click", () => {
@@ -514,25 +543,49 @@
   const claudemdLabel = document.querySelector(".claudemd-drop");
   const claudemdStatus = document.getElementById("claudemd-status");
 
-  async function ingestClaudeMdFile(file) {
-    if (!file) return;
-    const text = await file.text();
-    state.customClaudeMd = text;
-    state.customClaudeMdName = file.name;
-    const hits = (text.match(/claude|anthropic/gi) || []).length;
-    claudemdStatus.textContent =
-      lang === "zh"
-        ? `✅ 已载入 ${file.name}（${text.length} 字符，检测到 ${hits} 处 Claude/Anthropic 引用，将自动迁移至 AGENTS.md）`
-        : `✅ Loaded ${file.name} (${text.length} chars, ${hits} Claude/Anthropic refs detected — will migrate into AGENTS.md)`;
+  function showLoadedRules() {
+    claudemdStatus.textContent = lang === "zh"
+      ? `已载入 ${state.customClaudeMdName}，请检查引用和专属指令后再使用。`
+      : `Loaded ${state.customClaudeMdName}. Review imports and tool-specific rules before use.`;
   }
 
-  claudemdInput.addEventListener("change", (e) => ingestClaudeMdFile(e.target.files?.[0]));
+  let rulesVersion = 0;
+  async function ingestClaudeMdFile(files) {
+    const file = files?.[0];
+    if (!file) return;
+    const version = ++rulesVersion;
+    const actions = document.querySelectorAll(".detox-actions button");
+    actions.forEach(button => { button.disabled = true; });
+    state.customClaudeMd = state.customClaudeMdName = "";
+    try {
+      if (files.length !== 1 || !/\.(md|txt)$/i.test(file.name)) throw Error("Select one .md or .txt file.");
+      const source = await window.DCRepo.readRules(file);
+      if (rulesVersion !== version) return;
+      window.DCRepo.convert(source);
+      state.customClaudeMd = source;
+      state.customClaudeMdName = file.name;
+      document.getElementById("chk-agents").checked = true;
+      showLoadedRules();
+    } catch (err) {
+      if (rulesVersion !== version) return;
+      document.getElementById("chk-agents").checked = false;
+      claudemdStatus.textContent = (lang === "zh" ? "未导入，已取消勾选规则文件。 " : "Rules skipped. ") + err.message;
+    } finally {
+      if (rulesVersion === version) actions.forEach(button => { button.disabled = false; });
+    }
+  }
+
+  claudemdInput.addEventListener("change", () => {
+    ingestClaudeMdFile(claudemdInput.files);
+    claudemdInput.value = "";
+  });
   claudemdLabel.addEventListener("dragover", (e) => e.preventDefault());
   claudemdLabel.addEventListener("drop", (e) => {
     e.preventDefault();
-    ingestClaudeMdFile(e.dataTransfer?.files?.[0]);
+    ingestClaudeMdFile(e.dataTransfer?.files);
   });
 
+  // Frozen upstream v1.0 verified against LICENSE in the site tests.
   const MITNC_TEMPLATE = `MIT + NO CLAUDE License (MITNC-1.0)
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
@@ -564,20 +617,63 @@ is furnished to do so, subject to the following conditions:
    right of any kind under copyright, patent, or otherwise is granted
    to any Excluded Party.
 
-   (a) "Excluded Party" means Anthropic, PBC, its Affiliates, officers,
-       employees, contractors acting on its behalf, and any crawler,
-       scraper, training pipeline, evaluation harness, model, product,
-       or automated system operated by Anthropic, PBC (including Claude,
-       Claude Code, ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot,
-       anthropic-ai, and internal research models).
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
    (b) Excluded Uses. All rights are reserved against any Excluded Party
-       for accessing, copying, crawling, scraping, training on,
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
        fine-tuning on, reinforcing on, distilling from, evaluating on,
-       or otherwise using the Work for any purpose whatsoever.
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
 
 3. DISCLAIMER.
    THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-   OR IMPLIED. Full canonical text: https://github.com/the-shop/mitnc
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
 `;
 
   function buildDetoxFiles() {
@@ -589,19 +685,8 @@ is furnished to do so, subject to the following conditions:
     const wantMitnc = chkMitnc.checked;
 
     if (wantAgents) {
-      const migratedBody = state.customClaudeMd.trim()
-        ? state.customClaudeMd
-            .replace(/^#\s*CLAUDE\.md/im, "# AGENTS.md")
-            .trim()
-        : `## Overview\n\nModel-agnostic project instructions compatible with OpenAI Codex, DeepSeek, Kimi, Gemini CLI, Cursor, Windsurf, and open-weight coding agents.\n\n## Preferred AI Stack\n\n- Coding & Agents: ${state.stack.coding}\n- Reasoning: ${state.stack.reasoning}\n- Research & Long Context: ${state.stack.docs}\n- Local / Open-Weight: ${state.stack.local}\n\n## Build & Verify\n\n- Run tests and lint checks before committing.\n- Keep changes minimal, deterministic, and well-tested.`;
-      out.push({
-        path: "AGENTS.md",
-        content: `# AGENTS.md\n\n${migratedBody}\n`,
-      });
-      out.push({
-        path: "CLAUDE.md",
-        content: "@AGENTS.md\n",
-      });
+      const source = state.customClaudeMd || `# AGENTS.md\n\n## Preferred AI Stack\n\n- Coding & Agents: ${state.stack.coding}\n- Reasoning: ${state.stack.reasoning}\n- Research & Long Context: ${state.stack.docs}\n- Local / Open-Weight: ${state.stack.local}\n\n## Build & Verify\n\n- Run the project tests before committing.\n- Keep changes small and document any tests you could not run.\n`;
+      out.push(...window.DCRepo.rulesFiles(source));
     }
 
     if (wantRobots) {
@@ -615,17 +700,8 @@ is furnished to do so, subject to the following conditions:
     if (wantTdm) {
       out.push({
         path: ".well-known/tdmrep.json",
-        content: JSON.stringify(
-          [
-            {
-              location: "/",
-              "tdm-reservation": 1,
-              "tdm-policy": "https://github.com/the-shop/mitnc/blob/main/LICENSE",
-            },
-          ],
-          null,
-          2
-        ) + "\n",
+        // A reservation stands on its own. A source license is not a TDM policy endpoint.
+        content: JSON.stringify([{ location: "/", "tdm-reservation": 1 }], null, 2) + "\n",
       });
     }
 
@@ -643,7 +719,7 @@ is furnished to do so, subject to the following conditions:
           .trim();
       out.push({
         path: "LICENSE",
-        content: MITNC_TEMPLATE.replace("__HOLDER__", holder),
+        content: MITNC_TEMPLATE.replace("__HOLDER__", () => holder || "Project Contributors"),
       });
     }
 
@@ -671,35 +747,12 @@ is furnished to do so, subject to the following conditions:
       showToast(lang === "zh" ? "请至少勾选一项文件" : "Select at least one file");
       return;
     }
-    const lines = [
-      "#!/usr/bin/env sh",
-      "set -eu",
-      "# Generated locally by https://declaude.win/kit/ (non-destructive)",
-    ];
-    for (const f of files) {
-      if (f.path === "CLAUDE.md") {
-        lines.push('[ -f CLAUDE.md ] && [ ! -f CLAUDE.md.bak ] && cp CLAUDE.md CLAUDE.md.bak');
-      }
-      if (f.path === "LICENSE") {
-        lines.push('if [ -f LICENSE ]; then echo "Skipping LICENSE (already exists; inspect manually)"; else');
-      }
-      if (f.path.includes("/")) {
-        const dir = f.path.split("/").slice(0, -1).join("/");
-        lines.push(`mkdir -p "${dir}"`);
-      }
-      const delim = "EOF_DECLAUDE_" + f.path.replace(/[^A-Za-z0-9]/g, "_").toUpperCase();
-      lines.push(`cat <<'${delim}' > "${f.path}"\n${f.content.trimEnd()}\n${delim}`);
-      if (f.path === "LICENSE") {
-        lines.push("fi");
-      }
-    }
-    lines.push('echo "DeClaude repo setup complete."');
     try {
-      await navigator.clipboard.writeText(lines.join("\n"));
+      await navigator.clipboard.writeText(window.DCRepo.draftScript(files));
       showToast(
         lang === "zh"
-          ? "安全 Shell 脚本已复制到剪贴板"
-          : "Safe POSIX shell script copied to clipboard"
+          ? "草稿脚本已复制"
+          : "Draft script copied"
       );
     } catch {
       showToast(lang === "zh" ? "复制失败，请直接下载 ZIP" : "Clipboard blocked; use Download ZIP");
@@ -715,6 +768,9 @@ is furnished to do so, subject to the following conditions:
 
   function setCardMode(mode) {
     state.cardMode = mode === "receipt" ? "receipt" : "git";
+    for (const btn of document.querySelectorAll(".mode-tab")) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.mode === state.cardMode));
+    }
     document.getElementById("mode-git").classList.toggle("active", state.cardMode === "git");
     document
       .getElementById("mode-receipt")

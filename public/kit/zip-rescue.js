@@ -7,7 +7,7 @@
   const MAX_SINGLE_ENTRY_BYTES = 180 * 1024 * 1024; // 180 MB
   const MAX_TOTAL_UNZIP_BYTES = 260 * 1024 * 1024;  // 260 MB
   const enc = new TextEncoder();
-  const dec = new TextDecoder("utf-8", { fatal: false });
+  const dec = new TextDecoder("utf-8", { fatal: true });
 
   // Precompute standard CRC-32 table
   const CRC_TABLE = new Uint32Array(256);
@@ -28,10 +28,7 @@
   }
 
   async function streamTransform(bytes, streamInstance) {
-    const writer = streamInstance.writable.getWriter();
-    writer.write(bytes);
-    writer.close();
-    const reader = streamInstance.readable.getReader();
+    const reader = new Blob([bytes]).stream().pipeThrough(streamInstance).getReader();
     const chunks = [];
     let total = 0;
     while (true) {
@@ -39,7 +36,8 @@
       if (done) break;
       total += value.byteLength;
       if (total > MAX_SINGLE_ENTRY_BYTES) {
-        throw new Error("Entry exceeds safe local memory limit (180 MB).");
+        await reader.cancel();
+        throw new Error("Entry exceeds safe local memory limit (180 MiB).");
       }
       chunks.push(value);
     }
@@ -53,11 +51,17 @@
   }
 
   function inflateRaw(bytes) {
-    return streamTransform(bytes, new DecompressionStream("deflate-raw"));
+    let decoder;
+    try { decoder = new DecompressionStream("deflate-raw"); }
+    catch { throw Error("Unzip locally and select the JSON files. This browser cannot open compressed ZIPs."); }
+    return streamTransform(bytes, decoder);
   }
 
   function deflateRaw(bytes) {
-    return streamTransform(bytes, new CompressionStream("deflate-raw"));
+    let encoder;
+    try { encoder = new CompressionStream("deflate-raw"); }
+    catch { return bytes; } // Older implementations can still write a stored ZIP.
+    return streamTransform(bytes, encoder);
   }
 
   function safeRelPath(rawPath) {
@@ -68,8 +72,52 @@
       .join("/");
   }
 
-  // Read Central Directory of a ZIP ArrayBuffer and extract matching files
-  async function extractClaudeJsonFromZip(arrayBuffer) {
+  // Manifests contain private download links. Never follow or echo them.
+  const manifestHelp = "Open the manifest privately and download the chat and project ZIPs first. Drop the ZIPs here.";
+  function addRecords(batch, json, type) {
+    let data;
+    try { data = JSON.parse(json.replace(/^\uFEFF/, "")); }
+    catch { throw Error("Invalid JSON. Check the export files and try again."); }
+    if (data?.data_files && !Array.isArray(data)) throw Error(manifestHelp);
+    if (!type) {
+      const item = Array.isArray(data) ? data[0] : data;
+      type = item && typeof item === "object" && ("projects" in item || "docs" in item || "prompt_template" in item || "system_prompt" in item)
+        ? "projects" : "conversations";
+    }
+    const items = Array.isArray(data) ? data : Array.isArray(data?.[type]) ? data[type] : [data];
+    for (const item of items) {
+      const ok = item && typeof item === "object" && !Array.isArray(item) &&
+        (type === "projects" ? ("name" in item || "docs" in item || "prompt_template" in item || "system_prompt" in item)
+          : Array.isArray(item.chat_messages) || Array.isArray(item.messages));
+      if (!ok) throw Error(`Unrecognized ${type} file. Select Claude chat and project exports only.`);
+      batch[type].push(item);
+    }
+  }
+
+  function countBytes(batch, size) {
+    batch.total += size;
+    if (size > MAX_SINGLE_ENTRY_BYTES || batch.total > MAX_TOTAL_UNZIP_BYTES) {
+      throw Error("Try a smaller batch (180 MiB per JSON file, 260 MiB total).");
+    }
+  }
+
+  async function readExportFiles(files) {
+    const batch = { conversations: [], projects: [], total: 0, skipped: 0 };
+    for (const file of files) {
+      if (file.size > MAX_TOTAL_UNZIP_BYTES) throw Error("Select files no larger than 260 MiB each.");
+      if (/\.zip$/i.test(file.name)) {
+        await readZip(await file.arrayBuffer(), batch);
+      } else if (/\.json$/i.test(file.name)) {
+        if (/^manifest[.-]/i.test(file.name)) throw Error(manifestHelp);
+        countBytes(batch, file.size);
+        addRecords(batch, dec.decode(await file.arrayBuffer()), /^projects\.json$/i.test(file.name) ? "projects" : null);
+      } else throw Error("Choose a ZIP or JSON file.");
+    }
+    return batch;
+  }
+
+  // Read only recognized data entries, including separate projects/<id>.json.
+  async function readZip(arrayBuffer, batch) {
     const u8 = new Uint8Array(arrayBuffer);
     const dv = new DataView(arrayBuffer);
     const len = u8.length;
@@ -93,18 +141,13 @@
       throw new Error("Corrupted ZIP central directory.");
     }
 
-    const found = {
-      conversationsText: null,
-      projectsText: null,
-      entryNames: [],
-    };
+    let matched = false;
     let pos = cdOffset;
-    let totalExtracted = 0;
+    for (let idx = 0; idx < totalEntries; idx++) {
+      if (pos + 46 > len || dv.getUint32(pos, true) !== 0x02014b50) throw Error("Incomplete ZIP directory.");
 
-    for (let idx = 0; idx < totalEntries && pos + 46 <= len; idx++) {
-      const sig = dv.getUint32(pos, true);
-      if (sig !== 0x02014b50) break;
-
+      const flags = dv.getUint16(pos + 8, true);
+      const checksum = dv.getUint32(pos + 16, true);
       const method = dv.getUint16(pos + 10, true);
       const compSize = dv.getUint32(pos + 20, true);
       const uncompSize = dv.getUint32(pos + 24, true);
@@ -118,20 +161,12 @@
       pos += 46 + nameLen + extraLen + commentLen;
 
       if (!cleanName || rawName.endsWith("/")) continue;
-      found.entryNames.push(cleanName);
-
       const base = cleanName.split("/").pop().toLowerCase();
-      if (base !== "conversations.json" && base !== "projects.json") {
-        continue;
-      }
-
-      if (uncompSize > MAX_SINGLE_ENTRY_BYTES) {
-        throw new Error(`${base} exceeds 180 MB browser safety cap.`);
-      }
-      totalExtracted += uncompSize;
-      if (totalExtracted > MAX_TOTAL_UNZIP_BYTES) {
-        throw new Error("Archive exceeds 260 MB browser safety cap.");
-      }
+      const project = base === "projects.json" || /(?:^|\/)projects\/[^/]+\.json$/i.test(cleanName);
+      if (base !== "conversations.json" && !project) continue;
+      matched = true;
+      countBytes(batch, uncompSize);
+      if (flags & 1) throw Error("Please unpack encrypted files first.");
 
       if (localOffset + 30 > len || dv.getUint32(localOffset, true) !== 0x04034b50) {
         throw new Error(`Invalid local header for ${base}.`);
@@ -139,6 +174,7 @@
       const lNameLen = dv.getUint16(localOffset + 26, true);
       const lExtraLen = dv.getUint16(localOffset + 28, true);
       const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+      if (dataStart + compSize > cdOffset) throw Error("Truncated ZIP file.");
       const compBytes = u8.subarray(dataStart, dataStart + compSize);
 
       let rawBytes;
@@ -150,16 +186,15 @@
         throw new Error(`Unsupported ZIP compression method (${method}) on ${base}.`);
       }
 
-      const text = dec.decode(rawBytes);
-      if (base === "conversations.json") found.conversationsText = text;
-      if (base === "projects.json") found.projectsText = text;
+      if (rawBytes.length !== uncompSize || crc32(rawBytes) !== checksum) throw Error("Damaged ZIP data. Download the export again.");
+      addRecords(batch, dec.decode(rawBytes), project ? "projects" : "conversations");
     }
-
-    return found;
+    if (!matched) batch.skipped++;
   }
 
   // Build standard UTF-8 ZIP Blob from [{ path, content }]
   async function buildZipBlob(entries) {
+    if (entries.length >= 65535) throw Error("Too many files for one ZIP. Convert smaller batches.");
     const now = new Date();
     const dosTime =
       ((now.getHours() & 0x1f) << 11) |
@@ -186,7 +221,7 @@
 
       let method = 0;
       let compBytes = rawBytes;
-      if (rawBytes.length >= 140) {
+      if (rawBytes.length >= 140 && typeof CompressionStream !== "undefined") {
         const deflated = await deflateRaw(rawBytes);
         if (deflated.length < rawBytes.length) {
           method = 8;
@@ -263,7 +298,23 @@
       .replace(/\s+/g, "_")
       .replace(/_+/g, "_")
       .replace(/^_|_$/g, "");
-    return (cleaned || fallback).slice(0, 72);
+    const name = Array.from(cleaned.normalize("NFC").replace(/[\x00-\x1f]/g, "")).slice(0, 56)
+      .join("").replace(/^\.+|\.+$/g, "") || fallback;
+    return /^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(name) ? "_" + name : name;
+  }
+
+  function uniqueStem(used, stem) {
+    const key = stem.toLowerCase();
+    let name = stem;
+    let suffix = used.get(key) ?? 2;
+    while (used.has(name.toLowerCase())) name = stem + "_" + suffix++;
+    used.set(name.toLowerCase(), 2);
+    used.set(key, suffix);
+    return name;
+  }
+
+  function linkLabel(text) {
+    return String(text).replace(/[\r\n]/g, " ").replace(/[\\[\]]/g, "\\$&");
   }
 
   function countWordsAndCjk(str) {
@@ -294,6 +345,15 @@
     };
   }
 
+  // Prompts may contain their own fenced examples.
+  function fenced(value, language) {
+    const text = String(value);
+    let width = 3;
+    for (const [run] of text.matchAll(/`{3,}/g)) width = Math.max(width, run.length + 1);
+    const fence = "`".repeat(width);
+    return fence + language + "\n" + text + "\n" + fence;
+  }
+
   function renderMessageMarkdown(msg) {
     const senderRaw = String(msg.sender || msg.role || "unknown").toLowerCase();
     const isHuman = senderRaw === "human" || senderRaw === "user";
@@ -317,7 +377,7 @@
       } else if (blk.type === "tool_use") {
         const inputJson = blk.input ? JSON.stringify(blk.input, null, 2) : "";
         parts.push(
-          `<details>\n<summary>🔧 Tool Use: ${blk.name || "tool"}</summary>\n\n\`\`\`json\n${inputJson}\n\`\`\`\n\n</details>\n`
+          `<details>\n<summary>🔧 Tool Use: ${blk.name || "tool"}</summary>\n\n${fenced(inputJson, "json")}\n\n</details>\n`
         );
         wrotePrimary = true;
       } else if (blk.type === "tool_result") {
@@ -326,7 +386,7 @@
             ? blk.content
             : JSON.stringify(blk.content || "", null, 2);
         parts.push(
-          `<details>\n<summary>📎 Tool Result</summary>\n\n\`\`\`text\n${resTxt.slice(0, 6000)}\n\`\`\`\n\n</details>\n`
+          `<details>\n<summary>📎 Tool Result</summary>\n\n${fenced(resTxt, "text")}\n\n</details>\n`
         );
         wrotePrimary = true;
       }
@@ -347,10 +407,11 @@
 
     if (Array.isArray(msg.attachments)) {
       for (const att of msg.attachments) {
+        if (!att || typeof att !== "object") continue;
         const fn = att.file_name || "attachment";
         if (att.extracted_content) {
           parts.push(
-            `<details>\n<summary>📄 Attachment: ${fn}</summary>\n\n\`\`\`text\n${String(att.extracted_content).trim()}\n\`\`\`\n\n</details>\n`
+            `<details>\n<summary>📄 Attachment: ${fn}</summary>\n\n${fenced(String(att.extracted_content).trim(), "text")}\n\n</details>\n`
           );
         } else {
           missingBinaries++;
@@ -361,6 +422,7 @@
 
     if (Array.isArray(msg.files)) {
       for (const f of msg.files) {
+        if (!f || typeof f !== "object") continue;
         const fn = f.file_name || f.name || "file";
         missingBinaries++;
         parts.push(`> 📎 _Referenced file (${fn}) — binary file not included in official export._\n`);
@@ -375,34 +437,11 @@
     };
   }
 
-  function convertClaudeExport({ conversationsText, projectsText }) {
-    if (!conversationsText && !projectsText) {
-      throw new Error(
-        "No conversations.json or projects.json found. Drop your official Claude export .zip or conversations.json."
-      );
+  function convertClaudeExport({ conversations: convRaw = [], projects: projRaw = [], skipped = 0 }) {
+    if (!convRaw.length && !projRaw.length) {
+      throw Error("No chats or projects found. Select your conversation or project ZIPs or JSON files.");
     }
-
-    let convRaw = [];
-    if (conversationsText) {
-      const parsed = JSON.parse(conversationsText);
-      if (Array.isArray(parsed)) convRaw = parsed;
-      else if (parsed && Array.isArray(parsed.conversations)) convRaw = parsed.conversations;
-      else if (parsed && Array.isArray(parsed.chat_messages)) convRaw = [parsed];
-      else throw new Error("Unrecognized conversations.json structure.");
-    }
-
-    let projRaw = [];
-    if (projectsText) {
-      try {
-        const pp = JSON.parse(projectsText);
-        if (Array.isArray(pp)) projRaw = pp;
-        else if (pp && Array.isArray(pp.projects)) projRaw = pp.projects;
-      } catch {
-        // Ignore optional malformed projects.json
-      }
-    }
-
-    const usedPaths = new Set();
+    const usedPaths = new Map();
     const convRecords = [];
     const promptFreq = new Map();
     let totalMessages = 0;
@@ -422,13 +461,7 @@
 
       const baseStem = `${dt.ymd}--${sanitizeSlug(title)}`;
       const folder = `conversations/${dt.year}/${dt.month}`;
-      let relPath = `${folder}/${baseStem}.md`;
-      let suffix = 2;
-      while (usedPaths.has(relPath)) {
-        relPath = `${folder}/${baseStem}_${suffix}.md`;
-        suffix++;
-      }
-      usedPaths.add(relPath);
+      const relPath = `${folder}/${uniqueStem(usedPaths, baseStem)}.md`;
 
       const renderedMsgs = [];
       for (const m of msgs) {
@@ -454,14 +487,13 @@
         }
       }
 
-      const yamlTitle = title.replace(/"/g, '\\"');
       const mdDoc =
         `---\n` +
-        `title: "${yamlTitle}"\n` +
-        `uuid: "${c.uuid || ""}"\n` +
-        `created_at: "${c.created_at || ""}"\n` +
-        `updated_at: "${c.updated_at || ""}"\n` +
-        `messages: ${msgs.length}\n` +
+        `title: ${JSON.stringify(title)}\n` +
+        `uuid: ${JSON.stringify(String(c.uuid || ""))}\n` +
+        `created_at: ${JSON.stringify(String(c.created_at || ""))}\n` +
+        `updated_at: ${JSON.stringify(String(c.updated_at || ""))}\n` +
+        `messages: ${renderedMsgs.length}\n` +
         `---\n\n` +
         `# ${title}\n\n` +
         (c.summary ? `> **Summary:** ${String(c.summary).trim()}\n\n` : "") +
@@ -474,38 +506,42 @@
         relPath,
         dateIso: dt.iso,
         ts: dt.ts,
-        msgCount: msgs.length,
+        msgCount: renderedMsgs.length,
       });
     }
 
     // Parse projects.json (custom system prompts & project knowledge docs)
     const projectInstructions = [];
+    const projectNames = new Map();
+    const projectLinks = [];
     for (const pr of projRaw) {
       if (!pr || typeof pr !== "object") continue;
       const pName = String(pr.name || "Untitled Project").trim();
-      const slug = sanitizeSlug(pName, "Project");
+      const slug = uniqueStem(projectNames, sanitizeSlug(pName, "Project").replace(/(?:\.md)+$/i, "") || "Project");
+      const docNames = new Map();
+      projectLinks.push(`- [${linkLabel(pName)}](./projects/${slug}.md)`);
       const promptTpl = String(pr.prompt_template || pr.system_prompt || "").trim();
       if (promptTpl) {
         projectInstructions.push({ name: pName, prompt: promptTpl });
       }
-      const docs = Array.isArray(pr.docs) ? pr.docs : [];
+      const docs = Array.isArray(pr.docs) ? pr.docs.filter(doc => doc && typeof doc === "object") : [];
       let pMd = `# Project: ${pName}\n\n`;
       if (pr.description) pMd += `${String(pr.description).trim()}\n\n`;
       if (promptTpl) {
-        pMd += `## Custom Instructions (System Prompt)\n\n\`\`\`markdown\n${promptTpl}\n\`\`\`\n\n`;
+        pMd += `## Custom Instructions (System Prompt)\n\n${fenced(promptTpl, "markdown")}\n\n`;
       }
       if (docs.length) {
         pMd += `## Project Knowledge Docs (${docs.length})\n\n`;
         docs.forEach((doc, i) => {
           const rawDocName = String(doc.filename || `doc_${i + 1}`).replace(/\.md$/i, "");
-          const fn = sanitizeSlug(rawDocName, `doc_${i + 1}`);
+          const fn = uniqueStem(docNames, sanitizeSlug(rawDocName, `doc_${i + 1}`));
           const body = String(doc.content || "");
           totalWords += countWordsAndCjk(body);
           outputFiles.push({
             path: `projects/${slug}/${fn}.md`,
             content: `# ${doc.filename || fn}\n\n${body}\n`,
           });
-          pMd += `- [${doc.filename || fn}](./${slug}/${fn}.md)\n`;
+          pMd += `- [${linkLabel(doc.filename || fn)}](./${slug}/${fn}.md)\n`;
         });
       }
       outputFiles.push({ path: `projects/${slug}.md`, content: pMd });
@@ -528,7 +564,7 @@
       promptLines.push(`## 1. Project System Instructions\n`);
       projectInstructions.forEach((pi, idx) => {
         promptLines.push(
-          `### 1.${idx + 1} ${pi.name}\n\n\`\`\`markdown\n${pi.prompt}\n\`\`\`\n`
+          `### 1.${idx + 1} ${pi.name}\n\n${fenced(pi.prompt, "markdown")}\n`
         );
       });
     }
@@ -538,7 +574,7 @@
       sortedReusable.forEach((item, idx) => {
         const badge = item.count > 1 ? ` _(used ${item.count}×)_` : "";
         promptLines.push(
-          `### 2.${idx + 1} From "${item.sourceTitle}"${badge}\n\n\`\`\`markdown\n${item.text}\n\`\`\`\n`
+          `### 2.${idx + 1} From "${item.sourceTitle}"${badge}\n\n${fenced(item.text, "markdown")}\n`
         );
       });
     }
@@ -561,16 +597,18 @@
       );
     }
     indexLines.push(`\n## Quick Links\n\n- [Recovered Prompts & System Instructions](./PROMPTS.md)\n`);
+    if (projectLinks.length) indexLines.push("## Projects\n", projectLinks.join("\n"), "");
     indexLines.push(`## Conversations (Newest First)\n`);
     for (const rec of convRecords) {
       indexLines.push(
-        `- **${rec.dateIso.slice(0, 10)}** — [${rec.title}](./${rec.relPath}) _(${rec.msgCount} msgs)_`
+        `- **${rec.dateIso.slice(0, 10)}** — [${linkLabel(rec.title)}](./${rec.relPath}) _(${rec.msgCount} msgs)_`
       );
     }
     outputFiles.unshift({ path: "README-INDEX.md", content: indexLines.join("\n") });
 
     return {
       stats: {
+        skipped,
         conversations: convRecords.length,
         messages: totalMessages,
         projects: projRaw.length,
@@ -583,7 +621,7 @@
   }
 
   root.DCZipRescue = {
-    extractClaudeJsonFromZip,
+    readExportFiles,
     buildZipBlob,
     convertClaudeExport,
   };

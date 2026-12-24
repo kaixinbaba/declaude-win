@@ -415,6 +415,8 @@
   gap: 8px;
 }
 
+.mode-tab { transition-property: transform, box-shadow; }
+
 .mode-tab.active {
   background: var(--ink);
   color: var(--marker);
@@ -468,3 +470,25 @@
     width: 100%;
   }
 }
+
+#archive-status:not(:empty) { padding: 12px; color: var(--red-dark); background: #fff; }
+.archive-help { margin-top: 28px; scroll-margin-top: 106px; }
+.archive-help h3 { margin: 0; font-size: 1.26rem; }
+.archive-help p { margin: 8px 0; }
+.archive-link { display: inline-block; margin-bottom: 18px; }
+.archive-help details { border-top: 1px solid #aea9a1; padding: 12px 0; }
+.archive-help summary, .archive-preview summary { cursor: pointer; font-weight: 680; }
+.archive-preview { margin: 16px 0; }
+.archive-preview pre {
+  max-height: 16rem; overflow: auto; padding: 12px; font-size: .86rem;
+  background: #1b1917; color: #fffcf5; white-space: pre-wrap;
+}
+.kit-two-col > *, .mini-step, .r-stat { min-width: 0; }
+.kit-wrap .panel a.btn { color: var(--ink); }
+.kit-wrap .panel .ctrl-accent { color: var(--ink); }
+.kit-wrap .panel .mini-link { color: var(--ink); }
+.mini-num { color: var(--red-dark); }
+.kit-date { font: .82rem/1.4 var(--font-mono); margin: 8px auto; width: fit-content; background: var(--paper); padding: 2px 6px; }
+.kit-hero .kit-title { text-wrap: balance; overflow-wrap: anywhere; }
+.kit-wrap .quick { margin: 0 0 20px; }
+.archive-help h3#faq { margin: 24px 0 14px; }
