@@ -33,6 +33,7 @@ test("static sitemap and JSON-LD match the published HTML, with one canonical UR
   for (const [path, { src, url, ids, date }] of pages) {
     assert.deepEqual(Array.from(src.matchAll(/rel="canonical" href="(.*?)"/g), m => m[1]), [base + path]);
     assert.equal(url, base + path);
+    assert.ok(read("/llms.txt").includes("(" + url + ")"));
     assert.equal(src.match(/<h1\b/g)?.length, 1, path);
     assert.equal(new Set(ids).size, ids.length, path + " duplicate ID");
     assert.ok(!/opacity:\s*0\b|opacity-0|\binvisible\b/.test(src),path);

@@ -1,6 +1,6 @@
 // Refresh the checked-in, no-build site after editing visible questions or dates.
 // Usage: node scripts/metadata.mjs [--check]
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, dirname, relative, sep } from "node:path";
 
@@ -13,7 +13,7 @@ const plain = html => html.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&")
   .replace(/\s+/g, " ").trim();
 const write = (path, content) => {
   const target = join(root, path);
-  if (readFileSync(target, "utf8") === content) return;
+  if (existsSync(target) && readFileSync(target, "utf8") === content) return;
   if (check) throw Error(`Metadata changed in ${path}. Run node scripts/metadata.mjs.`);
   writeFileSync(target, content);
 };
@@ -32,7 +32,7 @@ for (const file of pages) {
   const page = JSON.parse(src.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   if (page.url !== url || page.dateModified !== date) throw Error(`Check URL and date in ${file}`);
   const priority = route === "/" ? "1.0" : route === "/kit/" ? "0.9" : "";
-  entries.push({ route, url, date, priority });
+  entries.push({ route, url, date, priority, name: page.name, summary: page.description });
   if (route === "/") continue;
 
   const questions = Array.from(src.matchAll(/<details data-faq>\s*<summary[^>]*>(.*?)<\/summary>\s*<p[^>]*>(.*?)<\/p>\s*<\/details>/gs),
@@ -60,4 +60,6 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.join("\n")}
 </urlset>
 `);
+const links = entries.map(item => "- [" + item.name + "](" + item.url + ") — " + item.summary);
+write("llms.txt", "# DeClaude\n\n> An independent community project about Claude research restrictions, local exports and repository instructions.\n\n## Pages and tools\n\n" + links.join("\n") + "\n");
 console.log(`${entries.length} static pages · ${check ? "metadata verified" : "metadata refreshed"}`);

@@ -18,7 +18,7 @@ Static community site for `#DeClaude` and `MITNC-1.0` (`LicenseRef-MITNC-1.0`), 
 
 ## Editing and testing
 
-Cloudflare Pages serves `public/` directly. Use Node 22 or later for local checks. There are no package dependencies. Update the visible date and the primary JSON-LD entry for substantive changes. Edit questions in the visible `<details data-faq>` elements. The metadata script reads those elements, the canonical page data and visible dates to refresh the checked-in FAQ markup, breadcrumbs and sitemap.
+Cloudflare Pages serves `public/` directly. Use Node 22 or later for local checks. There are no package dependencies. Update the visible date and the primary JSON-LD entry for substantive changes. Edit questions in the visible `<details data-faq>` elements. The metadata script reads those elements, the canonical page data and visible dates to refresh the checked-in FAQ markup, breadcrumbs, sitemap and static page list in `llms.txt`.
 
 ```sh
 node scripts/metadata.mjs

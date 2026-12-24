@@ -534,7 +534,6 @@ body.peek-mode .footer {
 
 @keyframes stamp-slam {
   0% {
-    opacity: 0;
     transform: scale(var(--stamp-entry-scale, 1.55)) rotate(-5deg);
   }
   65% {

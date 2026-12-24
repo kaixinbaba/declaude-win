@@ -32,6 +32,7 @@
 .toc .action { margin-top: 20px; }
 .story { font-size: 1.1rem; max-width: 760px; }
 .story figure { margin: 0; }
+.quick a { text-wrap: balance; }
 .story img, .catalog img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); }
 .story img { box-shadow: var(--shadow-sm); }
 .story figcaption { margin-top: 12px; font: .85rem/1.5 var(--font-body); color: var(--muted); }
