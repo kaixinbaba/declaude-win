@@ -225,7 +225,7 @@
             </label>
             <label class="chk-item">
               <input type="checkbox" id="chk-robots" checked />
-              <span data-k="chk_robots"><code>robots.txt</code> blocking all 5 Anthropic crawlers</span>
+              <span data-k="chk_robots"><code>robots.txt</code> covering the three documented bots and two legacy names</span>
             </label>
             <label class="chk-item">
               <input type="checkbox" id="chk-tdm" checked />
@@ -248,9 +248,9 @@
 
           <div class="detox-actions">
             <button type="button" id="dl-detox-zip" class="btn btn-primary" data-k="btn_dl_detox">📦 Download Repo Detox (.zip)</button>
-            <button type="button" id="copy-detox-sh" class="btn btn-ghost" data-k="btn_copy_sh">📋 Copy Safe Shell Script</button>
+            <button type="button" id="copy-detox-sh" class="btn btn-ghost" data-k="btn_copy_sh">📋 Copy draft script</button>
           </div>
-          <p class="tiny-hint" data-k="detox_safe_note">Safe script backs up existing <code>CLAUDE.md</code> to <code>CLAUDE.md.bak</code> and never overwrites an existing <code>LICENSE</code> without confirmation.</p>
+          <p class="tiny-hint" data-k="detox_safe_note">The script writes to a fresh <code>declaude-drafts.*</code> folder. Compare the drafts with your own files before merging.</p>
         </div>
       </div>
     </section>
@@ -294,7 +294,7 @@
   </main>
 
   <footer class="footer">
-    <span><a href="/">← declaude.win</a> · License: <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">MITNC-1.0</a> · Contact: <a href="mailto:support@declaude.win">support@declaude.win</a></span>
+    <span><a href="/">← declaude.win</a> · License: <a href="https://github.com/the-shop/mitnc/blob/v1.0/LICENSE" target="_blank" rel="noopener noreferrer">MITNC-1.0</a> · Contact: <a href="mailto:support@declaude.win">support@declaude.win</a></span>
     <span class="footer-right">
       <span data-k="footer_bot">0-Upload Local Processing · PVUV + opt-in GA4</span>
       <button type="button" class="link-btn" data-consent-open data-k="footer_cookie">Cookie settings</button>
@@ -315,6 +315,7 @@
   <script src="/kit/zip-rescue.js?v=20261222e"></script>
   <script src="/fx.js?v=20261222e"></script>
   <script src="/consent.js?v=20261222e"></script>
-  <script src="/kit/kit.js?v=20261222e"></script>
+  <script src="/kit/repo-files.js"></script>
+  <script src="/kit/kit.js?v=20261224"></script>
 </body>
 </html>

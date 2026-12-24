@@ -283,10 +283,9 @@ Disallow: /</code></pre>
             <span data-i18n="kit_license">2. Apply MITNC-1.0 LICENSE to a repo you own</span>
             <button type="button" class="copy-btn" data-copy="copy-license" data-i18n="btn_copy">Copy</button>
           </div>
-          <pre><code id="copy-license">tmp=$(mktemp) && \
-  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o "$tmp" && \
-  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME" && \
-  chmod 644 "$tmp" && mv "$tmp" LICENSE</code></pre>
+          <pre><code id="copy-license">draft=$(mktemp ./MITNC-1.0.XXXXXXXX) &amp;&amp; \
+  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/v1.0/LICENSE -o "$draft" &amp;&amp; \
+  printf 'Review %s and edit the copyright line before use.\n' "$draft"</code></pre>
         </div>
 
         <div class="code-card">
@@ -364,7 +363,7 @@ Disallow: /</code></pre>
   </main>
 
   <footer class="footer">
-    <span>declaude.win · License: <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">MITNC-1.0</a> · Contact: <a href="mailto:support@declaude.win">support@declaude.win</a></span>
+    <span>declaude.win · License: <a href="https://github.com/the-shop/mitnc/blob/v1.0/LICENSE" target="_blank" rel="noopener noreferrer">MITNC-1.0</a> · Contact: <a href="mailto:support@declaude.win">support@declaude.win</a></span>
     <span class="footer-right">
       <span data-i18n="footer_bot">ClaudeBot blocked in robots.txt · PVUV + opt-in GA4</span>
       <button type="button" class="link-btn" data-consent-open data-i18n="footer_cookie">Cookie settings</button>

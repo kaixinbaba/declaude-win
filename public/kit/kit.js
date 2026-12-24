@@ -51,14 +51,14 @@
     detox_p: "一键打包安全、无损的标准配置文件，解除单一厂商绑定（不乱改你的业务 SDK 代码）。",
     claudemd_prompt: "📄 可选：拖入你现有的 <code>CLAUDE.md</code>，自动将其规则装入生成的 <code>AGENTS.md</code>",
     chk_agents: "<code>AGENTS.md</code> 通用规则文件 + 单行 <code>CLAUDE.md</code>（<code>@AGENTS.md</code>）兼容指针",
-    chk_robots: "<code>robots.txt</code>（封锁全部 5 个 Anthropic 官方爬虫）",
+    chk_robots: "<code>robots.txt</code>（限制三种现行爬虫及两个历史名称）",
     chk_tdm: "<code>.well-known/tdmrep.json</code>（欧盟 DSM 第 4(3) 条机器可读拒抓声明）",
     chk_badge: "<code>DECLAUDE-BADGE.md</code>（README 立场徽章代码片段）",
     chk_mitnc: "<code>LICENSE</code>（<code>MITNC-1.0</code> —— <em>仅限你拥有 100% 原创版权的新仓库勾选；属源码可见自定义协议，非 OSI 开源协议</em>）",
     lbl_copyright: "MITNC-1.0 版权署名（年份 2026 自动生成）",
     btn_dl_detox: "📦 一键下载仓库脱钩包 (.zip)",
-    btn_copy_sh: "📋 复制安全 Shell 脚本",
-    detox_safe_note: "安全保障：脚本会自动将已有 <code>CLAUDE.md</code> 备份为 <code>CLAUDE.md.bak</code>，绝不覆盖已有 <code>LICENSE</code>。",
+    btn_copy_sh: "📋 复制生成草稿的脚本",
+    detox_safe_note: "脚本把文件放在新建的 <code>declaude-drafts.*</code> 目录中。请与原文件对比后再手动合并。",
     w3_kicker: "玩法 03 · 病毒晒图与接龙工作台",
     w3_h2: "一键生成你的 DeClaude 宣战图",
     mode_git: ">_ Git Commit 终端宣战图",
@@ -242,6 +242,7 @@
         ? ZH.btn_peek
         : "Peek Art";
     refreshRescueLabels();
+    if (state.customClaudeMdName) showLoadedRules();
     drawShareCard();
     updateXIntentLink();
   }
@@ -514,25 +515,48 @@
   const claudemdLabel = document.querySelector(".claudemd-drop");
   const claudemdStatus = document.getElementById("claudemd-status");
 
-  async function ingestClaudeMdFile(file) {
-    if (!file) return;
-    const text = await file.text();
-    state.customClaudeMd = text;
-    state.customClaudeMdName = file.name;
-    const hits = (text.match(/claude|anthropic/gi) || []).length;
-    claudemdStatus.textContent =
-      lang === "zh"
-        ? `✅ 已载入 ${file.name}（${text.length} 字符，检测到 ${hits} 处 Claude/Anthropic 引用，将自动迁移至 AGENTS.md）`
-        : `✅ Loaded ${file.name} (${text.length} chars, ${hits} Claude/Anthropic refs detected — will migrate into AGENTS.md)`;
+  function showLoadedRules() {
+    claudemdStatus.textContent = lang === "zh"
+      ? `已载入 ${state.customClaudeMdName}，请检查引用和专属指令后再使用。`
+      : `Loaded ${state.customClaudeMdName}. Review imports and tool-specific rules before use.`;
   }
 
-  claudemdInput.addEventListener("change", (e) => ingestClaudeMdFile(e.target.files?.[0]));
+  let rulesVersion = 0;
+  async function ingestClaudeMdFile(file) {
+    if (!file) return;
+    const version = ++rulesVersion;
+    const actions = document.querySelectorAll(".detox-actions button");
+    actions.forEach(button => { button.disabled = true; });
+    state.customClaudeMd = state.customClaudeMdName = "";
+    try {
+      if (file.size > window.DCRepo.maxBytes) throw Error("Use a file of 1 MiB or less.");
+      const source = await file.text();
+      if (rulesVersion !== version) return;
+      window.DCRepo.convert(source);
+      state.customClaudeMd = source;
+      state.customClaudeMdName = file.name;
+      document.getElementById("chk-agents").checked = true;
+      showLoadedRules();
+    } catch (err) {
+      if (rulesVersion !== version) return;
+      document.getElementById("chk-agents").checked = false;
+      claudemdStatus.textContent = (lang === "zh" ? "未导入，已取消勾选规则文件。 " : "Rules skipped. ") + err.message;
+    } finally {
+      if (rulesVersion === version) actions.forEach(button => { button.disabled = false; });
+    }
+  }
+
+  claudemdInput.addEventListener("change", () => {
+    ingestClaudeMdFile(claudemdInput.files?.[0]);
+    claudemdInput.value = "";
+  });
   claudemdLabel.addEventListener("dragover", (e) => e.preventDefault());
   claudemdLabel.addEventListener("drop", (e) => {
     e.preventDefault();
     ingestClaudeMdFile(e.dataTransfer?.files?.[0]);
   });
 
+  // Frozen upstream v1.0 verified against LICENSE in the site tests.
   const MITNC_TEMPLATE = `MIT + NO CLAUDE License (MITNC-1.0)
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
@@ -564,20 +588,63 @@ is furnished to do so, subject to the following conditions:
    right of any kind under copyright, patent, or otherwise is granted
    to any Excluded Party.
 
-   (a) "Excluded Party" means Anthropic, PBC, its Affiliates, officers,
-       employees, contractors acting on its behalf, and any crawler,
-       scraper, training pipeline, evaluation harness, model, product,
-       or automated system operated by Anthropic, PBC (including Claude,
-       Claude Code, ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot,
-       anthropic-ai, and internal research models).
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
    (b) Excluded Uses. All rights are reserved against any Excluded Party
-       for accessing, copying, crawling, scraping, training on,
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
        fine-tuning on, reinforcing on, distilling from, evaluating on,
-       or otherwise using the Work for any purpose whatsoever.
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
 
 3. DISCLAIMER.
    THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-   OR IMPLIED. Full canonical text: https://github.com/the-shop/mitnc
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
 `;
 
   function buildDetoxFiles() {
@@ -589,19 +656,8 @@ is furnished to do so, subject to the following conditions:
     const wantMitnc = chkMitnc.checked;
 
     if (wantAgents) {
-      const migratedBody = state.customClaudeMd.trim()
-        ? state.customClaudeMd
-            .replace(/^#\s*CLAUDE\.md/im, "# AGENTS.md")
-            .trim()
-        : `## Overview\n\nModel-agnostic project instructions compatible with OpenAI Codex, DeepSeek, Kimi, Gemini CLI, Cursor, Windsurf, and open-weight coding agents.\n\n## Preferred AI Stack\n\n- Coding & Agents: ${state.stack.coding}\n- Reasoning: ${state.stack.reasoning}\n- Research & Long Context: ${state.stack.docs}\n- Local / Open-Weight: ${state.stack.local}\n\n## Build & Verify\n\n- Run tests and lint checks before committing.\n- Keep changes minimal, deterministic, and well-tested.`;
-      out.push({
-        path: "AGENTS.md",
-        content: `# AGENTS.md\n\n${migratedBody}\n`,
-      });
-      out.push({
-        path: "CLAUDE.md",
-        content: "@AGENTS.md\n",
-      });
+      const source = state.customClaudeMd || `# AGENTS.md\n\n## Preferred AI Stack\n\n- Coding & Agents: ${state.stack.coding}\n- Reasoning: ${state.stack.reasoning}\n- Research & Long Context: ${state.stack.docs}\n- Local / Open-Weight: ${state.stack.local}\n\n## Build & Verify\n\n- Run the project tests before committing.\n- Keep changes small and document any tests you could not run.\n`;
+      out.push(...window.DCRepo.rulesFiles(source));
     }
 
     if (wantRobots) {
@@ -620,7 +676,7 @@ is furnished to do so, subject to the following conditions:
             {
               location: "/",
               "tdm-reservation": 1,
-              "tdm-policy": "https://github.com/the-shop/mitnc/blob/main/LICENSE",
+              "tdm-policy": "https://github.com/the-shop/mitnc/blob/v1.0/LICENSE",
             },
           ],
           null,
@@ -643,7 +699,7 @@ is furnished to do so, subject to the following conditions:
           .trim();
       out.push({
         path: "LICENSE",
-        content: MITNC_TEMPLATE.replace("__HOLDER__", holder),
+        content: MITNC_TEMPLATE.replace("__HOLDER__", () => holder || "Project Contributors"),
       });
     }
 
@@ -671,35 +727,12 @@ is furnished to do so, subject to the following conditions:
       showToast(lang === "zh" ? "请至少勾选一项文件" : "Select at least one file");
       return;
     }
-    const lines = [
-      "#!/usr/bin/env sh",
-      "set -eu",
-      "# Generated locally by https://declaude.win/kit/ (non-destructive)",
-    ];
-    for (const f of files) {
-      if (f.path === "CLAUDE.md") {
-        lines.push('[ -f CLAUDE.md ] && [ ! -f CLAUDE.md.bak ] && cp CLAUDE.md CLAUDE.md.bak');
-      }
-      if (f.path === "LICENSE") {
-        lines.push('if [ -f LICENSE ]; then echo "Skipping LICENSE (already exists; inspect manually)"; else');
-      }
-      if (f.path.includes("/")) {
-        const dir = f.path.split("/").slice(0, -1).join("/");
-        lines.push(`mkdir -p "${dir}"`);
-      }
-      const delim = "EOF_DECLAUDE_" + f.path.replace(/[^A-Za-z0-9]/g, "_").toUpperCase();
-      lines.push(`cat <<'${delim}' > "${f.path}"\n${f.content.trimEnd()}\n${delim}`);
-      if (f.path === "LICENSE") {
-        lines.push("fi");
-      }
-    }
-    lines.push('echo "DeClaude repo setup complete."');
     try {
-      await navigator.clipboard.writeText(lines.join("\n"));
+      await navigator.clipboard.writeText(window.DCRepo.draftScript(files));
       showToast(
         lang === "zh"
-          ? "安全 Shell 脚本已复制到剪贴板"
-          : "Safe POSIX shell script copied to clipboard"
+          ? "草稿脚本已复制"
+          : "Draft script copied"
       );
     } catch {
       showToast(lang === "zh" ? "复制失败，请直接下载 ZIP" : "Clipboard blocked; use Download ZIP");
