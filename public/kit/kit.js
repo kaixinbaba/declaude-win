@@ -12,28 +12,27 @@
     fork_cta: "Fork 并改成我的阵容 ↓",
     hero_badge: "100% 纯前端本地内存处理 · 0 字节上传 · 断网可用",
     hero_h1: "一键 DeClaude 搬家与脱钩工作台",
-    hero_sub:
-      "把锁在 Claude 里的历史对话、Project 提示词和代码仓规则一键带走，顺手生成你的「后 Claude 时代」主力阵容宣战图。所有文件仅在你的浏览器本地内存中解析。",
+    hero_sub: "把 Claude 对话按月整理成 Markdown，顺便把常用提示词和项目指令单独存一份。文件都在浏览器里处理。",
     tab_1: "① 聊天记录与 Prompt 一键搬家 (.zip)",
     tab_2: "② 选 AI 新阵容 & 下载仓库脱钩包",
     w1_kicker: "玩法 01 · 面向全体 Claude 用户",
-    w1_h2: "把你的历史聊天记录与 Prompt 一键搬回家",
+    w1_h2: "把 Claude 导出的 JSON 转成 Markdown",
     w1_trust:
       "<strong>隐私铁律：</strong>你拖入的导出 ZIP/JSON 仅在当前浏览器内存里由本地 JS 拆解转换，<strong>0 字节上传服务器</strong>——你甚至可以先断开 Wi-Fi 再拖入文件。",
     s1_num: "第 1 步 · 官方导出",
-    s1_desc: "打开 Claude 设置 → Privacy → 点 <strong>Export Data</strong>，从邮件下载官方导出的 ZIP 包。",
+    s1_desc: "在 Claude 中打开 <strong>Settings → Privacy → Export data</strong>，再点邮件里的下载链接。",
     s1_btn: "直达 Claude 导出设置 ↗",
     s2_num: "第 2 步 · 本地一键转 Markdown",
-    s2_desc: "把 <code>.zip</code>（或 <code>conversations.json</code> + <code>projects.json</code>）拖进下方框，秒出按年月归档的 Markdown 文件夹与 <code>PROMPTS.md</code>。",
+    s2_desc: "如果有多个聊天和项目压缩包，请一起选中。也可以直接拖入 JSON 文件。",
     s2_demo: "⚡ 没导出包？点此用示例体验",
-    s3_num: "第 3 步 · 取消订阅锁死",
-    s3_desc: "网页端订阅点下方直达账单页取消；手机端订阅请前往 iOS App Store 或 Google Play「订阅」管理关闭续费。",
-    s3_btn: "直达 Claude 账单退订页 ↗",
-    drop_title: "把 Claude 导出的 <code>.zip</code> 或 <code>conversations.json</code> 拖到这里",
-    drop_hint: "或点击选择文件 · 支持官方导出 ZIP、conversations.json、projects.json · 全程本地离线处理",
+    s3_num: "第 3 步 · 核对备份",
+    s3_desc: "解压后先打开最近的一条对话，检查内容是否齐全，再决定是否退订。",
+    s3_btn: "查看备份清单 ↓",
+    drop_title: "把 Claude 的 ZIP 或 JSON 文件拖到这里",
+    drop_hint: "点此选择文件，可同时选择多个对话和项目文件",
     btn_dl_rescue: "⬇️ 一键下载 Markdown 知识库 (.zip)",
     rs_lbl_convs: "抢救历史对话",
-    rs_lbl_prompts: "提取项目与常用 Prompt",
+    rs_lbl_prompts: "提取的提示词",
     rs_lbl_msgs: "消息总条数",
     rs_lbl_words: "解放总字数 / 词数",
     rescue_card_tip: "想晒出你的退坑战绩？下方已用你的真实统计数字生成宣战图（绝不含任何对话正文）：",
@@ -76,6 +75,20 @@
     privacy_note:
       "隐私说明：你拖入的聊天导出包与代码仓文件 100% 在本地浏览器内存中解析，绝不上传至任何服务器。PVUV 与 Cloudflare Web Analytics 仅统计页面访问量；GA4 仅在你点击允许后加载（180 天，尊重 DNT/GPC）。",
     consent_text: "是否允许可选的 Google Analytics Cookie（180 天，无广告信号）？无论是否允许，本地文件转换均零上传。",
+    preview_files: "预览 Markdown 文件清单",
+    archive_heading: "解压后先看哪个文件？",
+    archive_desc: "打开 <code>README-INDEX.md</code> 按日期找对话，每段对话单独保存成一篇笔记。<code>PROMPTS.md</code> 收录导出包里的项目指令和部分较长的提示词。",
+    obsidian_link: "在 Obsidian 中打开备份（英文） →",
+    manifest_question: "只收到 manifest.json 怎么办？",
+    manifest_answer: "里面有私密下载链接。请在本机打开，保持 Claude 登录，逐个下载对话和项目压缩包，再把这些 ZIP 一起选中。请勿分享清单。详见 <a href=\"https://support.claude.com/en/articles/9450526-export-your-claude-data\">官方导出说明</a>。",
+    project_question: "项目指令和资料怎么带走？",
+    project_answer: "把项目压缩包或 <code>projects.json</code> 和聊天一起选中。<code>projects/</code> 里会保留项目指令及能提取的文档文字。原始附件请另外保存。缺少项目关联信息的对话仍按日期归档。",
+    limit_question: "文件太大怎么办？",
+    limit_answer: "请分批处理。单个 JSON 上限 180 MiB，单个 ZIP 和解压后的 JSON 总量上限均为 260 MiB。每批结果请解压到不同目录，以免覆盖索引。",
+    cancel_question: "退订 Claude 会丢失聊天记录吗？",
+    cancel_answer: "关闭续费后，当前付费方案会持续到计费周期结束。注销账号是另一项操作。先核对最早和最新的对话，检查项目笔记，另存原始附件。详见<a href=\"https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription\">各平台退订说明</a>。",
+    standalone: "逐行预览 CLAUDE.md 转 AGENTS.md（英文）",
+    agent_help: "AGENTS.md 没加载？（英文）",
     consent_deny: "拒绝",
     consent_allow: "允许",
   };
@@ -289,22 +302,52 @@
           ? "你的 Markdown 知识库与 Prompt 清单已打包就绪"
           : "Your Markdown Knowledge Base & Prompts Are Ready";
     }
+    const notice = document.getElementById("rescue-skipped");
+    notice.hidden = !state.rescueStats.skipped;
+    notice.textContent = lang === "zh"
+      ? `有 ${state.rescueStats.skipped} 个 ZIP 不包含支持的聊天或项目文件，已跳过。`
+      : `Skipped ${state.rescueStats.skipped} ZIP(s) with no supported conversation or project records.`;
     if (state.rescueStats.missingAttachments > 0) {
       attNote.hidden = false;
       attNote.textContent =
         lang === "zh"
-          ? `说明：有 ${state.rescueStats.missingAttachments} 个二进制附件仅保留了文件名引用（Anthropic 官方导出包本身不包含原始二进制附件，所有已提取文本均已完整保留）。`
-          : `Note: ${state.rescueStats.missingAttachments} binary attachment reference(s) had filename metadata only (Anthropic's export omits raw binary uploads; all extracted text was preserved).`;
+          ? `说明：有 ${state.rescueStats.missingAttachments} 个二进制附件仅保留了文件名引用（Anthropic 官方导出包本身不包含原始二进制附件）。`
+          : `Note: ${state.rescueStats.missingAttachments} binary attachment reference(s) had filename metadata only (Anthropic's export omits raw binary uploads).`;
     } else {
       attNote.hidden = true;
     }
   }
 
-  async function processRescuePayload(extracted, isDemo) {
-    const converted = window.DCZipRescue.convertClaudeExport(extracted);
-    const zipBlob = await window.DCZipRescue.buildZipBlob(converted.files);
-    const today = new Date().toISOString().slice(0, 10);
+  const status = document.getElementById("archive-status");
+  const archiveList = document.getElementById("archive-files");
+  const result = document.getElementById("rescue-result");
+  let busy = false;
+  async function processArchive(files, demo) {
+    if (busy) return;
+    busy = demoBtn.disabled = fileInput.disabled = true;
+    result.hidden = true;
+    state.rescueBlob = state.rescueStats = null;
+    archiveList.textContent = "";
+    setCardMode("git");
+    status.textContent = lang === "zh" ? "正在本机整理文件…" : "Reading files locally…";
+    try {
+      const data = demo || await window.DCZipRescue.readExportFiles(files);
+      const converted = window.DCZipRescue.convertClaudeExport(data);
+      const zip = await window.DCZipRescue.buildZipBlob(converted.files);
+      displayResult(converted, zip, Boolean(demo));
+      status.textContent = "";
+    } catch (err) {
+      status.textContent = (lang === "zh" ? "未生成备份。 " : "No archive created. ") + err.message;
+    } finally {
+      busy = demoBtn.disabled = fileInput.disabled = false;
+    }
+  }
 
+  function displayResult(converted, zipBlob, isDemo) {
+    const today = new Date().toISOString().slice(0, 10);
+    archiveList.textContent = converted.files.slice(0, 50).map(f => f.path).join("\n") +
+      (converted.files.length > 50 ? `\n… (+${converted.files.length - 50})` : "");
+    archiveList.closest("details").open = false;
     state.rescueBlob = zipBlob;
     state.rescueStats = converted.stats;
     state.isDemoRescue = !!isDemo;
@@ -327,44 +370,9 @@
     );
   }
 
-  async function handleExportFiles(fileList) {
-    const files = [...(fileList || [])];
-    if (!files.length) return;
-    try {
-      const zipFile = files.find((f) => f.name.toLowerCase().endsWith(".zip"));
-      if (zipFile) {
-        const ab = await zipFile.arrayBuffer();
-        const extracted = await window.DCZipRescue.extractClaudeJsonFromZip(ab);
-        await processRescuePayload(extracted, false);
-        return;
-      }
-
-      let conversationsText = null;
-      let projectsText = null;
-      for (const f of files) {
-        const lower = f.name.toLowerCase();
-        const txt = await f.text();
-        if (lower.includes("project")) {
-          projectsText = txt;
-        } else if (lower.endsWith(".json")) {
-          // Auto-detect whether this JSON is conversations or projects
-          const trimmed = txt.trim();
-          if (trimmed.includes('"chat_messages"') || trimmed.includes('"sender"')) {
-            conversationsText = txt;
-          } else if (trimmed.includes('"prompt_template"')) {
-            projectsText = txt;
-          } else {
-            conversationsText = txt;
-          }
-        }
-      }
-      await processRescuePayload({ conversationsText, projectsText }, false);
-    } catch (err) {
-      showToast(
-        (lang === "zh" ? "解析失败：" : "Parse error: ") +
-          (err && err.message ? err.message : "Invalid file")
-      );
-    }
+  function handleExportFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (files.length) processArchive(files);
   }
 
   dropZone.addEventListener("dragover", (e) => {
@@ -462,13 +470,7 @@
         ],
       },
     ];
-    await processRescuePayload(
-      {
-        conversationsText: JSON.stringify(sampleConvs),
-        projectsText: JSON.stringify(sampleProjects),
-      },
-      true
-    );
+    await processArchive([], { conversations: sampleConvs, projects: sampleProjects });
   });
 
   dlRescueBtn.addEventListener("click", () => {
@@ -748,6 +750,9 @@ is furnished to do so, subject to the following conditions:
 
   function setCardMode(mode) {
     state.cardMode = mode === "receipt" ? "receipt" : "git";
+    for (const btn of document.querySelectorAll(".mode-tab")) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.mode === state.cardMode));
+    }
     document.getElementById("mode-git").classList.toggle("active", state.cardMode === "git");
     document
       .getElementById("mode-receipt")

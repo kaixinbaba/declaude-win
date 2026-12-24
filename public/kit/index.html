@@ -20,8 +20,17 @@
   <meta name="twitter:description" content="Your chats. Your prompts. Your freedom. 100% local Claude export converter + Post-Claude AI stack card." />
   <meta name="twitter:image" content="https://declaude.win/assets/og-image.jpg" />
 
-  <link rel="stylesheet" href="/styles.css?v=20261222e" />
-  <link rel="stylesheet" href="/kit/kit.css?v=20261222e" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org", "@type": "WebApplication",
+    "name": "DeClaude Exit Kit", "url": "https://declaude.win/kit/",
+    "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web",
+    "description": "Convert Claude chat and project exports into Markdown files in your browser.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=20261224" />
+  <link rel="stylesheet" href="/kit/kit.css?v=20261224" />
   <script defer src="https://www.pvuv.ai/f.js" data-site="3SeepwDw" data-api="https://in.pvuv.ai"></script>
 </head>
 <body class="bg-visible">
@@ -60,7 +69,7 @@
       <div class="stamp-pill" data-k="hero_badge">100% PURE FRONTEND · 0 BYTES UPLOADED · WORKS OFFLINE</div>
       <h1 class="kit-title" data-k="hero_h1">1-Click DeClaude Exit Kit</h1>
       <p class="kit-sub" data-k="hero_sub">
-        Take your conversations, prompts, and repositories with you — then mint your Post-Claude Stack card. Everything runs strictly in your own browser memory.
+        Turn your Claude export into Markdown files, with a searchable folder of chats and a separate list of prompts. Your files stay in this browser.
       </p>
       <div class="kit-quick-tabs">
         <a href="#rescue" class="btn btn-primary" data-k="tab_1">① Rescue Chats &amp; Prompts (.zip)</a>
@@ -72,7 +81,7 @@
     <section id="rescue" class="section">
       <div class="section-head">
         <span class="kicker" data-k="w1_kicker">PLAY 01 · FOR ALL CLAUDE USERS</span>
-        <h2 data-k="w1_h2">Rescue Your Chats &amp; Prompts Locally</h2>
+        <h2 data-k="w1_h2">Convert Claude export JSON to Markdown</h2>
       </div>
 
       <div class="panel">
@@ -84,29 +93,30 @@
         <div class="three-steps">
           <div class="mini-step">
             <div class="mini-num" data-k="s1_num">STEP 1 · EXPORT</div>
-            <p data-k="s1_desc">Open Claude Settings → Privacy → click <strong>Export Data</strong> and download the ZIP from your email.</p>
+            <p data-k="s1_desc">Choose <strong>Settings → Privacy → Export data</strong> in Claude. Follow the link in your email.</p>
             <a href="https://claude.ai/settings/data-privacy-controls" target="_blank" rel="noopener noreferrer" class="ctrl-btn mini-link" data-k="s1_btn">Open Claude Export Page ↗</a>
           </div>
           <div class="mini-step">
             <div class="mini-num" data-k="s2_num">STEP 2 · CONVERT LOCALLY</div>
-            <p data-k="s2_desc">Drop the <code>.zip</code> (or <code>conversations.json</code> + <code>projects.json</code>) below to get clean Markdown folders + <code>PROMPTS.md</code>.</p>
+            <p data-k="s2_desc">Select all your conversation and project ZIPs together, or drop the JSON files below.</p>
             <button type="button" id="demo-export-btn" class="ctrl-btn mini-link" data-k="s2_demo">⚡ Try with Sample Export</button>
           </div>
           <div class="mini-step">
-            <div class="mini-num" data-k="s3_num">STEP 3 · CANCEL LOCK-IN</div>
-            <p data-k="s3_desc">Subscribed on web? Cancel in Billing. Subscribed on mobile? Cancel in iOS App Store or Google Play Subscriptions.</p>
-            <a href="https://claude.ai/settings/billing" target="_blank" rel="noopener noreferrer" class="ctrl-btn mini-link" data-k="s3_btn">Open Claude Billing ↗</a>
+            <div class="mini-num" data-k="s3_num">STEP 3 · CHECK YOUR COPY</div>
+            <p data-k="s3_desc">Open the downloaded ZIP and verify your newest chat before you change your plan.</p>
+            <a href="#before-canceling" class="ctrl-btn mini-link" data-k="s3_btn">Backup checklist ↓</a>
           </div>
         </div>
 
         <!-- Drag & Drop Zone -->
         <label id="drop-zone" class="drop-zone" for="export-file-input">
-          <input id="export-file-input" type="file" accept=".zip,.json,application/zip,application/json" multiple hidden />
+          <input id="export-file-input" type="file" accept=".zip,.json,application/zip,application/json" multiple class="file-control" />
           <span class="drop-icon" aria-hidden="true">📦</span>
-          <span class="drop-title" data-k="drop_title">Drop Claude Export <code>.zip</code> or <code>conversations.json</code> Here</span>
-          <span class="drop-hint" data-k="drop_hint">Or click to choose file · Supports official ZIP, conversations.json &amp; projects.json · Processed 100% locally</span>
+          <span class="drop-title" data-k="drop_title">Drop your Claude ZIPs or JSON files here</span>
+          <span class="drop-hint" data-k="drop_hint">Choose files · conversations.json, projects.json and project ZIPs</span>
         </label>
 
+        <p id="archive-status" role="status"></p>
         <!-- Rescue Output Dashboard -->
         <div id="rescue-result" class="rescue-result" hidden>
           <div class="rescue-head">
@@ -124,7 +134,7 @@
             </div>
             <div class="r-stat">
               <div id="rs-prompts" class="r-num">0</div>
-              <div class="r-lbl" data-k="rs_lbl_prompts">Prompts &amp; Projects</div>
+              <div class="r-lbl" data-k="rs_lbl_prompts">Selected prompts</div>
             </div>
             <div class="r-stat">
               <div id="rs-msgs" class="r-num">0</div>
@@ -136,12 +146,38 @@
             </div>
           </div>
 
+          <details class="archive-preview">
+            <summary data-k="preview_files">Preview the Markdown file list</summary>
+            <pre id="archive-files" tabindex="0" dir="ltr"></pre>
+          </details>
+          <p id="rescue-skipped" class="rescue-note" hidden></p>
           <p id="rescue-att-note" class="rescue-note" hidden></p>
 
           <div class="rescue-next-row">
             <span data-k="rescue_card_tip">Want to flex your exit? We populated your Rescue Receipt card below (zero chat text exposed):</span>
             <a href="#card" id="jump-rescue-card" class="ctrl-btn ctrl-accent" data-k="btn_see_receipt">🧾 View My Rescue Card ↓</a>
           </div>
+        </div>
+        <div class="archive-help" id="before-canceling">
+          <h3 data-k="archive_heading">What goes into the Markdown ZIP?</h3>
+          <p data-k="archive_desc">Open <code>README-INDEX.md</code> to find a conversation by date. Each chat gets a Markdown note. <code>PROMPTS.md</code> collects available project instructions and a selection of longer prompts.</p>
+          <a class="archive-link" href="/guides/claude-to-obsidian/" data-k="obsidian_link">Open the archive in Obsidian →</a>
+          <details>
+            <summary data-k="manifest_question">Why did I get a manifest.json file?</summary>
+            <p data-k="manifest_answer">It holds private download links. Open it locally, stay signed in to Claude, and download the chat and project ZIPs one at a time. Select those ZIPs together above. Keep the manifest private. See <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Claude’s export instructions</a>.</p>
+          </details>
+          <details>
+            <summary data-k="project_question">How do I export Claude project context?</summary>
+            <p data-k="project_answer">Include your project ZIP or <code>projects.json</code> with your chats. The <code>projects/</code> folder keeps instructions and any readable document text in those records. Save original uploads separately. Conversations stay in date order even if a project link is missing.</p>
+          </details>
+          <details>
+            <summary data-k="limit_question">What if the export is too large?</summary>
+            <p data-k="limit_answer">Try smaller batches. Each JSON can be up to 180 MiB, each ZIP up to 260 MiB, and the total extracted JSON up to 260 MiB. Unpack each result into a separate folder to keep its index.</p>
+          </details>
+          <details>
+            <summary data-k="cancel_question">If I cancel Claude, will I lose my chats?</summary>
+            <p data-k="cancel_answer">Canceling renewal keeps your paid plan active until the billing period ends. Closing an account is a separate action. Before either step, open your oldest and newest chats, check the project notes and save your original attachments. Follow <a href="https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription">the instructions for your billing platform</a>.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -153,6 +189,12 @@
         <h2 data-k="w2_h2">Pick Your Post-Claude Stack &amp; 1-Click Repo Detox</h2>
       </div>
 
+      <nav class="reading-links" aria-label="Developer tools and guides">
+        <a href="/claude-md-to-agents-md/" data-k="standalone">Convert CLAUDE.md to AGENTS.md</a>
+        <a href="/guides/claude-code-not-reading-agents-md/" data-k="agent_help">AGENTS.md not loading?</a>
+        <a href="/guides/block-claudebot/">ClaudeBot &amp; robots.txt</a>
+        <a href="/guides/mitnc-license/">MITNC 1.0 vs 1.1</a>
+      </nav>
       <div class="kit-two-col">
         <!-- Left: Stack Picker -->
         <div class="panel">
@@ -214,7 +256,7 @@
           <p class="sub-p" data-k="detox_p">Generate clean, non-destructive files to decouple your repository from single-vendor Claude lock-in.</p>
 
           <label class="claudemd-drop" for="claudemd-input">
-            <input id="claudemd-input" type="file" accept=".md,.txt,text/markdown,text/plain" hidden />
+            <input id="claudemd-input" type="file" accept=".md,.txt,text/markdown,text/plain" class="file-control" />
             <span id="claudemd-status" data-k="claudemd_prompt">📄 Optional: Drop your existing <code>CLAUDE.md</code> to migrate its rules into <code>AGENTS.md</code></span>
           </label>
 
@@ -264,9 +306,9 @@
 
       <div class="panel">
         <div class="card-mode-bar">
-          <div class="mode-tabs" role="tablist">
-            <button type="button" id="mode-git" class="ctrl-btn mode-tab active" data-mode="git" data-k="mode_git">&gt;_ Git Commit &amp; Stack Card</button>
-            <button type="button" id="mode-receipt" class="ctrl-btn mode-tab" data-mode="receipt" data-k="mode_receipt">🧾 Chat Rescue Receipt Card</button>
+          <div class="mode-tabs" role="group" aria-label="Share card style">
+            <button type="button" id="mode-git" class="ctrl-btn mode-tab active" data-mode="git" aria-pressed="true" data-k="mode_git">&gt;_ Git Commit &amp; Stack Card</button>
+            <button type="button" id="mode-receipt" class="ctrl-btn mode-tab" data-mode="receipt" aria-pressed="false" data-k="mode_receipt">🧾 Chat Rescue Receipt Card</button>
           </div>
           <span class="card-paste-tip" data-k="paste_tip">Tip: Click “Copy Image”, then press <code>⌘V</code> / <code>Ctrl+V</code> directly in your X post!</span>
         </div>
@@ -312,7 +354,7 @@
   </aside>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="/kit/zip-rescue.js?v=20261222e"></script>
+  <script src="/kit/zip-rescue.js?v=20261224"></script>
   <script src="/fx.js?v=20261222e"></script>
   <script src="/consent.js?v=20261222e"></script>
   <script src="/kit/repo-files.js"></script>

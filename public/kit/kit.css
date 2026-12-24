@@ -468,3 +468,21 @@
     width: 100%;
   }
 }
+
+#archive-status:not(:empty) { padding: 12px; color: var(--red-dark); background: #fff; }
+.archive-help { margin-top: 28px; scroll-margin-top: 106px; }
+.archive-help h3 { margin: 0; font-size: 1.26rem; }
+.archive-help p { margin: 8px 0; }
+.archive-link { display: inline-block; margin-bottom: 18px; }
+.archive-help details { border-top: 1px solid #aea9a1; padding: 12px 0; }
+.archive-help summary, .archive-preview summary { cursor: pointer; font-weight: 680; }
+.archive-preview { margin: 16px 0; }
+.archive-preview pre {
+  max-height: 16rem; overflow: auto; padding: 12px; font-size: .86rem;
+  background: #1b1917; color: #fffcf5; white-space: pre-wrap;
+}
+.kit-two-col > *, .mini-step, .r-stat { min-width: 0; }
+.kit-wrap .panel a.btn { color: var(--ink); }
+.kit-wrap .panel .ctrl-accent { color: var(--marker); }
+.kit-wrap .panel .mini-link { color: var(--ink); }
+.mini-num { color: var(--red-dark); }
